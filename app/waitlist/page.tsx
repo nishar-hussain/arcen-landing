@@ -14,10 +14,43 @@ const waitlistBenefits = [
 
 export default function WaitlistPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("entityName") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          source: "waitlist-page",
+        }),
+      });
+
+      const data = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setErrorMessage(data.error || "Unable to join waitlist right now.");
+        return;
+      }
+
+      setSubmitted(true);
+      event.currentTarget.reset();
+    } catch {
+      setErrorMessage("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -86,11 +119,15 @@ export default function WaitlistPage() {
 
                   <Button
                     type="submit"
+                    disabled={isSubmitting}
                     className="w-full bg-[rgb(0_0_255/var(--tw-bg-opacity,1))] hover:bg-[rgb(0_0_255/0.9)] text-white h-12 rounded-full group"
                   >
-                    Join waitlist
+                    {isSubmitting ? "Submitting..." : "Join waitlist"}
                     <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
                   </Button>
+                  {errorMessage && (
+                    <p className="text-sm text-red-600">{errorMessage}</p>
+                  )}
                 </form>
               </>
             ) : (
