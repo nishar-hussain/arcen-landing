@@ -30,12 +30,14 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { name: "Twitter", href: "#" },
+  { name: "Twitter", href: "https://x.com/arcenpay" },
   { name: "GitHub", href: "#" },
   { name: "LinkedIn", href: "#" },
 ];
 
 export function FooterSection() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="relative border-t border-foreground/10">
       {/* Animated wave background */}
@@ -101,7 +103,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            2025 Optimus. All rights reserved.
+            {currentYear} ArcenPay. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
