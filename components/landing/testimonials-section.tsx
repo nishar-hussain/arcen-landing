@@ -7,7 +7,7 @@ const earlyFeatures = [
   {
     num: "01",
     title: "x402 Settlement",
-    desc: "Replay-protected, timestamp-windowed payments on Base mainnet.",
+    desc: "Replay-protected, timestamp-windowed payments across EVM-compatible chains.",
   },
   {
     num: "02",
@@ -17,7 +17,7 @@ const earlyFeatures = [
   {
     num: "03",
     title: "Subscriptions",
-    desc: "On-chain autopay with mint, renew, and cancel on Base.",
+    desc: "On-chain autopay with mint, renew, and cancel across EVM-compatible chains.",
   },
   {
     num: "04",
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
               ArcenPay.
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
-              Join the waitlist for early API access. Start on Base Sepolia testnet — no credit card required.
+              Join the waitlist for early API access. Start on EVM testnets — no credit card required.
             </p>
 
             {submitted ? (

@@ -12,7 +12,7 @@ const features = [
   {
     number: "02",
     title: "On-Chain Subscriptions",
-    description: "Mint, renew, and cancel subscriptions on Base. Full autopay lifecycle with nullifier protection, session settlement, and plan versioning.",
+    description: "Mint, renew, and cancel subscriptions across EVM-compatible chains. Full autopay lifecycle with nullifier protection, session settlement, and plan versioning.",
     visual: "ai",
   },
   {

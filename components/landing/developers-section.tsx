@@ -18,7 +18,7 @@ pnpm add @meap/core @meap/agent`,
 
 const meap = createClient({
   apiKey: process.env.MEAP_KEY,
-  chain: 'base'
+  defaultChain: 'ethereum'
 })
 
 const session = await meap.session.start({

@@ -6,7 +6,7 @@ const commitments = [
   {
     value: "99.99%",
     label: "Settlement uptime SLA",
-    note: "Guaranteed on Base mainnet",
+    note: "Guaranteed across supported EVM mainnets",
   },
   {
     value: "<50ms",

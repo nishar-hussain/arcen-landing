@@ -59,7 +59,7 @@ export function CtaSection() {
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
                   Join teams shipping payment infrastructure with ArcenPay.
-                  Start free on testnet, go live on Base mainnet.
+                  Start free on testnet, go live across EVM-compatible chains.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">

@@ -10,7 +10,7 @@ const plans = [
     price: { monthly: 0, annual: 0 },
     features: [
       "100 x402 settlements/month",
-      "Base Sepolia testnet",
+      "EVM testnets",
       "@meap/core + @meap/react",
       "Community support",
       "Basic audit log",
@@ -24,7 +24,7 @@ const plans = [
     price: { monthly: 49, annual: 39 },
     features: [
       "Unlimited settlements",
-      "Base mainnet",
+      "EVM mainnets",
       "Full SDK suite incl. @meap/agent",
       "Webhook delivery + retry",
       "Invoice generation + download",
@@ -70,7 +70,7 @@ export function PricingSection() {
             <span className="text-stroke">pricing</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Start free on testnet. Scale to production on Base mainnet. No hidden fees.
+            Start free on testnet. Scale to production across EVM-compatible chains. No hidden fees.
           </p>
         </div>
 
@@ -172,7 +172,7 @@ export function PricingSection() {
 
         {/* Bottom Note */}
         <p className="mt-12 text-center text-sm text-muted-foreground">
-          All plans include x402 verification, audit logs, and Base testnet access.{" "}
+          All plans include x402 verification, audit logs, and EVM testnet access.{" "}
           <a href="#" className="underline underline-offset-4 hover:text-foreground transition-colors">
             Compare all features
           </a>

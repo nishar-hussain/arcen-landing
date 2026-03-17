@@ -3,8 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 
 const locations = [
-  { city: "Base Mainnet", region: "Settlement Layer", latency: "Active" },
-  { city: "Base Sepolia", region: "Testnet", latency: "Active" },
+  { city: "EVM Mainnets", region: "Settlement Layer", latency: "Active" },
+  { city: "EVM Testnets", region: "Pre-production", latency: "Active" },
   { city: "Redis Queue", region: "Async Workers", latency: "Durable" },
   { city: "The Graph", region: "Subgraph Reads", latency: "Primary" },
   { city: "RPC Fallback", region: "Direct Chain", latency: "Fallback" },

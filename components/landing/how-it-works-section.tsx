@@ -11,7 +11,7 @@ const steps = [
 
 const meap = createClient({
   apiKey: process.env.MEAP_KEY,
-  chain: 'base'
+  defaultChain: 'ethereum'
 })`,
   },
   {
@@ -20,7 +20,7 @@ const meap = createClient({
     description: "Author subscription plans in the dashboard catalog, then publish with explicit on-chain sync status including tx hashes and per-entity outcomes.",
     code: `await meap.catalog.publish({
   plan: 'pro-monthly',
-  chains: ['base'],
+  chains: ['ethereum', 'arbitrum', 'base', 'polygon'],
   sync: true
   // returns per-entity sync outcome
 })`,
@@ -28,7 +28,7 @@ const meap = createClient({
   {
     number: "III",
     title: "Accept payments",
-    description: "Integrate @meap/react or @meap/agent and start accepting x402-verified payments on Base mainnet with full audit trails.",
+    description: "Integrate @meap/react or @meap/agent and start accepting x402-verified payments across EVM-compatible chains with full audit trails.",
     code: `import { CheckoutModal } from '@meap/react'
 
 <CheckoutModal
