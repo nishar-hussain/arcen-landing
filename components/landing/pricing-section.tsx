@@ -10,7 +10,7 @@ const plans = [
     price: { monthly: 0, annual: 0 },
     features: [
       "100 x402 settlements/month",
-      "EVM testnets",
+      "EVM chain access",
       "@meap/core + @meap/react",
       "Community support",
       "Basic audit log",
@@ -70,7 +70,7 @@ export function PricingSection() {
             <span className="text-stroke">pricing</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Start free on testnet. Scale to production across EVM-compatible chains. No hidden fees.
+            Scale to production across EVM-compatible chains. No hidden fees.
           </p>
         </div>
 
@@ -172,7 +172,7 @@ export function PricingSection() {
 
         {/* Bottom Note */}
         <p className="mt-12 text-center text-sm text-muted-foreground">
-          All plans include x402 verification, audit logs, and EVM testnet access.{" "}
+          All plans include x402 verification, audit logs, and EVM chain access.{" "}
           <a href="#" className="underline underline-offset-4 hover:text-foreground transition-colors">
             Compare all features
           </a>

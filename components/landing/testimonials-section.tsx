@@ -52,7 +52,7 @@ export function TestimonialsSection() {
               ArcenPay.
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
-              Join the waitlist for early API access. Start on EVM testnets — no credit card required.
+              Join the waitlist for early API access. Go live across EVM-compatible chains — no credit card required.
             </p>
 
             {submitted ? (

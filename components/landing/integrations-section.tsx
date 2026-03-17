@@ -4,7 +4,6 @@ import { useEffect, useState, useRef } from "react";
 import {
   NetworkEthereum,
   NetworkBase,
-  NetworkBaseSepolia,
   NetworkOptimism,
   NetworkArbitrumOne,
   NetworkPolygon,
@@ -18,6 +17,7 @@ import {
   NetworkMode,
   NetworkBlast,
   NetworkMantle,
+  NetworkMonad,
   NetworkGnosis,
   NetworkFantom,
   NetworkMoonbeam,
@@ -31,12 +31,17 @@ import {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyIcon = React.ComponentType<any>;
 
-type ChainEntry = { name: string; Icon: AnyIcon };
+type ChainEntry = {
+  name: string;
+  Icon?: AnyIcon;
+  logoSrc?: string;
+  logoAlt?: string;
+  iconVariant?: "branded" | "mono" | "background";
+};
 
 const rowOne: ChainEntry[] = [
   { name: "Ethereum",     Icon: NetworkEthereum          },
   { name: "Base",         Icon: NetworkBase               },
-  { name: "Base Sepolia", Icon: NetworkBaseSepolia        },
   { name: "Optimism",     Icon: NetworkOptimism           },
   { name: "Arbitrum",     Icon: NetworkArbitrumOne        },
   { name: "Polygon",      Icon: NetworkPolygon            },
@@ -52,7 +57,8 @@ const rowTwo: ChainEntry[] = [
   { name: "Celo",         Icon: NetworkCelo      },
   { name: "Mode",         Icon: NetworkMode      },
   { name: "Blast",        Icon: NetworkBlast     },
-  { name: "Mantle",       Icon: NetworkMantle    },
+  { name: "Mantle",       Icon: NetworkMantle, iconVariant: "background" },
+  { name: "Monad",        Icon: NetworkMonad     },
   { name: "Gnosis",       Icon: NetworkGnosis    },
   { name: "Fantom",       Icon: NetworkFantom    },
   { name: "Moonbeam",     Icon: NetworkMoonbeam  },
@@ -61,12 +67,22 @@ const rowTwo: ChainEntry[] = [
   { name: "Sonic",        Icon: NetworkSonic     },
   { name: "Unichain",     Icon: NetworkUnichain  },
   { name: "Fraxtal",      Icon: NetworkFraxtal   },
+  { name: "HeLa",         logoSrc: "/hela-logo.svg", logoAlt: "HeLa chain logo" },
 ];
 
 function ChainCard({ chain }: { chain: ChainEntry }) {
   return (
     <div className="shrink-0 flex items-center gap-3 px-5 py-3 border border-foreground/10 hover:border-foreground/20 hover:bg-foreground/[0.02] transition-all duration-300">
-      <chain.Icon size={32} variant="branded" className="shrink-0" />
+      {chain.Icon ? (
+        <chain.Icon size={32} variant={chain.iconVariant || "branded"} className="shrink-0" />
+      ) : (
+        <img
+          src={chain.logoSrc}
+          alt={chain.logoAlt || `${chain.name} logo`}
+          className="shrink-0 h-8 w-8 object-contain"
+          loading="lazy"
+        />
+      )}
       <span className="text-sm font-medium whitespace-nowrap">{chain.name}</span>
     </div>
   );
