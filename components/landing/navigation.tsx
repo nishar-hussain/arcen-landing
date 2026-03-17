@@ -9,7 +9,7 @@ const navLinks = [
   { name: "How it works", href: "#how-it-works" },
   { name: "Developers", href: "#developers" },
   { name: "Pricing", href: "#pricing" },
-  { name: "Security", href: "#security" },
+  { name: "SDK", href: "#security" },
 ];
 
 export function Navigation() {
