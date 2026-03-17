@@ -1,165 +1,96 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 
-const testimonials = [
+const earlyFeatures = [
   {
-    quote: "ArcenPay's x402 verification is the fastest we've seen. Our agents settle payments without any manual intervention.",
-    author: "Sarah Chen",
-    role: "CTO",
-    company: "Meridian Labs",
-    metric: "Sub-50ms x402 verification",
+    num: "01",
+    title: "x402 Settlement",
+    desc: "Replay-protected, timestamp-windowed payments on Base mainnet.",
   },
   {
-    quote: "The @meap/agent SDK gave our autonomous systems guardrails we actually trust in production.",
-    author: "Marcus Webb",
-    role: "Engineering Lead",
-    company: "Flux Systems",
-    metric: "Zero nonce replay incidents",
+    num: "02",
+    title: "Agent Payments",
+    desc: "Autonomous @meap/agent SDK with nonce and price guardrails.",
   },
   {
-    quote: "Subscriptions on Base with full autopay and audit trails. We replaced three fragile services with one SDK.",
-    author: "Elena Rodriguez",
-    role: "VP Engineering",
-    company: "Beacon AI",
-    metric: "99.99% settlement uptime",
+    num: "03",
+    title: "Subscriptions",
+    desc: "On-chain autopay with mint, renew, and cancel on Base.",
   },
   {
-    quote: "The invoice and compliance tooling made our US and India billing requirements a non-issue for GA.",
-    author: "James Liu",
-    role: "Founder",
-    company: "Prism Analytics",
-    metric: "US + India compliance at launch",
+    num: "04",
+    title: "US + India Compliance",
+    desc: "Signed invoices and tax tooling built in at GA.",
   },
 ];
 
 export function TestimonialsSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-        setIsAnimating(false);
-      }, 300);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const activeTestimonial = testimonials[activeIndex];
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (email) setSubmitted(true);
+  };
 
   return (
-    <section className="relative py-32 lg:py-40 border-t border-foreground/10 lg:pb-14">
+    <section className="relative py-32 lg:py-40 border-t border-foreground/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Section Label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            What people say
-          </span>
-          <div className="flex-1 h-px bg-foreground/10" />
-          <span className="font-mono text-xs text-muted-foreground">
-            {String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
-          </span>
-        </div>
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* Left */}
+          <div>
+            <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-6">
+              Early access
+            </span>
+            <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] mb-8">
+              Be the first
+              <br />
+              <span className="text-muted-foreground">to build with</span>
+              <br />
+              ArcenPay.
+            </h2>
+            <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
+              Join the waitlist for early API access. Start on Base Sepolia testnet — no credit card required.
+            </p>
 
-        {/* Main Quote */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-          <div className="lg:col-span-8">
-            <blockquote
-              className={`transition-all duration-300 ${
-                isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
-              }`}
-            >
-              <p className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-foreground">
-                "{activeTestimonial.quote}"
-              </p>
-            </blockquote>
-
-            {/* Author */}
-            <div
-              className={`mt-12 flex items-center gap-6 transition-all duration-300 delay-100 ${
-                isAnimating ? "opacity-0" : "opacity-100"
-              }`}
-            >
-              <div className="w-16 h-16 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center">
-                <span className="font-display text-2xl text-foreground">
-                  {activeTestimonial.author.charAt(0)}
-                </span>
+            {submitted ? (
+              <div className="flex items-center gap-3 text-foreground font-mono text-sm border border-foreground/20 px-6 py-4 w-fit">
+                <span className="w-2 h-2 rounded-full bg-green-500" />
+                You&apos;re on the list. We&apos;ll be in touch.
               </div>
-              <div>
-                <p className="text-lg font-medium text-foreground">{activeTestimonial.author}</p>
-                <p className="text-muted-foreground">
-                  {activeTestimonial.role}, {activeTestimonial.company}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Metric Highlight */}
-          <div className="lg:col-span-4 flex flex-col justify-center">
-            <div
-              className={`p-8 border border-foreground/10 transition-all duration-300 ${
-                isAnimating ? "opacity-0 scale-95" : "opacity-100 scale-100"
-              }`}
-            >
-              <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-4">
-                Key Result
-              </span>
-              <p className="font-display text-3xl md:text-4xl text-foreground">
-                {activeTestimonial.metric}
-              </p>
-            </div>
-
-            {/* Navigation Dots */}
-            <div className="flex gap-2 mt-8">
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setIsAnimating(true);
-                    setTimeout(() => {
-                      setActiveIndex(idx);
-                      setIsAnimating(false);
-                    }, 300);
-                  }}
-                  className={`h-2 transition-all duration-300 ${
-                    idx === activeIndex
-                      ? "w-8 bg-foreground"
-                      : "w-2 bg-foreground/20 hover:bg-foreground/40"
-                  }`}
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  required
+                  className="flex-1 px-4 py-3 border border-foreground/20 bg-transparent text-sm font-mono placeholder:text-muted-foreground focus:outline-none focus:border-foreground/60 transition-colors"
                 />
-              ))}
-            </div>
+                <button
+                  type="submit"
+                  className="px-6 py-3 bg-foreground text-background text-sm font-medium flex items-center gap-2 group hover:bg-foreground/90 transition-colors whitespace-nowrap"
+                >
+                  Join waitlist
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
+            )}
           </div>
-        </div>
 
-        {/* Company Logos Marquee Label */}
-        <div className="mt-24 pt-12 border-t border-foreground/10">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase mb-8 text-center">
-            Trusted by forward-thinking teams
-          </p>
-        </div>
-      </div>
-      
-      {/* Full-width marquee outside container */}
-      <div className="w-full">
-        <div className="flex gap-16 items-center marquee">
-          {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex gap-16 items-center shrink-0">
-              {["Meridian Labs", "Flux Systems", "Beacon AI", "Prism Analytics", "Nova Protocol", "Quantum Finance", "Atlas Chain", "Vertex DeFi"].map(
-                (company) => (
-                  <span
-                    key={`${setIdx}-${company}`}
-                    className="font-display text-xl md:text-2xl text-foreground/30 whitespace-nowrap hover:text-foreground transition-colors duration-300"
-                  >
-                    {company}
-                  </span>
-                )
-              )}
-            </div>
-          ))}
+          {/* Right — feature list */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-foreground/10">
+            {earlyFeatures.map((f) => (
+              <div key={f.num} className="bg-background p-8">
+                <span className="font-mono text-xs text-muted-foreground block mb-4">{f.num}</span>
+                <h3 className="font-medium text-foreground mb-2">{f.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

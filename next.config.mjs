@@ -6,6 +6,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  transpilePackages: ["@web3icons/react", "@web3icons/common"],
 }
 
 export default nextConfig

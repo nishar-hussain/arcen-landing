@@ -1,21 +1,76 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import {
+  NetworkEthereum,
+  NetworkBase,
+  NetworkBaseSepolia,
+  NetworkOptimism,
+  NetworkArbitrumOne,
+  NetworkPolygon,
+  NetworkPolygonZkevm,
+  NetworkAvalanche,
+  NetworkBinanceSmartChain,
+  NetworkLinea,
+  NetworkZksync,
+  NetworkScroll,
+  NetworkCelo,
+  NetworkMode,
+  NetworkBlast,
+  NetworkMantle,
+  NetworkGnosis,
+  NetworkFantom,
+  NetworkMoonbeam,
+  NetworkZora,
+  NetworkBerachain,
+  NetworkSonic,
+  NetworkUnichain,
+  NetworkFraxtal,
+} from "@web3icons/react";
 
-const integrations = [
-  { name: "Base", category: "Settlement Chain" },
-  { name: "Base Sepolia", category: "Testnet" },
-  { name: "Axelar", category: "Cross-chain" },
-  { name: "CCIP", category: "Cross-chain" },
-  { name: "Clerk", category: "Auth" },
-  { name: "SIWE", category: "Wallet Auth" },
-  { name: "The Graph", category: "Subgraph" },
-  { name: "Redis", category: "Queue" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "Vercel", category: "Hosting" },
-  { name: "GitHub", category: "CI/CD" },
-  { name: "x402", category: "Payment Protocol" },
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyIcon = React.ComponentType<any>;
+
+type ChainEntry = { name: string; Icon: AnyIcon };
+
+const rowOne: ChainEntry[] = [
+  { name: "Ethereum",     Icon: NetworkEthereum          },
+  { name: "Base",         Icon: NetworkBase               },
+  { name: "Base Sepolia", Icon: NetworkBaseSepolia        },
+  { name: "Optimism",     Icon: NetworkOptimism           },
+  { name: "Arbitrum",     Icon: NetworkArbitrumOne        },
+  { name: "Polygon",      Icon: NetworkPolygon            },
+  { name: "Avalanche",    Icon: NetworkAvalanche          },
+  { name: "BNB Chain",    Icon: NetworkBinanceSmartChain  },
+  { name: "Linea",        Icon: NetworkLinea              },
+  { name: "zkSync Era",   Icon: NetworkZksync             },
+  { name: "Scroll",       Icon: NetworkScroll             },
+  { name: "Polygon zkEVM",Icon: NetworkPolygonZkevm       },
 ];
+
+const rowTwo: ChainEntry[] = [
+  { name: "Celo",         Icon: NetworkCelo      },
+  { name: "Mode",         Icon: NetworkMode      },
+  { name: "Blast",        Icon: NetworkBlast     },
+  { name: "Mantle",       Icon: NetworkMantle    },
+  { name: "Gnosis",       Icon: NetworkGnosis    },
+  { name: "Fantom",       Icon: NetworkFantom    },
+  { name: "Moonbeam",     Icon: NetworkMoonbeam  },
+  { name: "Zora",         Icon: NetworkZora      },
+  { name: "Berachain",    Icon: NetworkBerachain },
+  { name: "Sonic",        Icon: NetworkSonic     },
+  { name: "Unichain",     Icon: NetworkUnichain  },
+  { name: "Fraxtal",      Icon: NetworkFraxtal   },
+];
+
+function ChainCard({ chain }: { chain: ChainEntry }) {
+  return (
+    <div className="shrink-0 flex items-center gap-3 px-5 py-3 border border-foreground/10 hover:border-foreground/20 hover:bg-foreground/[0.02] transition-all duration-300">
+      <chain.Icon size={32} variant="branded" className="shrink-0" />
+      <span className="text-sm font-medium whitespace-nowrap">{chain.name}</span>
+    </div>
+  );
+}
 
 export function IntegrationsSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -28,7 +83,6 @@ export function IntegrationsSection() {
       },
       { threshold: 0.1 }
     );
-
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
@@ -36,7 +90,6 @@ export function IntegrationsSection() {
   return (
     <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
         <div
           className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -44,7 +97,7 @@ export function IntegrationsSection() {
         >
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
             <span className="w-8 h-px bg-foreground/30" />
-            Integrations
+            EVM Chains
             <span className="w-8 h-px bg-foreground/30" />
           </span>
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
@@ -53,48 +106,31 @@ export function IntegrationsSection() {
             you already trust.
           </h2>
           <p className="text-xl text-muted-foreground">
-            Native integrations for every layer — chains, auth, queues, subgraphs, and hosting.
+            Deploy once, settle anywhere. ArcenPay works across every major EVM-compatible chain with cross-chain GMP via Axelar.
           </p>
         </div>
-
       </div>
-      
-      {/* Full-width marquees outside container */}
-      <div className="w-full mb-6">
-        <div className="flex gap-6 marquee">
+
+      {/* Row 1: Forward */}
+      <div className="w-full mb-4 overflow-hidden">
+        <div className="flex gap-3 marquee">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
-              {integrations.map((integration) => (
-                <div
-                  key={`${integration.name}-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
+            <div key={setIndex} className="flex gap-3 shrink-0">
+              {rowOne.map((chain) => (
+                <ChainCard key={`${chain.name}-${setIndex}`} chain={chain} />
               ))}
             </div>
           ))}
         </div>
       </div>
-      
-      {/* Reverse marquee */}
-      <div className="w-full">
-        <div className="flex gap-6 marquee-reverse">
+
+      {/* Row 2: Reverse */}
+      <div className="w-full overflow-hidden">
+        <div className="flex gap-3 marquee-reverse">
           {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
-              {[...integrations].reverse().map((integration) => (
-                <div
-                  key={`${integration.name}-reverse-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
+            <div key={setIndex} className="flex gap-3 shrink-0">
+              {rowTwo.map((chain) => (
+                <ChainCard key={`${chain.name}-${setIndex}`} chain={chain} />
               ))}
             </div>
           ))}
