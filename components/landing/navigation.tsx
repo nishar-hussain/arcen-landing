@@ -42,29 +42,26 @@ export function Navigation() {
       </div>
 
       <header
-        className={`fixed z-50 transition-all duration-500 ${
-          isScrolled
+        className={`fixed z-50 transition-all duration-500 ${isScrolled
             ? "top-14 left-4 right-4"
             : "top-10 left-0 right-0"
-        }`}
+          }`}
       >
         <nav
-          className={`mx-auto transition-all duration-500 ${
-            isScrolled || isMobileMenuOpen
+          className={`mx-auto transition-all duration-500 ${isScrolled || isMobileMenuOpen
               ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
               : "bg-transparent max-w-[1400px]"
-          }`}
+            }`}
         >
           <div
-            className={`flex items-center justify-between transition-all duration-500 px-6 lg:px-8 ${
-              isScrolled ? "h-14" : "h-20"
-            }`}
+            className={`flex items-center justify-between transition-all duration-500 px-6 lg:px-8 ${isScrolled ? "h-14" : "h-20"
+              }`}
           >
             {/* Logo */}
             <a href="#" className="flex items-center gap-2 group">
-              <Image 
-                src={logo} 
-                alt="ArcenPay Logo" 
+              <Image
+                src={logo}
+                alt="ArcenPay Logo"
                 className={`transition-all duration-500 ${isScrolled ? "h-6 w-auto" : "h-8 w-auto"}`}
                 priority
               />
@@ -116,11 +113,10 @@ export function Navigation() {
 
         {/* Mobile Menu - Full Screen Overlay */}
         <div
-          className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
-            isMobileMenuOpen
+          className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${isMobileMenuOpen
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
-          }`}
+            }`}
           style={{ top: 0 }}
         >
           <div className="flex flex-col h-full px-8 pt-28 pb-8">
@@ -131,11 +127,10 @@ export function Navigation() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-5xl font-display text-foreground hover:text-muted-foreground transition-all duration-500 ${
-                    isMobileMenuOpen
+                  className={`text-5xl font-display text-foreground hover:text-muted-foreground transition-all duration-500 ${isMobileMenuOpen
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-4"
-                  }`}
+                    }`}
                   style={{ transitionDelay: isMobileMenuOpen ? `${i * 75}ms` : "0ms" }}
                 >
                   {link.name}
@@ -144,12 +139,11 @@ export function Navigation() {
             </div>
 
             {/* Bottom CTAs */}
-            <div className={`flex gap-4 pt-8 border-t border-foreground/10 transition-all duration-500 ${
-              isMobileMenuOpen
+            <div className={`flex gap-4 pt-8 border-t border-foreground/10 transition-all duration-500 ${isMobileMenuOpen
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4"
-            }`}
-            style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
+              }`}
+              style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
             >
               <Button
                 variant="outline"
