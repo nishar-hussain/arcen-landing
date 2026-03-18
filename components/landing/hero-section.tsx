@@ -152,12 +152,12 @@ export function HeroSection() {
                 { value: "0", label: "unresolved audit findings", company: "SECURITY" },
                 { value: "16–20wk", label: "to GA release", company: "ROADMAP" },
               ].map((stat) => (
-                <div key={`${stat.company}-${i}`} className="flex items-baseline gap-4">
-                  <span className="text-4xl lg:text-5xl font-display">{stat.value}</span>
-                  <span className="text-sm text-muted-foreground">
-                    {stat.label}
-                    <span className="block font-mono text-xs mt-1">{stat.company}</span>
-                  </span>
+                <div key={`${stat.company}-${i}`} className="flex items-end gap-3 h-14">
+                  <span className="text-4xl lg:text-5xl font-display leading-[0.8] tracking-tight">{stat.value}</span>
+                  <div className="flex flex-col items-start justify-end pb-[2px]">
+                    <span className="text-sm font-medium text-foreground leading-tight whitespace-nowrap">{stat.label}</span>
+                    <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest leading-none mt-1 whitespace-nowrap">{stat.company}</span>
+                  </div>
                 </div>
               ))}
             </div>
