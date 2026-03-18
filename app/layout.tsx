@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Arcen - The Creative Platform',
-  description: 'The creative platform for teams who ship. Build, deploy, and scale with unprecedented velocity.',
+  title: 'ArcenPay - The Protocol for On-Chain Payments',
+  description: 'ArcenPay gives you the full stack to build, deploy, and scale crypto payment experiences—from subscriptions to agent payments.',
   generator: 'v0.app',
 }
 
