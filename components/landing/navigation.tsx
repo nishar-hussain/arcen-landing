@@ -35,7 +35,7 @@ export function Navigation() {
           <span className="hidden md:inline text-background/80">
             Waitlist is now open for teams building payment products.
           </span>
-          <a href="/waitlist" className="text-[rgb(0_0_0/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
+          <a href="/waitlist" className="text-[rgb(0_0_255/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
             Join waitlist
           </a>
         </div>
@@ -63,7 +63,7 @@ export function Navigation() {
                 src={logo}
                 alt="ArcenPay Logo"
                 className={`transition-all duration-500 ${isScrolled ? "h-6 w-auto" : "h-8 w-auto"}`}
-                style={{ filter: "brightness(0)" }}
+                style={{ filter: "brightness(0) saturate(100%) invert(9%) sepia(97%) saturate(6555%) hue-rotate(244deg) brightness(95%) contrast(156%)" }}
                 priority
               />
             </a>

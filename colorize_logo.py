@@ -23,7 +23,7 @@ def recolor_to_pure_blue(image_path):
                     new_r = 0
                     new_g = 0
                     new_b = min(255, int(l * (255 / 229))) # assuming original blue max component was around 229
-                    pixels[x, y] = (0, 0, 0, a)
+                    pixels[x, y] = (0, 0, 255, a)
 
     img.save(image_path)
     print("recolored")
