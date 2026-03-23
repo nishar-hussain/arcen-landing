@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { AnimatedSphere } from "./animated-sphere";
-
-const words = ["accept", "settle", "scale", "ship"];
+import { AnimatedSphere } from "./animated-sphere";const words = ["subscribe", "gate", "settle", "prove"];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);

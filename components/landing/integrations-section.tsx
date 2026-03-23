@@ -37,6 +37,7 @@ type ChainEntry = {
   logoSrc?: string;
   logoAlt?: string;
   iconVariant?: "branded" | "mono" | "background";
+  className?: string;
 };
 
 const rowOne: ChainEntry[] = [
@@ -51,6 +52,7 @@ const rowOne: ChainEntry[] = [
   { name: "zkSync Era",   Icon: NetworkZksync             },
   { name: "Scroll",       Icon: NetworkScroll             },
   { name: "Polygon zkEVM",Icon: NetworkPolygonZkevm       },
+  { name: "Tempo",        logoSrc: "https://images.ctfassets.net/jmknojkteiuy/3dj5lB2pslSpiPcBvCP3wv/221e66b99d74791f613797c130009938/TEMPO-full-logo.svg", logoAlt: "Tempo logo", className: "dark:invert" },
 ];
 
 const rowTwo: ChainEntry[] = [
@@ -68,6 +70,7 @@ const rowTwo: ChainEntry[] = [
   { name: "Unichain",     Icon: NetworkUnichain  },
   { name: "Fraxtal",      Icon: NetworkFraxtal   },
   { name: "HeLa",         logoSrc: "/hela-logo.svg", logoAlt: "HeLa chain logo" },
+  { name: "Arc",          logoSrc: "https://cdn.prod.website-files.com/685311a976e7c248b5dfde95/688f6e47eca8d8e359537b5f_logo-ondark.svg", logoAlt: "Arc logo", className: "invert dark:invert-0" },
 ];
 
 function ChainCard({ chain }: { chain: ChainEntry }) {
@@ -75,13 +78,17 @@ function ChainCard({ chain }: { chain: ChainEntry }) {
     <div className="shrink-0 flex items-center gap-3 px-5 py-3 border border-foreground/10 hover:border-foreground/20 hover:bg-foreground/[0.02] transition-all duration-300">
       {chain.Icon ? (
         <chain.Icon size={32} variant={chain.iconVariant || "branded"} className="shrink-0" />
-      ) : (
+      ) : chain.logoSrc ? (
         <img
           src={chain.logoSrc}
           alt={chain.logoAlt || `${chain.name} logo`}
-          className="shrink-0 h-8 w-8 object-contain"
+          className={`shrink-0 h-7 w-auto max-w-[60px] object-contain object-left ${chain.className || ""}`}
           loading="lazy"
         />
+      ) : (
+        <div className="w-8 h-8 rounded-full bg-foreground/10 text-foreground flex items-center justify-center font-bold text-sm shrink-0">
+          {chain.name.charAt(0)}
+        </div>
       )}
       <span className="text-sm font-medium whitespace-nowrap">{chain.name}</span>
     </div>
@@ -129,7 +136,7 @@ export function IntegrationsSection() {
 
       {/* Row 1: Forward */}
       <div className="w-full mb-4 overflow-hidden">
-        <div className="flex gap-3 marquee">
+        <div className="flex gap-3 marquee w-max hover:[animation-play-state:paused]">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex gap-3 shrink-0">
               {rowOne.map((chain) => (
@@ -142,7 +149,7 @@ export function IntegrationsSection() {
 
       {/* Row 2: Reverse */}
       <div className="w-full overflow-hidden">
-        <div className="flex gap-3 marquee-reverse">
+        <div className="flex gap-3 marquee-reverse w-max hover:[animation-play-state:paused]">
           {[...Array(2)].map((_, setIndex) => (
             <div key={setIndex} className="flex gap-3 shrink-0">
               {rowTwo.map((chain) => (
