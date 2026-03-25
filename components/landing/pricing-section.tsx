@@ -11,7 +11,7 @@ const plans = [
     features: [
       "100 x402 settlements/month",
       "EVM chain access",
-      "@meap/core + @meap/react",
+      "@arcenpay/core + @arcenpay/react",
       "Community support",
       "Basic audit log",
     ],
@@ -25,7 +25,7 @@ const plans = [
     features: [
       "Unlimited settlements",
       "EVM mainnets",
-      "Full SDK suite incl. @meap/agent",
+      "Full SDK suite incl. @arcenpay/agent",
       "Webhook delivery + retry",
       "Invoice generation + download",
       "RBAC + team management",

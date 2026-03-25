@@ -12,7 +12,7 @@ const earlyFeatures = [
   {
     num: "02",
     title: "Agent Payments",
-    desc: "Autonomous @meap/agent SDK with nonce and price guardrails.",
+    desc: "Autonomous @arcenpay/agent SDK with nonce and price guardrails.",
   },
   {
     num: "03",

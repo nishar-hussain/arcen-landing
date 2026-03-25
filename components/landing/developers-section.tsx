@@ -6,29 +6,29 @@ import { Copy, Check } from "lucide-react";
 const codeExamples = [
   {
     label: "Install",
-    code: `npm install @meap/core @meap/react @meap/agent
+    code: `npm install @arcenpay/core @arcenpay/react @arcenpay/agent
 
 # or
-yarn add @meap/core @meap/react
-pnpm add @meap/core @meap/agent`,
+yarn add @arcenpay/core @arcenpay/react
+pnpm add @arcenpay/core @arcenpay/agent`,
   },
   {
     label: "Subscribe",
-    code: `import { createClient } from '@meap/core'
+    code: `import { createClient } from '@arcenpay/core'
 
-const meap = createClient({
-  apiKey: process.env.MEAP_KEY,
+const arcenpay = createClient({
+  apiKey: process.env.ARCENPAY_KEY,
   defaultChain: 'ethereum'
 })
 
-const session = await meap.session.start({
+const session = await arcenpay.session.start({
   planId: 'pro-monthly',
   wallet: userAddress
 })`,
   },
   {
     label: "Agent",
-    code: `import { createAgent } from '@meap/agent'
+    code: `import { createAgent } from '@arcenpay/agent'
 
 const agent = createAgent({
   facilitator: process.env.FACILITATOR_URL,
@@ -133,8 +133,8 @@ export function DevelopersSection() {
               <span className="text-muted-foreground">One protocol.</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-              @meap/core for types and client logic. @meap/react for checkout UI.
-              @meap/agent for autonomous payment runtimes.
+              @arcenpay/core for types and client logic. @arcenpay/react for checkout UI.
+              @arcenpay/agent for autonomous payment runtimes.
             </p>
             
             {/* Features */}

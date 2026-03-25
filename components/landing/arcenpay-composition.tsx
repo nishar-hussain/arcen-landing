@@ -74,7 +74,7 @@ function SceneInstall({ opacity }: { opacity: number }) {
           <CodeLine startFrame={0}>
             <span style={{ color: GREEN }}>$</span>
             {tok(" npm install ", WHITE)}
-            {tok("@meap/core @meap/react @meap/agent", BLUE)}
+            {tok("@arcenpay/core @arcenpay/react @arcenpay/agent", BLUE)}
           </CodeLine>
           <CodeLine startFrame={20}>
             <span style={{ color: GRAY }}>  added 3 packages in 1.2s</span>
@@ -83,7 +83,7 @@ function SceneInstall({ opacity }: { opacity: number }) {
           <CodeLine startFrame={40}>
             <span style={{ color: GREEN }}>$</span>
             {tok(" pnpm install ", WHITE)}
-            {tok("@meap/core", BLUE)}
+            {tok("@arcenpay/core", BLUE)}
           </CodeLine>
           <CodeLine startFrame={60}>
             <span style={{ color: GRAY }}>  Packages: +1</span>
@@ -98,7 +98,7 @@ function SceneInstall({ opacity }: { opacity: number }) {
           <CodeLine startFrame={95}>
             <span style={{ color: GREEN }}>$</span>
             {tok(" yarn add ", WHITE)}
-            {tok("@meap/agent", BLUE)}
+            {tok("@arcenpay/agent", BLUE)}
           </CodeLine>
           <CodeLine startFrame={115}>
             <span style={{ color: GREEN }}>✓</span>
@@ -124,7 +124,7 @@ function SceneSubscription({ opacity }: { opacity: number }) {
         </div>
         <div style={{ padding: "24px 28px", minHeight: 280 }}>
           <CodeLine startFrame={0}>
-            {tok("import", PURPLE)}{tok(" { createClient } ", WHITE)}{tok("from", PURPLE)}{tok(" '@meap/core'", YELLOW)}
+            {tok("import", PURPLE)}{tok(" { createClient } ", WHITE)}{tok("from", PURPLE)}{tok(" '@arcenpay/core'", YELLOW)}
           </CodeLine>
           <CodeLine startFrame={10}><span style={{ color: GRAY }}></span></CodeLine>
           <CodeLine startFrame={15}>
@@ -253,7 +253,7 @@ function SceneAgent({ opacity }: { opacity: number }) {
         </div>
         <div style={{ padding: "24px 28px", minHeight: 260 }}>
           <CodeLine startFrame={0}>
-            {tok("import", PURPLE)}{tok(" { createAgent } ", WHITE)}{tok("from", PURPLE)}{tok(" '@meap/agent'", YELLOW)}
+            {tok("import", PURPLE)}{tok(" { createAgent } ", WHITE)}{tok("from", PURPLE)}{tok(" '@arcenpay/agent'", YELLOW)}
           </CodeLine>
           <CodeLine startFrame={10}><span style={{ color: GRAY }}></span></CodeLine>
           <CodeLine startFrame={15}>

@@ -7,10 +7,10 @@ const steps = [
     number: "I",
     title: "Connect your wallet",
     description: "Link your wallet with SIWE and connect your Clerk organization. Zero-config team onboarding with full RBAC from the start.",
-    code: `import { createClient } from '@meap/core'
+    code: `import { createClient } from '@arcenpay/core'
 
-const meap = createClient({
-  apiKey: process.env.MEAP_KEY,
+const arcenpay = createClient({
+  apiKey: process.env.ARCENPAY_KEY,
   defaultChain: 'ethereum'
 })`,
   },
@@ -18,7 +18,7 @@ const meap = createClient({
     number: "II",
     title: "Publish your plans",
     description: "Author subscription plans in the dashboard catalog, then publish with explicit on-chain sync status including tx hashes and per-entity outcomes.",
-    code: `await meap.catalog.publish({
+    code: `await arcenpay.catalog.publish({
   plan: 'pro-monthly',
   chains: ['ethereum', 'arbitrum', 'base', 'polygon'],
   sync: true
@@ -28,8 +28,8 @@ const meap = createClient({
   {
     number: "III",
     title: "Accept payments",
-    description: "Integrate @meap/react or @meap/agent and start accepting x402-verified payments across EVM-compatible chains with full audit trails.",
-    code: `import { CheckoutModal } from '@meap/react'
+    description: "Integrate @arcenpay/react or @arcenpay/agent and start accepting x402-verified payments across EVM-compatible chains with full audit trails.",
+    code: `import { CheckoutModal } from '@arcenpay/react'
 
 <CheckoutModal
   planId="pro-monthly"
