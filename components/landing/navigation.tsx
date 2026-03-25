@@ -63,7 +63,6 @@ export function Navigation() {
                 src={logo}
                 alt="ArcenPay Logo"
                 className={`transition-all duration-500 ${isScrolled ? "h-6 w-auto" : "h-8 w-auto"}`}
-                style={{ filter: "brightness(0) saturate(100%) invert(9%) sepia(97%) saturate(6555%) hue-rotate(244deg) brightness(95%) contrast(156%)" }}
                 priority
               />
             </a>

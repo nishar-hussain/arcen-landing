@@ -69,7 +69,7 @@ export function FooterSection() {
             {/* Brand Column */}
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <Image src={logo} alt="ArcenPay Logo" className="h-8 w-auto" style={{ filter: "brightness(0) saturate(100%) invert(9%) sepia(97%) saturate(6555%) hue-rotate(244deg) brightness(95%) contrast(156%)" }} />
+                <Image src={logo} alt="ArcenPay Logo" className="h-8 w-auto" />
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
@@ -120,7 +120,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            {currentYear} <Image src={logo} alt="ArcenPay Logo" className="h-4 w-auto opacity-50" style={{ filter: "brightness(0) saturate(100%) invert(9%) sepia(97%) saturate(6555%) hue-rotate(244deg) brightness(95%) contrast(156%)" }} /> . All rights reserved.
+            {currentYear} <Image src={logo} alt="ArcenPay Logo" className="h-4 w-auto opacity-50" /> . All rights reserved.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
