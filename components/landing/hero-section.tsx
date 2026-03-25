@@ -113,11 +113,14 @@ export function HeroSection() {
               }`}
           >
             <Button
+              asChild
               size="lg"
               className="bg-foreground text-background border border-transparent hover:bg-background hover:text-foreground hover:border-foreground px-8 h-14 text-base rounded-full group transition-all duration-300"
             >
-              Get API access
-              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              <a href="/waitlist">
+                Join waitlist
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </a>
             </Button>
             <Button
               size="lg"
