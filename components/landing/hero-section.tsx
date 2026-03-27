@@ -103,8 +103,7 @@ export function HeroSection() {
             className={`text-xl lg:text-2xl text-[lab(75_-1.67_4.32)] sm:text-muted-foreground leading-relaxed max-w-xl transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
           >
-            From subscriptions to agent payments. ArcenPay gives you
-            the full stack to build, deploy, and scale crypto payment experiences.
+            x402 verification, on-chain subscriptions, and agent-native payments — deployed on Base and Sepolia, open-source contracts, no custodian.
           </p>
 
           {/* CTAs */}
@@ -123,11 +122,12 @@ export function HeroSection() {
               </a>
             </Button>
             <Button
+              asChild
               size="lg"
               variant="outline"
               className="h-14 px-8 text-base rounded-full bg-background border border-foreground/20 text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-300"
             >
-              View docs
+              <a href="/#developers">View SDK docs</a>
             </Button>
           </div>
         </div>
@@ -143,10 +143,10 @@ export function HeroSection() {
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex gap-16">
               {[
-                { value: "99.99%", label: "settlement uptime", company: "BASE MAINNET" },
-                { value: "<50ms", label: "x402 verification", company: "FACILITATOR" },
-                { value: "0", label: "unresolved audit findings", company: "SECURITY" },
-                { value: "7", label: "contracts on Sepolia", company: "DEPLOYED" },
+                { value: "7", label: "audited contracts", company: "SEPOLIA DEPLOYED" },
+                { value: "<2s", label: "on-chain finality", company: "BASE NETWORK" },
+                { value: "ERC-7579", label: "autopay standard", company: "SUBSCRIPTIONS" },
+                { value: "100%", label: "non-custodial", company: "NO BRIDGE" },
               ].map((stat) => (
                 <div key={`${stat.company}-${i}`} className="flex items-end gap-3 h-14">
                   <span className="text-4xl lg:text-5xl font-display leading-[0.8] tracking-tight">{stat.value}</span>

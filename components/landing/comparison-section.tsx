@@ -66,15 +66,14 @@ export function ComparisonSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Better subscription<br/>
-            management, no extra cost
+            Why not just use Stripe?
           </h2>
           <p
-            className={`mt-6 text-sm text-muted-foreground max-w-xl mx-auto transition-all duration-700 delay-100 flex items-center justify-center gap-1 ${
+            className={`mt-6 text-sm text-muted-foreground max-w-xl mx-auto transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Costs the same as <span className="underline underline-offset-4 cursor-pointer text-muted-foreground hover:text-foreground transition-colors">Stripe billing</span>. See how we compare with other providers:
+            Stripe is great for card payments. ArcenPay is built for what comes after — on-chain settlement, non-custodial funds, and payments agents can make autonomously.
           </p>
         </div>
 
@@ -108,7 +107,7 @@ export function ComparisonSection() {
                   }`}
                 >
                   {isHighlighted && (
-                    <div className="absolute inset-0 bg-black opacity-100 pointer-events-none" />
+                    <div className="absolute inset-0 bg-foreground/[0.03] pointer-events-none" />
                   )}
 
                   {/* Stripe Cell */}
@@ -117,7 +116,7 @@ export function ComparisonSection() {
                       <span className="text-xs font-mono text-muted-foreground">{item.category}</span>
                       <Link2 className="w-3 h-3 text-muted-foreground" />
                     </div>
-                    <span className={`text-base lg:text-lg font-medium tracking-tight ${isHighlighted ? 'text-white' : 'text-foreground/80'}`}>
+                    <span className="text-base lg:text-lg font-medium tracking-tight text-foreground/80">
                       {item.stripe}
                     </span>
                   </div>
@@ -127,7 +126,7 @@ export function ComparisonSection() {
                     <div className="flex items-center justify-center gap-1.5 mb-4 opacity-60">
                       <span className="text-xs font-mono text-muted-foreground">{item.category}</span>
                     </div>
-                    <span className={`text-base lg:text-lg font-medium tracking-tight ${isHighlighted ? 'text-white' : 'text-foreground'}`}>
+                    <span className="text-base lg:text-lg font-medium tracking-tight text-foreground">
                       {item.arcenpay}
                     </span>
                   </div>

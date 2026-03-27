@@ -151,40 +151,48 @@ function AIVisual() {
 function CollabVisual() {
   return (
     <svg viewBox="0 0 200 160" className="w-full h-full">
-      {/* User A */}
-      <g>
-        <rect x="30" y="50" width="50" height="60" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
-        <text x="55" y="85" textAnchor="middle" fontSize="20" fontFamily="monospace" fill="currentColor">A</text>
-        <circle cx="55" cy="35" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
-      </g>
-      
-      {/* User B */}
-      <g>
-        <rect x="120" y="50" width="50" height="60" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
-        <text x="145" y="85" textAnchor="middle" fontSize="20" fontFamily="monospace" fill="currentColor">B</text>
-        <circle cx="145" cy="35" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
-      </g>
-      
-      {/* Connection */}
-      <line x1="80" y1="80" x2="120" y2="80" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4">
-        <animate attributeName="stroke-dashoffset" values="0;-8" dur="0.5s" repeatCount="indefinite" />
+      {/* Agent box */}
+      <rect x="10" y="60" width="52" height="36" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="36" y="74" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.5">AGENT</text>
+      <text x="36" y="86" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor">fetch()</text>
+
+      {/* Arrow agent → interceptor */}
+      <line x1="62" y1="78" x2="84" y2="78" stroke="currentColor" strokeWidth="1.5">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
       </line>
-      
-      {/* Data packet */}
-      <circle r="4" fill="currentColor">
-        <animateMotion dur="1.5s" repeatCount="indefinite">
-          <mpath href="#dataPath" />
-        </animateMotion>
-      </circle>
-      <path id="dataPath" d="M 80 80 L 120 80" fill="none" />
-      
-      {/* Sync indicator */}
-      <g transform="translate(100, 130)">
-        <circle r="6" fill="none" stroke="currentColor" strokeWidth="2">
-          <animate attributeName="r" values="6;10;6" dur="1s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite" />
+      <polygon points="84,74 92,78 84,82" fill="currentColor" opacity="0.7" />
+
+      {/* x402 interceptor */}
+      <rect x="92" y="56" width="48" height="44" rx="3" fill="currentColor" opacity="0.07" stroke="currentColor" strokeWidth="1.5" />
+      <text x="116" y="73" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.5">x402</text>
+      <text x="116" y="85" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="currentColor">sign</text>
+      <text x="116" y="95" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.6">+ nonce</text>
+
+      {/* Arrow interceptor → vault */}
+      <line x1="140" y1="78" x2="158" y2="78" stroke="currentColor" strokeWidth="1.5">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+      </line>
+      <polygon points="158,74 166,78 158,82" fill="currentColor" opacity="0.7" />
+
+      {/* SessionVault */}
+      <rect x="166" y="60" width="24" height="36" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <text x="178" y="74" textAnchor="middle" fontSize="6" fontFamily="monospace" fill="currentColor" opacity="0.5">vault</text>
+      {/* Balance bar */}
+      <rect x="170" y="79" width="16" height="4" rx="1" fill="currentColor" opacity="0.15" />
+      <rect x="170" y="79" width="10" height="4" rx="1" fill="currentColor" opacity="0.6">
+        <animate attributeName="width" values="16;6;16" dur="3.6s" repeatCount="indefinite" />
+      </rect>
+
+      {/* Receipt tick below */}
+      <g transform="translate(116, 120)">
+        <circle r="9" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.4">
+          <animate attributeName="opacity" values="0.2;0.7;0.2" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
         </circle>
+        <path d="M -4 0 L -1 3 L 5 -3" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.7">
+          <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+        </path>
       </g>
+      <text x="116" y="148" textAnchor="middle" fontSize="6" fontFamily="monospace" fill="currentColor" opacity="0.4">settled</text>
     </svg>
   );
 }

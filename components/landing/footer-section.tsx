@@ -36,24 +36,21 @@ const footerLinks = {
     { name: "SDK", href: "/#security" },
   ],
   Developers: [
-    { name: "Documentation", href: "#developers" },
-    { name: "SDK Reference", href: "#developers" },
-    { name: "API Docs", href: "#" },
+    { name: "Documentation", href: "/#developers" },
+    { name: "SDK Reference", href: "/#developers" },
   ],
   Company: [
     { name: "About us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "#" },
-    { name: "Terms", href: "#" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Terms", href: "/terms" },
   ],
 };
 
 const socialLinks = [
   { name: "X", href: "https://x.com/arcenpay", icon: XIcon },
-  { name: "LinkedIn", href: "#", icon: LinkedInIcon },
-  { name: "Telegram", href: "#", icon: TelegramIcon },
 ];
 
 export function FooterSection() {
@@ -121,7 +118,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            {currentYear} <Image src={logo} alt="ArcenPay Logo" className="h-4 w-auto opacity-50" /> . All rights reserved.
+            &copy; {currentYear} <Image src={logo} alt="ArcenPay Logo" className="h-4 w-auto opacity-50" /> ArcenPay. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-muted-foreground">

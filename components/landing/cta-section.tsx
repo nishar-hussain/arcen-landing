@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { AgentBattlePlayer } from "./agent-battle-player";
 
 export function CtaSection() {
@@ -32,8 +31,7 @@ export function CtaSection() {
         </div>
 
         {/* Content Layout */}
-        <div className="relative z-10 w-full h-full flex flex-col justify-between p-8 md:p-12 lg:p-20 min-h-[500px] lg:min-h-[700px]">
-        </div>
+        <div className="relative z-10 w-full h-full min-h-[500px] lg:min-h-[700px]" />
       </div>
     </section>
   );

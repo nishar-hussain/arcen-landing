@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
+const planLinks: Record<string, string> = {
+  Developer: "/waitlist",
+  Growth: "/waitlist",
+  Enterprise: "/contact",
+};
+
 const plans = [
   {
     name: "Developer",
@@ -152,7 +158,8 @@ export function PricingSection() {
               </ul>
 
               {/* CTA */}
-              <button
+              <a
+                href={planLinks[plan.name]}
                 className={`w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group ${plan.popular
                     ? "bg-foreground text-primary-foreground hover:bg-foreground/90"
                     : "border border-foreground/20 text-foreground hover:border-foreground hover:bg-foreground/5"
@@ -160,7 +167,7 @@ export function PricingSection() {
               >
                 {plan.cta}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -168,7 +175,7 @@ export function PricingSection() {
         {/* Bottom Note */}
         <p className="mt-12 text-center text-sm text-muted-foreground">
           All plans include x402 verification, audit logs, and Sepolia testnet access.{" "}
-          <a href="#" className="underline underline-offset-4 hover:text-foreground transition-colors">
+          <a href="/pricing" className="underline underline-offset-4 hover:text-foreground transition-colors">
             Compare all features
           </a>
         </p>
