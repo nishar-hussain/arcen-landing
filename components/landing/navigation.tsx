@@ -11,7 +11,7 @@ const navLinks = [
   { name: "How it works", href: "/#how-it-works" },
   { name: "Developers", href: "/#developers" },
   { name: "Pricing", href: "/pricing" },
-  { name: "SDK", href: "/#security" },
+  { name: "Components", href: "/#security" },
 ];
 
 export function Navigation() {

@@ -2,9 +2,8 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
+import { ProductSection } from "@/components/landing/product-section";
 import { ComparisonSection } from "@/components/landing/comparison-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
-import { MetricsSection } from "@/components/landing/metrics-section";
 import { IntegrationsSection } from "@/components/landing/integrations-section";
 import { SecuritySection } from "@/components/landing/security-section";
 import { DevelopersSection } from "@/components/landing/developers-section";
@@ -21,8 +20,7 @@ export default function Home() {
       <FeaturesSection />
       <ComparisonSection />
       <HowItWorksSection />
-      <InfrastructureSection />
-      <MetricsSection />
+      <ProductSection />
       <IntegrationsSection />
       <SecuritySection />
       <DevelopersSection />

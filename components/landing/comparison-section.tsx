@@ -108,7 +108,7 @@ export function ComparisonSection() {
                   }`}
                 >
                   {isHighlighted && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-teal-500/20 opacity-100 pointer-events-none" />
+                    <div className="absolute inset-0 bg-black opacity-100 pointer-events-none" />
                   )}
 
                   {/* Stripe Cell */}

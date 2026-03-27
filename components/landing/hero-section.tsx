@@ -146,7 +146,7 @@ export function HeroSection() {
                 { value: "99.99%", label: "settlement uptime", company: "BASE MAINNET" },
                 { value: "<50ms", label: "x402 verification", company: "FACILITATOR" },
                 { value: "0", label: "unresolved audit findings", company: "SECURITY" },
-                { value: "16–20wk", label: "to GA release", company: "ROADMAP" },
+                { value: "7", label: "contracts on Sepolia", company: "DEPLOYED" },
               ].map((stat) => (
                 <div key={`${stat.company}-${i}`} className="flex items-end gap-3 h-14">
                   <span className="text-4xl lg:text-5xl font-display leading-[0.8] tracking-tight">{stat.value}</span>

@@ -6,25 +6,25 @@ const features = [
   {
     number: "01",
     title: "x402 Payment Protocol",
-    description: "Accept and verify payments with the open x402 protocol. Replay-protected, timestamp-windowed, and settlement-authorized out of the box.",
+    description: "Every payment carries a signed x402 HTTP header. The Facilitator validates the signature, timestamp window, and nonce before any resource is served — replay attacks are structurally impossible. No bridge, no custodian, no redirect.",
     visual: "deploy",
   },
   {
     number: "02",
     title: "On-Chain Subscriptions",
-    description: "Mint, renew, and cancel subscriptions across EVM-compatible chains. Full autopay lifecycle with nullifier protection, session settlement, and plan versioning.",
+    description: "Plans deploy to PlanFactory as on-chain records. Subscribers mint ERC-5643 NFTs via SubscriptionRegistry. ERC-7579 smart accounts handle recurring USDC pulls automatically — no wallet prompt on each billing cycle. Cancel by uninstalling the module.",
     visual: "ai",
   },
   {
     number: "03",
     title: "Agent Payments",
-    description: "Let autonomous agents fund sessions, negotiate x402, and settle payments with built-in nonce and price guardrails for safe autonomous runtimes.",
+    description: "Agents pre-fund a SessionVault with USDC to set a spending cap. ArcenPayAgent intercepts fetch() calls, attaches x402 headers, and settles against the vault balance. Every settlement is logged and verifiable — no human approval in the loop.",
     visual: "collab",
   },
   {
     number: "04",
-    title: "Invoice & Compliance",
-    description: "Generate signed invoices, credit notes, and tax-compliant billing for US and India. Durable delivery with idempotent retry and signed download.",
+    title: "Feature Flags & Entitlements",
+    description: "Create boolean, event, and trait flags in the dashboard and link them to subscription plan tiers. FeatureFlagGuard and useEntitlement resolve access directly from on-chain state — no backend middleware, no trust assumptions, no cache invalidation.",
     visual: "security",
   },
 ];

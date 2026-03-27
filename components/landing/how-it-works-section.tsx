@@ -6,37 +6,50 @@ const steps = [
   {
     number: "I",
     title: "Connect your wallet",
-    description: "Link your wallet with SIWE and connect your Clerk organization. Zero-config team onboarding with full RBAC from the start.",
-    code: `import { createClient } from '@arcenpay/core'
+    description: "Link your wallet with SIWE and wrap your app in ArcenPayProvider. Zero-config team onboarding with full RBAC — wagmi v2 and RainbowKit wired in from day one.",
+    code: `import { ArcenPayProvider } from '@arcenpay/react'
 
-const arcenpay = createClient({
-  apiKey: process.env.ARCENPAY_KEY,
-  defaultChain: 'ethereum'
-})`,
+export default function App({ children }) {
+  return (
+    <ArcenPayProvider
+      chainId={84532} // Base Sepolia
+      apiKey={process.env.ARCENPAY_KEY}
+    >
+      {children}
+    </ArcenPayProvider>
+  )
+}`,
   },
   {
     number: "II",
     title: "Publish your plans",
-    description: "Author subscription plans in the dashboard catalog, then publish with explicit on-chain sync status including tx hashes and per-entity outcomes.",
-    code: `await arcenpay.catalog.publish({
-  plan: 'pro-monthly',
-  chains: ['ethereum', 'arbitrum', 'base', 'polygon'],
-  sync: true
-  // returns per-entity sync outcome
+    description: "Author subscription plans in the dashboard catalog. Each plan is published directly to PlanFactory on-chain — tx hash and per-chain sync outcome returned immediately.",
+    code: `// Dashboard creates plan → PlanFactory contract
+// Or call the contract directly with wagmi:
+
+const { write } = useWriteContract()
+
+write({
+  address: planFactoryAddress,
+  abi: PlanFactoryABI,
+  functionName: 'createPlan',
+  args: [name, billingInterval, price]
 })`,
   },
   {
     number: "III",
-    title: "Accept payments",
-    description: "Integrate @arcenpay/react or @arcenpay/agent and start accepting x402-verified payments across EVM-compatible chains with full audit trails.",
-    code: `import { CheckoutModal } from '@arcenpay/react'
+    title: "Gate and settle",
+    description: "Drop in CheckoutModal for wallet-native subscription checkout. Use FeatureFlagGuard to gate features on-chain — no backend middleware, no iframes.",
+    code: `import { CheckoutModal, FeatureFlagGuard } from '@arcenpay/react'
 
 <CheckoutModal
   planId="pro-monthly"
-  onSuccess={(receipt) => {
-    // settlement confirmed on-chain
-  }}
-/>`,
+  onSuccess={(receipt) => console.log(receipt.txHash)}
+/>
+
+<FeatureFlagGuard flag="advanced-analytics">
+  <AnalyticsDashboard />
+</FeatureFlagGuard>`,
   },
 ];
 
@@ -97,7 +110,7 @@ export function HowItWorksSection() {
           >
             Three steps.
             <br />
-            <span className="text-background/50">Production payments.</span>
+            <span className="text-background/50">On-chain from the start.</span>
           </h2>
         </div>
 

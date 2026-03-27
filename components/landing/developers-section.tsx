@@ -6,57 +6,57 @@ import { Copy, Check } from "lucide-react";
 const codeExamples = [
   {
     label: "Install",
-    code: `npm install @arcenpay/core @arcenpay/react @arcenpay/agent
+    code: `npm install @arcenpay/sdk @arcenpay/react @arcenpay/agent
 
 # or
-yarn add @arcenpay/core @arcenpay/react
-pnpm add @arcenpay/core @arcenpay/agent`,
+yarn add @arcenpay/sdk @arcenpay/react
+pnpm add @arcenpay/sdk @arcenpay/agent`,
   },
   {
     label: "Subscribe",
-    code: `import { createClient } from '@arcenpay/core'
+    code: `import { ArcenPayProvider, CheckoutModal } from '@arcenpay/react'
 
-const arcenpay = createClient({
-  apiKey: process.env.ARCENPAY_KEY,
-  defaultChain: 'ethereum'
-})
-
-const session = await arcenpay.session.start({
-  planId: 'pro-monthly',
-  wallet: userAddress
-})`,
+function App() {
+  return (
+    <ArcenPayProvider chainId={84532} apiKey="ap_live_...">
+      <CheckoutModal
+        planId="pro-monthly"
+        onSuccess={(r) => redirect('/dashboard')}
+      />
+    </ArcenPayProvider>
+  )
+}`,
   },
   {
     label: "Agent",
-    code: `import { createAgent } from '@arcenpay/agent'
+    code: `import { ArcenPayAgent } from '@arcenpay/agent'
 
-const agent = createAgent({
-  facilitator: process.env.FACILITATOR_URL,
-  maxPrice: '0.01',
-  nonceGuard: true
+const agent = new ArcenPayAgent({
+  facilitatorUrl: process.env.FACILITATOR_URL,
+  sessionId: 'ses_abc123'
 })
 
 // Autonomous x402 fetch + settle
-const result = await agent.fetch(resourceUrl)`,
+const res = await agent.fetch('/api/premium-data')`,
   },
 ];
 
 const features = [
   {
     title: "Drop-in React UI",
-    description: "CheckoutButton, SubscriptionCard, and WalletConnect — all wallet-native, no iframes."
+    description: "CheckoutModal, PricingTable, SubscriptionStatus, FeatureFlagGuard — wallet-native, no iframes."
   },
   {
     title: "TypeScript native",
-    description: "Full type safety with semver-locked public API."
+    description: "50+ exported types from @arcenpay/sdk. Full type safety with semver-locked public API."
   },
   {
-    title: "Chain explorer links",
-    description: "Deterministic explorer links by chain for every settlement."
+    title: "wagmi v2 + viem v2",
+    description: "Built on wagmi v2 and viem v2. useEntitlement hook for on-chain access checks."
   },
   {
     title: "Agent-ready",
-    description: "Nonce/price guardrails for safe autonomous payment runtimes."
+    description: "ArcenPayAgent class with SessionVault integration and x402 fetch interception."
   },
 ];
 
@@ -135,10 +135,10 @@ export function DevelopersSection() {
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
               <span className="text-foreground font-medium">@arcenpay/react</span> gives
               you drop-in wallet-native checkout components — no iframes, no redirects.{" "}
-              <span className="text-foreground font-medium">@arcenpay/core</span> for
-              server-side logic.{" "}
+              <span className="text-foreground font-medium">@arcenpay/sdk</span> exports
+              ABIs, contract addresses, and 50+ shared types.{" "}
               <span className="text-foreground font-medium">@arcenpay/agent</span> for
-              autonomous payment runtimes.
+              autonomous x402 payment runtimes.
             </p>
             
             {/* Features */}

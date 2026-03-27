@@ -21,8 +21,8 @@ const earlyFeatures = [
   },
   {
     num: "04",
-    title: "US + India Compliance",
-    desc: "Signed invoices and tax tooling built in at GA.",
+    title: "Feature Gating",
+    desc: "FeatureFlagGuard components and useEntitlement hook for on-chain access control per plan.",
   },
 ];
 

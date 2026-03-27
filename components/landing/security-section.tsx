@@ -6,27 +6,27 @@ import { Blocks, GripVertical, MousePointer2, Sparkles } from "lucide-react";
 const sdkFeatures = [
   {
     icon: Blocks,
-    title: "Composable Pricing Blocks",
-    description: "Drop in plan cards, comparison tables, and toggle controls with one SDK import.",
+    title: "CheckoutModal & PricingTable",
+    description: "Drop in wallet-native subscription checkout and plan comparison with one @arcenpay/react import.",
   },
   {
     icon: MousePointer2,
-    title: "Drag and Drop Builder",
-    description: "Reorder plans visually, snap components into sections, and publish without hand-tuning layout code.",
+    title: "Visual Component Builder",
+    description: "Reorder and configure subscription UI blocks in the dashboard — publish without hand-tuning layout code.",
   },
   {
     icon: Sparkles,
-    title: "Production Ready Output",
-    description: "Generate clean React components with deterministic props, tokens, and responsive behavior.",
+    title: "ArcenEmbed for iframeless embeds",
+    description: "Embed pricing pages and checkout flows in any host app using ArcenEmbed with design token support.",
   },
 ];
 
-const sdkTags = ["React", "Next.js", "Vue", "Tailwind", "TypeScript"];
+const sdkTags = ["React", "Next.js", "wagmi v2", "Tailwind", "TypeScript"];
 
 const pricingCards = [
-  { name: "Starter", price: "$19", copy: "For solo builders" },
-  { name: "Growth", price: "$79", copy: "For scaling teams" },
-  { name: "Scale", price: "$249", copy: "For enterprise GTM" },
+  { name: "Developer", price: "Free", copy: "Testnet & Sepolia" },
+  { name: "Growth", price: "Waitlist", copy: "Full SDK + webhooks" },
+  { name: "Enterprise", price: "Custom", copy: "SLA + compliance" },
 ];
 
 const dragTargets = [
@@ -82,17 +82,17 @@ export function SecuritySection() {
           >
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
               <span className="w-8 h-px bg-foreground/30" />
-              Frontend SDK
+              Components
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Frontend SDK
+              Component builder
               <br />
-              for SaaS pricing.
+              for subscription UX.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              We also provide a frontend SDK for pricing experiences. Build SaaS pricing pages
-              with drag and drop components, then ship production-ready UI without rebuilding
-              the same blocks every sprint.
+              Build subscription pricing pages with @arcenpay/react components. Configure
+              layouts visually in the dashboard, then embed anywhere with ArcenEmbed — no
+              iframes, full design token control.
             </p>
 
             {/* SDK Tags */}
@@ -153,7 +153,7 @@ export function SecuritySection() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <p className="text-xs font-mono text-muted-foreground">Pricing Canvas</p>
+                  <p className="text-xs font-mono text-muted-foreground">Subscription Canvas</p>
                   <span className="text-[11px] px-2 py-1 border border-foreground/15 text-muted-foreground">
                     drag and drop
                   </span>
@@ -185,11 +185,11 @@ export function SecuritySection() {
                   }}
                 >
                   <GripVertical className="w-3.5 h-3.5 text-muted-foreground" />
-                  <span className="text-[11px] font-mono">pricing-card.tsx</span>
+                  <span className="text-[11px] font-mono">checkout-modal.tsx</span>
                 </div>
 
                 <div className="mt-5 border border-foreground/10 bg-background/60 p-3">
-                  <p className="text-[11px] font-mono text-muted-foreground mb-2">generated snippet</p>
+                  <p className="text-[11px] font-mono text-muted-foreground mb-2">checkout-block.tsx</p>
                   <div className="space-y-2">
                     {pricingCards.map((plan, index) => (
                       <div key={plan.name} className="h-2 bg-foreground/8 overflow-hidden">

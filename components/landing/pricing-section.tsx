@@ -9,9 +9,9 @@ const plans = [
     description: "For individuals and early-stage projects",
     price: { monthly: 0, annual: 0 },
     features: [
-      "100 x402 settlements/month",
+      "Testnet & Sepolia access",
       "EVM chain access",
-      "@arcenpay/core + @arcenpay/react",
+      "@arcenpay/sdk + @arcenpay/react",
       "Community support",
       "Basic audit log",
     ],
@@ -24,8 +24,8 @@ const plans = [
     price: { monthly: 49, annual: 39 },
     features: [
       "Unlimited settlements",
-      "EVM mainnets",
-      "Full SDK suite incl. @arcenpay/agent",
+      "Base + Base Sepolia mainnet",
+      "Full SDK: @arcenpay/sdk, @arcenpay/react, @arcenpay/agent",
       "Webhook delivery + retry",
       "Invoice generation + download",
       "RBAC + team management",
@@ -167,7 +167,7 @@ export function PricingSection() {
 
         {/* Bottom Note */}
         <p className="mt-12 text-center text-sm text-muted-foreground">
-          All plans include x402 verification, audit logs, and EVM chain access.{" "}
+          All plans include x402 verification, audit logs, and Sepolia testnet access.{" "}
           <a href="#" className="underline underline-offset-4 hover:text-foreground transition-colors">
             Compare all features
           </a>

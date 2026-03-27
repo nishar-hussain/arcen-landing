@@ -19,9 +19,9 @@ const commitments = [
     note: "GA gate — external security audit",
   },
   {
-    value: "16–20wk",
-    label: "To GA release",
-    note: "From protocol to production",
+    value: "7",
+    label: "Deployed contracts",
+    note: "Live on Sepolia — PlanFactory, SessionVault, SubscriptionRegistry & more",
   },
 ];
 
