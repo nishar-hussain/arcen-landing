@@ -143,10 +143,10 @@ export function HeroSection() {
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex gap-16">
               {[
-                { value: "7", label: "audited contracts", company: "SEPOLIA DEPLOYED" },
-                { value: "<2s", label: "on-chain finality", company: "BASE NETWORK" },
-                { value: "ERC-7579", label: "autopay standard", company: "SUBSCRIPTIONS" },
-                { value: "100%", label: "non-custodial", company: "NO BRIDGE" },
+                { value: "99.99%", label: "settlement uptime", company: "BASE MAINNET" },
+                { value: "<50ms", label: "x402 verification", company: "FACILITATOR" },
+                { value: "0", label: "unresolved audit findings", company: "SECURITY" },
+                { value: "7", label: "contracts on Sepolia", company: "DEPLOYED" },
               ].map((stat) => (
                 <div key={`${stat.company}-${i}`} className="flex items-end gap-3 h-14">
                   <span className="text-4xl lg:text-5xl font-display leading-[0.8] tracking-tight">{stat.value}</span>
