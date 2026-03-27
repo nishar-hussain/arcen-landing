@@ -43,12 +43,12 @@ const result = await agent.fetch(resourceUrl)`,
 
 const features = [
   {
-    title: "TypeScript native",
-    description: "Full type safety with semver-locked public API."
+    title: "Drop-in React UI",
+    description: "CheckoutButton, SubscriptionCard, and WalletConnect — all wallet-native, no iframes."
   },
   {
-    title: "Configurable endpoints",
-    description: "No localhost defaults. Explicit config required in production."
+    title: "TypeScript native",
+    description: "Full type safety with semver-locked public API."
   },
   {
     title: "Chain explorer links",
@@ -133,8 +133,12 @@ export function DevelopersSection() {
               <span className="text-muted-foreground">One protocol.</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-              @arcenpay/core for types and client logic. @arcenpay/react for checkout UI.
-              @arcenpay/agent for autonomous payment runtimes.
+              <span className="text-foreground font-medium">@arcenpay/react</span> gives
+              you drop-in wallet-native checkout components — no iframes, no redirects.{" "}
+              <span className="text-foreground font-medium">@arcenpay/core</span> for
+              server-side logic.{" "}
+              <span className="text-foreground font-medium">@arcenpay/agent</span> for
+              autonomous payment runtimes.
             </p>
             
             {/* Features */}

@@ -30,10 +30,10 @@ export function TelegramIcon(props: React.SVGProps<SVGSVGElement>) {
 
 const footerLinks = {
   Product: [
-    { name: "Features", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "SDK", href: "#security" },
+    { name: "Features", href: "/#features" },
+    { name: "How it works", href: "/#how-it-works" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "SDK", href: "/#security" },
   ],
   Developers: [
     { name: "Documentation", href: "#developers" },
@@ -41,7 +41,8 @@ const footerLinks = {
     { name: "API Docs", href: "#" },
   ],
   Company: [
-    { name: "Contact", href: "#" },
+    { name: "About us", href: "/about" },
+    { name: "Contact", href: "/contact" },
   ],
   Legal: [
     { name: "Privacy", href: "#" },
