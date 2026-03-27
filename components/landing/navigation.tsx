@@ -7,11 +7,11 @@ import Image from "next/image";
 import logo from "@/app/bglogo.png";
 
 const navLinks = [
-  { name: "Features", href: "#features" },
-  { name: "How it works", href: "#how-it-works" },
-  { name: "Developers", href: "#developers" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "SDK", href: "#security" },
+  { name: "Features", href: "/#features" },
+  { name: "How it works", href: "/#how-it-works" },
+  { name: "Developers", href: "/#developers" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "SDK", href: "/#security" },
 ];
 
 export function Navigation() {
