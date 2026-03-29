@@ -31,6 +31,7 @@ export function Navigation() {
       {/* Announcement Bar */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-10 border-b border-foreground/10 bg-foreground text-background">
         <div className="max-w-[1400px] mx-auto h-full px-4 lg:px-12 flex items-center justify-center gap-3 text-xs sm:text-sm">
+          <span className="font-mono uppercase tracking-widest text-background/50">Announcement</span>
           <span className="text-background/80">
             Waitlist is now open for teams building payment products.
           </span>
