@@ -31,12 +31,11 @@ export function Navigation() {
       {/* Announcement Bar */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-10 border-b border-foreground/10 bg-foreground text-background">
         <div className="max-w-[1400px] mx-auto h-full px-4 lg:px-12 flex items-center justify-center gap-3 text-xs sm:text-sm">
-          <span className="font-mono uppercase tracking-widest text-background/50">Private beta</span>
-          <span className="hidden md:inline text-background/80">
-            x402 Protocol is live on Sepolia — 7 contracts deployed.
+          <span className="text-background/80">
+            Waitlist is now open for teams building payment products.
           </span>
           <a href="/waitlist" className="text-[rgb(0_0_255/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
-            Get early access
+            Join waitlist
           </a>
         </div>
       </div>
