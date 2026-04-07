@@ -3,29 +3,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-const earlyFeatures = [
-  {
-    num: "01",
-    title: "x402 Settlement",
-    desc: "Replay-protected, timestamp-windowed payments across EVM-compatible chains.",
-  },
-  {
-    num: "02",
-    title: "Agent Payments",
-    desc: "Autonomous @arcenpay/agent SDK with nonce and price guardrails.",
-  },
-  {
-    num: "03",
-    title: "Subscriptions",
-    desc: "On-chain autopay with mint, renew, and cancel across EVM-compatible chains.",
-  },
-  {
-    num: "04",
-    title: "Feature Gating",
-    desc: "FeatureFlagGuard components and useEntitlement hook for on-chain access control per plan.",
-  },
-];
-
 export function TestimonialsSection() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -67,8 +44,7 @@ export function TestimonialsSection() {
   return (
     <section className="relative py-32 lg:py-40 border-t border-foreground/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left */}
+        <div className="max-w-3xl">
           <div>
             <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-6">
               Early access
@@ -112,17 +88,6 @@ export function TestimonialsSection() {
             {errorMessage && (
               <p className="mt-3 text-sm text-red-600">{errorMessage}</p>
             )}
-          </div>
-
-          {/* Right — feature list */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-foreground/10">
-            {earlyFeatures.map((f) => (
-              <div key={f.num} className="bg-background p-8">
-                <span className="font-mono text-xs text-muted-foreground block mb-4">{f.num}</span>
-                <h3 className="font-medium text-foreground mb-2">{f.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

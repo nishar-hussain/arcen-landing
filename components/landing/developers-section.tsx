@@ -44,19 +44,19 @@ const res = await agent.fetch('/api/premium-data')`,
 const features = [
   {
     title: "Drop-in React UI",
-    description: "CheckoutModal, PricingTable, SubscriptionStatus, FeatureFlagGuard — wallet-native, no iframes."
+    description: "Use CheckoutModal, PricingTable, SubscriptionStatus, and FeatureFlagGuard directly in your React app. No iframes and no redirect-heavy flow."
   },
   {
-    title: "TypeScript native",
-    description: "50+ exported types from @arcenpay/sdk. Full type safety with semver-locked public API."
+    title: "TypeScript-first",
+    description: "@arcenpay/sdk ships with 50+ exported types, so your app stays type-safe from checkout to entitlement checks."
   },
   {
     title: "wagmi v2 + viem v2",
-    description: "Built on wagmi v2 and viem v2. useEntitlement hook for on-chain access checks."
+    description: "Built for wagmi v2 and viem v2, with a useEntitlement hook to handle on-chain access checks in one place."
   },
   {
-    title: "Agent-ready",
-    description: "ArcenPayAgent class with SessionVault integration and x402 fetch interception."
+    title: "Works with agents",
+    description: "ArcenPayAgent plugs into SessionVault and handles x402 fetch interception for automated payment flows."
   },
 ];
 

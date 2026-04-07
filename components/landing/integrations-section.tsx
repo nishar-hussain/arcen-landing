@@ -7,25 +7,7 @@ import {
   NetworkOptimism,
   NetworkArbitrumOne,
   NetworkPolygon,
-  NetworkPolygonZkevm,
   NetworkAvalanche,
-  NetworkBinanceSmartChain,
-  NetworkLinea,
-  NetworkZksync,
-  NetworkScroll,
-  NetworkCelo,
-  NetworkMode,
-  NetworkBlast,
-  NetworkMantle,
-  NetworkMonad,
-  NetworkGnosis,
-  NetworkFantom,
-  NetworkMoonbeam,
-  NetworkZora,
-  NetworkBerachain,
-  NetworkSonic,
-  NetworkUnichain,
-  NetworkFraxtal,
 } from "@web3icons/react";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,36 +23,21 @@ type ChainEntry = {
 };
 
 const rowOne: ChainEntry[] = [
-  { name: "Ethereum",     Icon: NetworkEthereum          },
-  { name: "Base",         Icon: NetworkBase               },
-  { name: "Optimism",     Icon: NetworkOptimism           },
-  { name: "Arbitrum",     Icon: NetworkArbitrumOne        },
-  { name: "Polygon",      Icon: NetworkPolygon            },
-  { name: "Avalanche",    Icon: NetworkAvalanche          },
-  { name: "BNB Chain",    Icon: NetworkBinanceSmartChain  },
-  { name: "Linea",        Icon: NetworkLinea              },
-  { name: "zkSync Era",   Icon: NetworkZksync             },
-  { name: "Scroll",       Icon: NetworkScroll             },
-  { name: "Polygon zkEVM",Icon: NetworkPolygonZkevm       },
-  { name: "Tempo",        logoSrc: "https://images.ctfassets.net/jmknojkteiuy/3dj5lB2pslSpiPcBvCP3wv/221e66b99d74791f613797c130009938/TEMPO-full-logo.svg", logoAlt: "Tempo logo", className: "dark:invert" },
+  { name: "Ethereum Sepolia", Icon: NetworkEthereum },
+  { name: "Base Sepolia", Icon: NetworkBase },
+  { name: "OP Sepolia", Icon: NetworkOptimism },
+  { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
+  { name: "Polygon Amoy", Icon: NetworkPolygon },
+  { name: "Avalanche Fuji", Icon: NetworkAvalanche },
 ];
 
 const rowTwo: ChainEntry[] = [
-  { name: "Celo",         Icon: NetworkCelo      },
-  { name: "Mode",         Icon: NetworkMode      },
-  { name: "Blast",        Icon: NetworkBlast     },
-  { name: "Mantle",       Icon: NetworkMantle, iconVariant: "background" },
-  { name: "Monad",        Icon: NetworkMonad     },
-  { name: "Gnosis",       Icon: NetworkGnosis    },
-  { name: "Fantom",       Icon: NetworkFantom    },
-  { name: "Moonbeam",     Icon: NetworkMoonbeam  },
-  { name: "Zora",         Icon: NetworkZora      },
-  { name: "Berachain",    Icon: NetworkBerachain },
-  { name: "Sonic",        Icon: NetworkSonic     },
-  { name: "Unichain",     Icon: NetworkUnichain  },
-  { name: "Fraxtal",      Icon: NetworkFraxtal   },
-  { name: "HeLa",         logoSrc: "/hela-logo.svg", logoAlt: "HeLa chain logo" },
-  { name: "Arc",          logoSrc: "https://cdn.prod.website-files.com/685311a976e7c248b5dfde95/688f6e47eca8d8e359537b5f_logo-ondark.svg", logoAlt: "Arc logo", className: "invert dark:invert-0" },
+  { name: "Avalanche Fuji", Icon: NetworkAvalanche },
+  { name: "Polygon Amoy", Icon: NetworkPolygon },
+  { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
+  { name: "OP Sepolia", Icon: NetworkOptimism },
+  { name: "Base Sepolia", Icon: NetworkBase },
+  { name: "Ethereum Sepolia", Icon: NetworkEthereum },
 ];
 
 function ChainCard({ chain }: { chain: ChainEntry }) {
@@ -111,26 +78,23 @@ export function IntegrationsSection() {
   }, []);
 
   return (
-    <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="integrations" ref={sectionRef} className="relative py-14 lg:py-20 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div
-          className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
+          className={`text-center max-w-3xl mx-auto mb-8 lg:mb-12 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4">
             <span className="w-8 h-px bg-foreground/30" />
-            EVM Chains
+            Supported Networks
             <span className="w-8 h-px bg-foreground/30" />
           </span>
-          <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Built on the stack
+          <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
+            Live testnet coverage
             <br />
-            you already trust.
+            for ArcenPay.
           </h2>
-          <p className="text-xl text-muted-foreground">
-            Deploy once, settle anywhere. ArcenPay works across every major EVM-compatible chain with cross-chain GMP via Axelar.
-          </p>
         </div>
       </div>
 
