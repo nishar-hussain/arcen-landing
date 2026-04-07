@@ -5,39 +5,24 @@ import { Link2 } from "lucide-react";
 
 const comparisons = [
   {
-    category: "Crypto payments",
-    stripe: "USDC only — redirects to crypto.stripe.com",
-    arcenpay: "Multi-asset on-chain, no redirect",
+    category: "Eligibility & onboarding",
+    stripe: "US businesses only today, with payment-method approval in Dashboard",
+    arcenpay: "Global, wallet-native onboarding with no regional approval gate",
   },
   {
-    category: "Who can use it",
-    stripe: "US merchants only, approval required",
-    arcenpay: "Global, permissionless",
+    category: "Checkout experience",
+    stripe: "Customer is redirected to crypto.stripe.com to connect wallet and pay",
+    arcenpay: "Wallet-to-wallet flow stays in your product with no hosted redirect",
   },
   {
-    category: "How funds settle",
-    stripe: "Converted to USD in your Stripe balance",
-    arcenpay: "Native crypto, on-chain finality",
+    category: "Settlement destination",
+    stripe: "Stablecoin payments settle to your Stripe balance in USD",
+    arcenpay: "Funds settle on-chain in your wallet, in the asset you accept",
   },
   {
-    category: "Custody",
-    stripe: "Stripe holds and moves your funds",
-    arcenpay: "Non-custodial — you hold the keys",
-  },
-  {
-    category: "Chargebacks",
-    stripe: "Yes — disputes, holds, reversals",
-    arcenpay: "None — cryptographically final",
-  },
-  {
-    category: "AI agent payments",
-    stripe: "Not supported",
-    arcenpay: "Native x402 — agents pay autonomously",
-  },
-  {
-    category: "Subscriptions",
-    stripe: "Card-on-file, database records",
-    arcenpay: "On-chain autopay, nullifier-protected",
+    category: "Programmable payments",
+    stripe: "Built for merchant checkout, links, and invoicing flows",
+    arcenpay: "Built for on-chain automation, including subscription rails and agent payments",
   },
 ];
 
@@ -135,11 +120,10 @@ export function ComparisonSection() {
             })}
           </div>
         </div>
-        
-        <p className="mt-12 text-xs text-muted-foreground/40 text-center font-mono uppercase tracking-widest">
-          Example above is for standard integration comparisons.
-        </p>
 
+        <p className="mt-12 text-xs text-muted-foreground/40 text-center font-mono uppercase tracking-widest">
+          Based on current Stripe stablecoin flows and ArcenPay capabilities.
+        </p>
       </div>
     </section>
   );
