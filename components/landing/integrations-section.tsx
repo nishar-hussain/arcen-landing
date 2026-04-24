@@ -8,6 +8,13 @@ import {
   NetworkArbitrumOne,
   NetworkPolygon,
   NetworkAvalanche,
+  NetworkBinanceSmartChainTestnet,
+  NetworkScrollSepolia,
+  NetworkLineaSepolia,
+  NetworkBlastSepolia,
+  NetworkMantleSepolia,
+  NetworkModeSepolia,
+  NetworkZksyncSepolia,
 } from "@web3icons/react";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -29,9 +36,23 @@ const rowOne: ChainEntry[] = [
   { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
   { name: "Polygon Amoy", Icon: NetworkPolygon },
   { name: "Avalanche Fuji", Icon: NetworkAvalanche },
+  { name: "BNB Smart Chain Testnet", Icon: NetworkBinanceSmartChainTestnet },
+  { name: "Scroll Sepolia", Icon: NetworkScrollSepolia },
+  { name: "Linea Sepolia", Icon: NetworkLineaSepolia },
+  { name: "Blast Sepolia", Icon: NetworkBlastSepolia },
+  { name: "Mantle Sepolia", Icon: NetworkMantleSepolia },
+  { name: "Mode Sepolia", Icon: NetworkModeSepolia },
+  { name: "zkSync Sepolia", Icon: NetworkZksyncSepolia },
 ];
 
 const rowTwo: ChainEntry[] = [
+  { name: "zkSync Sepolia", Icon: NetworkZksyncSepolia },
+  { name: "Mode Sepolia", Icon: NetworkModeSepolia },
+  { name: "Mantle Sepolia", Icon: NetworkMantleSepolia },
+  { name: "Blast Sepolia", Icon: NetworkBlastSepolia },
+  { name: "Linea Sepolia", Icon: NetworkLineaSepolia },
+  { name: "Scroll Sepolia", Icon: NetworkScrollSepolia },
+  { name: "BNB Smart Chain Testnet", Icon: NetworkBinanceSmartChainTestnet },
   { name: "Avalanche Fuji", Icon: NetworkAvalanche },
   { name: "Polygon Amoy", Icon: NetworkPolygon },
   { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
