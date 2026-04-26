@@ -71,7 +71,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                Wallet-native billing infrastructure for x402 verification, subscriptions, and agent payments, with compliance-ready workflows for teams shipping on-chain products.
+                Billing infrastructure for wallet-native subscriptions, usage-based pricing, x402 payments, and agent commerce.
               </p>
 
               {/* Social Links */}

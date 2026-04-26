@@ -12,27 +12,28 @@ const planLinks: Record<string, string> = {
 const plans = [
   {
     name: "Developer",
-    description: "For individuals and early-stage teams",
+    description: "For builders validating wallet-native billing",
     price: { monthly: 0, annual: 0 },
     features: [
       "Testnet and Sepolia access",
-      "Core SDKs: @arcenpay/sdk, @arcenpay/react",
-      "Community support",
+      "React checkout components",
+      "Core SDK types and ABIs",
       "Basic audit logs",
+      "Community support",
     ],
     cta: "Start free",
     popular: false,
   },
   {
     name: "Growth",
-    description: "For teams shipping production payment flows",
+    description: "For teams preparing production billing",
     price: { monthly: 49, annual: 39 },
     features: [
       "Production billing workflows",
-      "SDK suite: @arcenpay/sdk, @arcenpay/react, @arcenpay/agent",
+      "React, SDK, and agent packages",
       "Webhook delivery with retries",
       "Invoice generation and downloads",
-      "RBAC and team management",
+      "Team access and RBAC",
       "Priority support",
     ],
     cta: "Start trial",
@@ -40,17 +41,15 @@ const plans = [
   },
   {
     name: "Enterprise",
-    description: "For high-scale and regulated environments",
+    description: "For teams with custom infrastructure needs",
     price: { monthly: null, annual: null },
     features: [
       "Everything in Growth",
-      "Advanced compliance support (US/India baseline)",
+      "Compliance workflow support",
       "Security review support",
-      "SLA options",
-      "Custom chain support",
+      "Custom chain or contract support",
+      "SSO and advanced access control",
       "Dedicated support channel",
-      "Custom contracts",
-      "SSO and advanced RBAC",
     ],
     cta: "Contact sales",
     popular: false,
@@ -69,12 +68,12 @@ export function PricingSection() {
             Pricing
           </span>
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground mb-6">
-            Pricing that scales
+            Start on testnet.
             <br />
-            <span className="text-stroke">with your product</span>
+            <span className="text-stroke">Scale when billing becomes real.</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Start on testnet, move to production when ready.
+            Use the free tier to build and test. Upgrade when you need production workflows, webhooks, invoices, team access, or guided support.
           </p>
         </div>
 

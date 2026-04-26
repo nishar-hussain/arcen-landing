@@ -15,7 +15,7 @@ yarn add @arcenpay/sdk @arcenpay/react @arcenpay/agent
 pnpm add @arcenpay/sdk @arcenpay/react @arcenpay/agent`,
   },
   {
-    label: "Subscribe",
+    label: "Checkout",
     code: `import { ArcenPayProvider, CheckoutModal } from '@arcenpay/react'
 
 function App() {
@@ -30,7 +30,7 @@ function App() {
 }`,
   },
   {
-    label: "Agent",
+    label: "Agent fetch",
     code: `import { ArcenPayAgent } from '@arcenpay/agent'
 
 const agent = new ArcenPayAgent({
@@ -45,20 +45,20 @@ const res = await agent.fetch('/api/premium-data')`,
 
 const features = [
   {
-    title: "Drop-in React UI",
-    description: "Use CheckoutModal, PricingTable, SubscriptionStatus, and FeatureFlagGuard directly in your React app. No iframe-first or redirect-heavy flow."
+    title: "React checkout components",
+    description: "Add CheckoutModal, PricingTable, SubscriptionStatus, and FeatureFlagGuard where your product already lives."
   },
   {
-    title: "TypeScript-first",
-    description: "@arcenpay/sdk exports shared types for checkout, subscriptions, and entitlement checks so product and billing logic stay aligned."
+    title: "Typed billing primitives",
+    description: "Use shared ABIs, addresses, and TypeScript types across checkout, subscriptions, usage, and entitlement checks."
   },
   {
-    title: "wagmi v2 + viem v2",
-    description: "Built for modern wallet stacks with useEntitlement and useEntitlementCheck hooks for access control."
+    title: "Wallet stack ready",
+    description: "Built around wagmi v2 and viem v2, so it fits modern EVM apps without a custom wallet layer."
   },
   {
-    title: "Agent-ready",
-    description: "ArcenPayAgent works as a fetch-compatible client for x402 negotiation and automated payment flows."
+    title: "Agent payment support",
+    description: "Use ArcenPayAgent when bots or AI agents need to negotiate x402 payments programmatically."
   },
 ];
 
@@ -76,18 +76,6 @@ const codeAnimationStyles = `
     }
   }
   
-  .dev-code-char {
-    opacity: 0;
-    filter: blur(8px);
-    animation: devCharReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  
-  @keyframes devCharReveal {
-    to {
-      opacity: 1;
-      filter: blur(0);
-    }
-  }
 `;
 
 export function DevelopersSection() {
@@ -130,17 +118,15 @@ export function DevelopersSection() {
               For developers
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Three packages.
+              Build billing once.
               <br />
-              <span className="text-muted-foreground">One integration surface.</span>
+              <span className="text-muted-foreground">Use it across checkout, access, and agents.</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-              <span className="text-foreground font-medium">@arcenpay/react</span> gives
-              you wallet-native checkout UI in your app.{" "}
-              <span className="text-foreground font-medium">@arcenpay/sdk</span> exports
-              shared ABIs, addresses, and typed contracts.{" "}
-              <span className="text-foreground font-medium">@arcenpay/agent</span> gives
-              you autonomous x402 payment flows for agents and bots.
+              ArcenPay gives your app the pieces to sell wallet-native subscriptions,
+              check access, and support x402 agent payments without rebuilding billing
+              logic from scratch. Use the React package for checkout UI, the SDK for
+              contracts and shared types, and the agent package for automated payment flows.
             </p>
             
             {/* Features */}
@@ -202,27 +188,15 @@ export function DevelopersSection() {
               </div>
               
               {/* Code content */}
-              <div className="p-8 font-mono text-sm bg-foreground/[0.01] min-h-[220px]">
-                <pre className="text-foreground/80">
+              <div className="p-8 font-mono text-sm bg-foreground/[0.01] min-h-[220px] overflow-x-auto">
+                <pre className="text-foreground/80 whitespace-pre min-w-max">
                   {codeExamples[activeTab].code.split('\n').map((line, lineIndex) => (
                     <div 
                       key={`${activeTab}-${lineIndex}`} 
                       className="leading-loose dev-code-line"
                       style={{ animationDelay: `${lineIndex * 80}ms` }}
                     >
-                      <span className="inline-flex">
-                        {line.split('').map((char, charIndex) => (
-                          <span
-                            key={`${activeTab}-${lineIndex}-${charIndex}`}
-                            className="dev-code-char"
-                            style={{
-                              animationDelay: `${lineIndex * 80 + charIndex * 15}ms`,
-                            }}
-                          >
-                            {char === ' ' ? '\u00A0' : char}
-                          </span>
-                        ))}
-                      </span>
+                      {line || "\u00A0"}
                     </div>
                   ))}
                 </pre>

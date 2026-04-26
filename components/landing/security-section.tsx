@@ -6,18 +6,18 @@ import { Blocks, GripVertical, MousePointer2, Sparkles } from "lucide-react";
 const sdkFeatures = [
   {
     icon: Blocks,
-    title: "CheckoutModal & PricingTable",
-    description: "Drop in wallet-native subscription checkout and plan comparison with one @arcenpay/react import.",
+    title: "Checkout and pricing blocks",
+    description: "Use ready-made subscription UI for plan comparison, checkout, and subscription status.",
   },
   {
     icon: MousePointer2,
-    title: "Visual Component Builder",
-    description: "Reorder and configure subscription UI blocks in the dashboard — publish without hand-tuning layout code.",
+    title: "Dashboard-controlled layouts",
+    description: "Adjust copy, order, and visible blocks from the dashboard without editing every host app.",
   },
   {
     icon: Sparkles,
-    title: "ArcenEmbed for iframeless embeds",
-    description: "Embed pricing pages and checkout flows in any host app using ArcenEmbed with design token support.",
+    title: "Iframeless embeds",
+    description: "Use ArcenEmbed to ship the same billing surface across multiple apps with consistent design tokens.",
   },
 ];
 
@@ -85,14 +85,14 @@ export function SecuritySection() {
               Components
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Component builder
+              Subscription UI
               <br />
-              for subscription UX.
+              that matches your product.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Build subscription pricing pages with @arcenpay/react components. Configure
-              layouts visually in the dashboard, then embed anywhere with ArcenEmbed — no
-              iframes, full design token control.
+              Build pricing, checkout, and access screens with ArcenPay components, then
+              tune the layout and design tokens from the dashboard. Keep the experience
+              inside your app without iframe-heavy embeds.
             </p>
 
             {/* SDK Tags */}

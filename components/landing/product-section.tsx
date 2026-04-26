@@ -45,18 +45,18 @@ const SeatPanel = () => (
         <div className="flex items-start justify-between">
           <div>
             <h4 className="text-[17px] font-medium text-white tracking-tight">Seats</h4>
-            <p className="mt-[2px] text-[13px] text-[#71717A]">Control workspace access, team limits, and entitlement-based billing from one place.</p>
+            <p className="mt-[2px] text-[13px] text-[#71717A]">Manage workspace access and team limits from one place.</p>
           </div>
           <div className="text-right">
-            <div className="text-[14px] font-medium text-white">24 seats</div>
-            <div className="text-[12px] text-[#71717A]">18 active</div>
+            <div className="text-[14px] font-medium text-white">24 seats purchased</div>
+            <div className="text-[12px] text-[#71717A]">18 active seats</div>
           </div>
         </div>
         <div className="mt-5 flex items-center gap-4">
           <div className="h-[4px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
             <AnimatedProgressBar width="75%" />
           </div>
-          <span className="text-[12px] font-mono text-[#71717A]">18/24</span>
+          <span className="text-[12px] font-mono text-[#71717A]">6 available</span>
           <button className="rounded-md border border-[#27272a] bg-[#18181b] px-3 py-1.5 text-[11px] font-medium text-[#71717a] transition-colors hover:bg-[#27272a] hover:text-white">
             Add Seats
           </button>
@@ -70,8 +70,8 @@ const PaygPanel = () => (
   <div className="w-full max-w-[520px] rounded-xl border border-[#1f1f23] bg-[#0a0a0c] p-6 shadow-2xl relative z-10 transition-all duration-500">
     <div className="flex items-center justify-between border-b border-[#1f1f23] pb-5">
       <div>
-        <h4 className="text-[17px] font-medium text-white tracking-tight">Usage This Cycle</h4>
-        <p className="mt-[2px] text-[13px] text-[#71717a]">Track live usage before the next billing close.</p>
+        <h4 className="text-[17px] font-medium text-white tracking-tight">Usage this cycle</h4>
+        <p className="mt-[2px] text-[13px] text-[#71717a]">Live metering for the current billing period.</p>
       </div>
       <button className="rounded-md bg-[#1f1f23] hover:bg-[#27272a] px-4 py-2 text-[13px] font-medium text-white transition-colors">
         Set spend limit
@@ -81,7 +81,7 @@ const PaygPanel = () => (
     <div className="mt-6 flex flex-col gap-6">
       <div>
         <h4 className="text-[14px] font-medium text-white">API requests</h4>
-        <p className="text-[13px] text-[#71717a] mt-0.5">Usage is metered in real time and rolled into the current invoice.</p>
+        <p className="text-[13px] text-[#71717a] mt-0.5">Metered in real time and rolled into the current invoice.</p>
         <div className="mt-3 flex items-center gap-4">
           <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
             <AnimatedProgressBar width="62%" delay={200} />
@@ -91,7 +91,7 @@ const PaygPanel = () => (
       </div>
       <div>
         <h4 className="text-[14px] font-medium text-white">Agent actions</h4>
-        <p className="text-[13px] text-[#71717a] mt-0.5">Higher-cost workflows can be metered separately with their own pricing rule.</p>
+        <p className="text-[13px] text-[#71717a] mt-0.5">Higher-cost automated workflows can use their own pricing rule.</p>
         <div className="mt-3 flex items-center gap-4">
           <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
             <AnimatedProgressBar width="34%" colorClass="bg-[#52525b]" delay={400} />
@@ -113,7 +113,7 @@ const OveragesPanel = () => (
         <div className="flex items-start justify-between">
           <div>
             <h4 className="text-[17px] font-medium text-white tracking-tight">Included usage</h4>
-            <p className="mt-[2px] text-[13px] text-[#71717A]">Base plan volume is tracked first, then overages apply automatically.</p>
+            <p className="mt-[2px] text-[13px] text-[#71717A]">Base plan volume is tracked first. Overage pricing starts only after the included limit is crossed.</p>
           </div>
           <div className="text-right">
             <div className="text-[13px] font-medium text-white">82k <span className="text-[#a1a1aa] font-normal">events processed</span></div>
@@ -163,7 +163,7 @@ const CreditBurndownPanel = () => {
         </div>
         <div className="text-right">
           <div className="text-[13px] font-medium text-white">12,500 <span className="font-normal text-[#71717a]">credits remaining</span></div>
-          <div className="text-[12px] text-[#52525b] mt-0.5">top-up triggers below 2,000</div>
+          <div className="text-[12px] text-[#52525b] mt-0.5">Top-up trigger below 2,000</div>
         </div>
       </div>
       
@@ -222,7 +222,7 @@ const CreditBurndownPanel = () => {
              <div className="w-1.5 h-1.5 rounded-full bg-[rgb(0_0_255)]" />
              <span className="text-[12px] font-medium text-white leading-none">8,400 credits used</span>
            </div>
-           <div className="text-[10px] text-[#71717a] ml-3">Current billing period</div>
+           <div className="text-[10px] text-[#71717a] ml-3">This billing period</div>
         </div>
       </div>
     </div>
@@ -233,7 +233,7 @@ const models: Model[] = [
   {
     id: "flat-fee",
     title: "Subscriptions",
-    description: "Offer fixed monthly or annual plans with wallet-native renewals, add-ons, and clean packaging for each tier.",
+    description: "Launch monthly or annual plans with wallet-native renewal flows, plan entitlements, add-ons, and clear packaging for each tier.",
     hasLearnMore: true,
     panel: (
       <div className="w-full max-w-[580px] flex items-center gap-6 justify-center">
@@ -253,7 +253,8 @@ const models: Model[] = [
                 { icon: Database, text: "50k metered requests included" },
                 { icon: Users, text: "Up to 10 active seats" },
                 { icon: Folder, text: "3 billing workspaces" },
-                { icon: Hash, text: "Webhook and Slack alerts" },
+                { icon: Hash, text: "Webhook alerts" },
+                { icon: RefreshCw, text: "Usage and invoice history" },
               ].map((item, i) => {
                 const Icon = item.icon;
                 return (
@@ -270,7 +271,7 @@ const models: Model[] = [
         {/* Premium Card */}
         <div className="w-[280px] rounded-xl border border-[#27272a] bg-[#121214] p-6 text-left mb-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] relative z-10 transition-transform hover:-translate-y-1 duration-500">
           <h4 className="text-[17px] font-medium text-white tracking-tight">Premium</h4>
-          <p className="mt-[2px] text-[13px] text-[#71717A]">For higher volume products and custom workflows</p>
+          <p className="mt-[2px] text-[13px] text-[#71717A]">For higher-volume products</p>
           
           <div className="mt-6 flex items-baseline gap-[2px]">
             <span className="text-[32px] font-medium text-white leading-none">$400</span>
@@ -305,29 +306,29 @@ const models: Model[] = [
   },
   {
     id: "seat-based",
-    title: "Per-seat billing",
-    description: "Bill by active seats, member access, or provisioned accounts with built-in controls for upgrades and true-ups.",
+    title: "Seat-based billing",
+    description: "Bill by active seats, workspace members, provisioned accounts, or team access. Keep upgrades, limits, and entitlement changes tied to the same billing state.",
     hasLearnMore: true,
     panel: <SeatPanel />,
   },
   {
     id: "payg",
     title: "Usage-based billing",
-    description: "Meter what customers actually consume, apply pricing rules in real time, and keep spend predictable with guardrails.",
+    description: "Meter what customers actually use, apply pricing rules during the billing period, and give teams visibility before the invoice closes.",
     hasLearnMore: true,
     panel: <PaygPanel />,
   },
   {
     id: "overages",
     title: "Overage billing",
-    description: "Bundle usage into the base plan, then bill the extra volume automatically once the included allowance is exhausted.",
+    description: "Include usage in the base plan, then automatically bill extra volume once the allowance is used.",
     hasLearnMore: true,
     panel: <OveragesPanel />,
   },
   {
     id: "credits",
     title: "Prepaid credits",
-    description: "Let customers fund a balance upfront and draw it down across API calls, automation, or other metered product activity.",
+    description: "Let customers fund usage upfront and draw down a balance across API calls, automation, or agent activity.",
     hasLearnMore: false,
     panel: <CreditBurndownPanel />,
   },
@@ -367,7 +368,7 @@ export function ProductSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Ship the pricing model your product actually needs
+            Billing models that grow with your product
             <br />
             from subscriptions to usage-based billing
           </h2>
@@ -377,7 +378,7 @@ export function ProductSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            ArcenPay lets you launch plans, credits, overages, and metered billing in one stack, then refine pricing as your product evolves.
+            Subscriptions, credits, metered usage, and overages should not live in separate systems. ArcenPay gives teams one place to define plans, track usage, manage balances, and connect billing state to product access.
           </p>
         </div>
 
