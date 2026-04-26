@@ -12,29 +12,27 @@ const planLinks: Record<string, string> = {
 const plans = [
   {
     name: "Developer",
-    description: "For individuals and early-stage projects",
+    description: "For individuals and early-stage teams",
     price: { monthly: 0, annual: 0 },
     features: [
-      "Testnet & Sepolia access",
-      "EVM chain access",
-      "@arcenpay/sdk + @arcenpay/react",
+      "Testnet and Sepolia access",
+      "Core SDKs: @arcenpay/sdk, @arcenpay/react",
       "Community support",
-      "Basic audit log",
+      "Basic audit logs",
     ],
     cta: "Start free",
     popular: false,
   },
   {
     name: "Growth",
-    description: "For teams shipping payment products",
+    description: "For teams shipping production payment flows",
     price: { monthly: 49, annual: 39 },
     features: [
-      "Unlimited settlements",
-      "Base + Base Sepolia mainnet",
-      "Full SDK: @arcenpay/sdk, @arcenpay/react, @arcenpay/agent",
-      "Webhook delivery + retry",
-      "Invoice generation + download",
-      "RBAC + team management",
+      "Production billing workflows",
+      "SDK suite: @arcenpay/sdk, @arcenpay/react, @arcenpay/agent",
+      "Webhook delivery with retries",
+      "Invoice generation and downloads",
+      "RBAC and team management",
       "Priority support",
     ],
     cta: "Start trial",
@@ -42,17 +40,17 @@ const plans = [
   },
   {
     name: "Enterprise",
-    description: "For production-scale payment infrastructure",
+    description: "For high-scale and regulated environments",
     price: { monthly: null, annual: null },
     features: [
       "Everything in Growth",
-      "US + India compliance",
-      "External security audit",
-      "SLA guarantee",
+      "Advanced compliance support (US/India baseline)",
+      "Security review support",
+      "SLA options",
       "Custom chain support",
-      "Dedicated on-call support",
+      "Dedicated support channel",
       "Custom contracts",
-      "SSO + advanced RBAC",
+      "SSO and advanced RBAC",
     ],
     cta: "Contact sales",
     popular: false,
@@ -71,12 +69,12 @@ export function PricingSection() {
             Pricing
           </span>
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground mb-6">
-            Simple, transparent
+            Pricing that scales
             <br />
-            <span className="text-stroke">pricing</span>
+            <span className="text-stroke">with your product</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Scale to production across EVM-compatible chains. No hidden fees.
+            Start on testnet, move to production when ready.
           </p>
         </div>
 
@@ -176,7 +174,7 @@ export function PricingSection() {
         <p className="mt-12 text-center text-sm text-muted-foreground">
           All plans include x402 verification, audit logs, and Sepolia testnet access.{" "}
           <a href="/pricing" className="underline underline-offset-4 hover:text-foreground transition-colors">
-            Compare all features
+            Compare features
           </a>
         </p>
       </div>

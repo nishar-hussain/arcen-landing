@@ -50,14 +50,14 @@ export function TestimonialsSection() {
               Early access
             </span>
             <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] mb-8">
-              Be the first
+              Build with
               <br />
-              <span className="text-muted-foreground">to build with</span>
+              <span className="text-muted-foreground">ArcenPay</span>
               <br />
-              ArcenPay.
+              first.
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
-              Join the waitlist for early API access. Go live across EVM-compatible chains — no credit card required.
+              Join the waitlist for early API access and guided onboarding for wallet-native billing.
             </p>
 
             {submitted ? (
@@ -71,7 +71,7 @@ export function TestimonialsSection() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
+                  placeholder="Work email"
                   required
                   className="flex-1 px-4 py-3 border border-foreground/20 bg-transparent text-sm font-mono placeholder:text-muted-foreground focus:outline-none focus:border-foreground/60 transition-colors"
                 />

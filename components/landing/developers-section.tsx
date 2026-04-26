@@ -9,8 +9,10 @@ const codeExamples = [
     code: `npm install @arcenpay/sdk @arcenpay/react @arcenpay/agent
 
 # or
-yarn add @arcenpay/sdk @arcenpay/react
-pnpm add @arcenpay/sdk @arcenpay/agent`,
+yarn add @arcenpay/sdk @arcenpay/react @arcenpay/agent
+
+# or
+pnpm add @arcenpay/sdk @arcenpay/react @arcenpay/agent`,
   },
   {
     label: "Subscribe",
@@ -44,19 +46,19 @@ const res = await agent.fetch('/api/premium-data')`,
 const features = [
   {
     title: "Drop-in React UI",
-    description: "Use CheckoutModal, PricingTable, SubscriptionStatus, and FeatureFlagGuard directly in your React app. No iframes and no redirect-heavy flow."
+    description: "Use CheckoutModal, PricingTable, SubscriptionStatus, and FeatureFlagGuard directly in your React app. No iframe-first or redirect-heavy flow."
   },
   {
     title: "TypeScript-first",
-    description: "@arcenpay/sdk ships with 50+ exported types, so your app stays type-safe from checkout to entitlement checks."
+    description: "@arcenpay/sdk exports shared types for checkout, subscriptions, and entitlement checks so product and billing logic stay aligned."
   },
   {
     title: "wagmi v2 + viem v2",
-    description: "Built for wagmi v2 and viem v2, with a useEntitlement hook to handle on-chain access checks in one place."
+    description: "Built for modern wallet stacks with useEntitlement and useEntitlementCheck hooks for access control."
   },
   {
-    title: "Works with agents",
-    description: "ArcenPayAgent plugs into SessionVault and handles x402 fetch interception for automated payment flows."
+    title: "Agent-ready",
+    description: "ArcenPayAgent works as a fetch-compatible client for x402 negotiation and automated payment flows."
   },
 ];
 
@@ -130,15 +132,15 @@ export function DevelopersSection() {
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
               Three packages.
               <br />
-              <span className="text-muted-foreground">One protocol.</span>
+              <span className="text-muted-foreground">One integration surface.</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
               <span className="text-foreground font-medium">@arcenpay/react</span> gives
-              you drop-in wallet-native checkout components — no iframes, no redirects.{" "}
+              you wallet-native checkout UI in your app.{" "}
               <span className="text-foreground font-medium">@arcenpay/sdk</span> exports
-              ABIs, contract addresses, and 50+ shared types.{" "}
-              <span className="text-foreground font-medium">@arcenpay/agent</span> for
-              autonomous x402 payment runtimes.
+              shared ABIs, addresses, and typed contracts.{" "}
+              <span className="text-foreground font-medium">@arcenpay/agent</span> gives
+              you autonomous x402 payment flows for agents and bots.
             </p>
             
             {/* Features */}

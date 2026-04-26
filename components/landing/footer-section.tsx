@@ -71,7 +71,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                The protocol for on-chain payments. x402 verification, subscriptions, agent payments, and compliance — production-grade from day one.
+                Wallet-native billing infrastructure for x402 verification, subscriptions, and agent payments, with compliance-ready workflows for teams shipping on-chain products.
               </p>
 
               {/* Social Links */}
