@@ -5,7 +5,7 @@ import { FeaturesSection } from "@/components/landing/features-section";
 import { ProductSection } from "@/components/landing/product-section";
 import { ComparisonSection } from "@/components/landing/comparison-section";
 import { SecuritySection } from "@/components/landing/security-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
+import { WhatsHappeningSection } from "@/components/landing/whats-happening-section";
 import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { PricingSection } from "@/components/landing/pricing-section";
 import { CtaSection } from "@/components/landing/cta-section";
@@ -21,7 +21,7 @@ export default function Home() {
 
       <ProductSection />
       <SecuritySection />
-      <DevelopersSection />
+      <WhatsHappeningSection />
       <TestimonialsSection />
       <PricingSection />
       <CtaSection />
