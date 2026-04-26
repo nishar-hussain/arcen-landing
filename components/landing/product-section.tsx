@@ -233,17 +233,17 @@ const models: Model[] = [
   {
     id: "flat-fee",
     title: "Subscriptions",
-    description: "Launch monthly or annual plans with wallet-native renewal flows, plan entitlements, add-ons, and clear packaging for each tier.",
+    description: "Create wallet-native plans with recurring renewals, entitlement rules, add-ons, and usage allowances tied to each tier.",
     hasLearnMore: true,
     panel: (
       <div className="w-full max-w-[580px] flex items-center gap-6 justify-center">
         {/* Professional Card */}
         <div className="w-[260px] rounded-xl border border-[#1f1f23] bg-[#0c0c0e] p-6 text-left mt-6 shadow-2xl">
-          <h4 className="text-[17px] font-medium text-white tracking-tight">Professional</h4>
-          <p className="mt-[2px] text-[13px] text-[#71717A]">For teams launching production billing</p>
+          <h4 className="text-[17px] font-medium text-white tracking-tight">Growth</h4>
+          <p className="mt-[2px] text-[13px] text-[#71717A]">For teams moving billing into production</p>
           
           <div className="mt-6 flex items-baseline gap-[2px]">
-            <span className="text-[32px] font-medium text-white leading-none">$285</span>
+            <span className="text-[32px] font-medium text-white leading-none">$39</span>
             <span className="text-[12px] text-[#71717A] ml-1">/mo</span>
           </div>
 
@@ -253,7 +253,7 @@ const models: Model[] = [
                 { icon: Database, text: "50k metered requests included" },
                 { icon: Users, text: "Up to 10 active seats" },
                 { icon: Folder, text: "3 billing workspaces" },
-                { icon: Hash, text: "Webhook alerts" },
+                { icon: Hash, text: "Webhook delivery" },
                 { icon: RefreshCw, text: "Usage and invoice history" },
               ].map((item, i) => {
                 const Icon = item.icon;
@@ -270,23 +270,22 @@ const models: Model[] = [
 
         {/* Premium Card */}
         <div className="w-[280px] rounded-xl border border-[#27272a] bg-[#121214] p-6 text-left mb-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] relative z-10 transition-transform hover:-translate-y-1 duration-500">
-          <h4 className="text-[17px] font-medium text-white tracking-tight">Premium</h4>
-          <p className="mt-[2px] text-[13px] text-[#71717A]">For higher-volume products</p>
+          <h4 className="text-[17px] font-medium text-white tracking-tight">Enterprise</h4>
+          <p className="mt-[2px] text-[13px] text-[#71717A]">For higher-volume products and custom billing rules</p>
           
           <div className="mt-6 flex items-baseline gap-[2px]">
-            <span className="text-[32px] font-medium text-white leading-none">$400</span>
-            <span className="text-[12px] text-[#71717A] ml-1">/mo</span>
+            <span className="text-[32px] font-medium text-white leading-none">Custom</span>
           </div>
 
           <div className="mt-6 border-t border-dashed border-[#27272a] pt-5">
             <div className="mb-4 text-[9px] font-mono uppercase tracking-[0.15em] text-[#52525b]">
-              Everything in Professional, plus
+              Everything in Growth, plus
             </div>
             <ul className="space-y-[14px]">
               {[
                 { icon: Database, text: "Custom usage tiers" },
                 { icon: Users, text: "Priority onboarding" },
-                { icon: Folder, text: "Unlimited workspaces" },
+                { icon: Folder, text: "Unlimited billing workspaces" },
                 { icon: Headphones, text: "Dedicated support channel" },
                 { icon: RefreshCw, text: "Automated reconciliation" },
               ].map((item, i) => {
@@ -307,28 +306,28 @@ const models: Model[] = [
   {
     id: "seat-based",
     title: "Seat-based billing",
-    description: "Bill by active seats, workspace members, provisioned accounts, or team access. Keep upgrades, limits, and entitlement changes tied to the same billing state.",
+    description: "Charge by active seats or provisioned accounts, with upgrades and true-ups reflected in access state.",
     hasLearnMore: true,
     panel: <SeatPanel />,
   },
   {
     id: "payg",
     title: "Usage-based billing",
-    description: "Meter what customers actually use, apply pricing rules during the billing period, and give teams visibility before the invoice closes.",
+    description: "Meter API calls, agent actions, or product events and roll usage into the current billing period.",
     hasLearnMore: true,
     panel: <PaygPanel />,
   },
   {
     id: "overages",
     title: "Overage billing",
-    description: "Include usage in the base plan, then automatically bill extra volume once the allowance is used.",
+    description: "Set included usage per plan, then charge extra volume only after customers cross their allowance.",
     hasLearnMore: true,
     panel: <OveragesPanel />,
   },
   {
     id: "credits",
     title: "Prepaid credits",
-    description: "Let customers fund usage upfront and draw down a balance across API calls, automation, or agent activity.",
+    description: "Let customers prepay for usage and draw down credits across APIs, automation, and agent workflows.",
     hasLearnMore: false,
     panel: <CreditBurndownPanel />,
   },
@@ -364,21 +363,19 @@ export function ProductSection() {
         <div className="mb-20">
           <h2
             className={cn(
-              "text-[2rem] md:text-[2.8rem] lg:text-[3.2rem] font-medium leading-[1.1] tracking-tight text-[rgb(0_0_255)] transition-all duration-700",
+              "text-[2rem] md:text-[2.8rem] lg:text-[3.2rem] font-medium leading-[1.1] tracking-tight text-white transition-all duration-700",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Billing models that grow with your product
-            <br />
-            from subscriptions to usage-based billing
+            Billing that grows with your product
           </h2>
           <p
             className={cn(
-              "mt-5 max-w-2xl text-[15px] md:text-[16px] text-[#A1A1AA] transition-all duration-700 delay-100",
+              "mt-5 max-w-2xl text-[15px] md:text-[16px] text-[rgb(0_0_255)] transition-all duration-700 delay-100",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Subscriptions, credits, metered usage, and overages should not live in separate systems. ArcenPay gives teams one place to define plans, track usage, manage balances, and connect billing state to product access.
+            Start with subscriptions. Add usage, credits, and overages when you need them.
           </p>
         </div>
 
