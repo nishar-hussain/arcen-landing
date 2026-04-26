@@ -1,28 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Link2 } from "lucide-react";
 
-const comparisons = [
+const pillars = [
   {
-    category: "Eligibility & onboarding",
-    stripe: "US businesses only today, with payment-method approval in Dashboard",
-    arcenpay: "Global, wallet-native onboarding with no regional approval gate",
+    title: "Wallet-native checkout",
+    description:
+      "ArcenPay is designed for products that want billing to feel native to wallets instead of being adapted from a card-first checkout model.",
   },
   {
-    category: "Checkout experience",
-    stripe: "Customer is redirected to crypto.stripe.com to connect wallet and pay",
-    arcenpay: "Wallet-to-wallet flow stays in your product with no hosted redirect",
+    title: "Non-custodial settlement",
+    description:
+      "Teams can build around open contracts and a settlement model that keeps payment logic closer to their own wallets, contracts, and treasury design.",
   },
   {
-    category: "Settlement destination",
-    stripe: "Stablecoin payments settle to your Stripe balance in USD",
-    arcenpay: "Funds settle on-chain in your wallet, in the asset you accept",
+    title: "Billing tied to product access",
+    description:
+      "Plans, usage rules, and entitlements can shape the product experience directly, so billing state is not disconnected from what customers can actually use.",
   },
   {
-    category: "Programmable payments",
-    stripe: "Built for merchant checkout, links, and invoicing flows",
-    arcenpay: "Built for on-chain automation, including subscription rails and agent payments",
+    title: "Agent and machine payments",
+    description:
+      "ArcenPay is a stronger fit when products need programmable payment flows for agents, API usage, and machine-driven commerce.",
   },
 ];
 
@@ -35,95 +34,64 @@ export function ComparisonSection() {
       ([entry]) => {
         if (entry.isIntersecting) setIsVisible(true);
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 bg-background flex flex-col items-center">
-      <div className="max-w-[1000px] w-full mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div className="mb-16 flex flex-col items-center text-center">
-          <h2
-            className={`text-4xl md:text-5xl lg:text-5xl font-display font-medium tracking-tight text-foreground transition-all duration-700 ${
+    <section ref={sectionRef} className="relative py-24 lg:py-32 bg-background">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-12">
+        <div className="max-w-3xl mb-16">
+          <span
+            className={`inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Why not just use Stripe?
+            <span className="w-8 h-px bg-foreground/30" />
+            Why ArcenPay
+          </span>
+          <h2
+            className={`text-4xl md:text-5xl lg:text-6xl font-display font-medium tracking-tight text-foreground transition-all duration-700 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            Why teams choose ArcenPay
           </h2>
           <p
-            className={`mt-6 text-sm text-muted-foreground max-w-xl mx-auto transition-all duration-700 delay-100 ${
+            className={`mt-6 text-base lg:text-lg text-muted-foreground max-w-2xl leading-8 transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Stripe is great for card payments. ArcenPay is built for what comes after — on-chain settlement, non-custodial funds, and payments agents can make autonomously.
+            ArcenPay is built for teams that want billing to work natively with wallets,
+            on-chain payment state, and programmable product access. Instead of adapting a
+            fiat-first payments stack, teams can design subscriptions, usage billing, and
+            agent payments around how crypto products actually operate.
           </p>
         </div>
 
-        {/* Table Container */}
-        <div
-          className={`relative transition-all duration-700 delay-200 w-full overflow-hidden ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
-        >
-          {/* Header Row */}
-          <div className="grid grid-cols-2 border-b border-foreground/10 border-dashed relative">
-            <div className="flex items-center justify-center p-8 lg:p-12 border-r border-foreground/10 border-dashed">
-              <span className="text-3xl font-bold tracking-tighter lowercase text-foreground">stripe</span>
-            </div>
-            <div className="flex items-center justify-center p-8 lg:p-12">
-              <span className="text-3xl font-bold tracking-tighter lowercase text-foreground">arcenpay</span>
-            </div>
-          </div>
-
-          {/* Rows */}
-          <div className="flex flex-col">
-            {comparisons.map((item, index) => {
-              const isLast = index === comparisons.length - 1;
-              const isHighlighted = isLast; // Glowing last row
-
-              return (
-                <div
-                  key={item.category}
-                  className={`grid grid-cols-2 relative group ${
-                    !isLast ? "border-b border-foreground/10 border-dashed" : ""
-                  }`}
-                >
-                  {isHighlighted && (
-                    <div className="absolute inset-0 bg-foreground/[0.03] pointer-events-none" />
-                  )}
-
-                  {/* Stripe Cell */}
-                  <div className={`flex flex-col items-center justify-center text-center p-8 lg:p-10 border-r border-foreground/10 border-dashed relative z-10`}>
-                    <div className="flex items-center justify-center gap-1.5 mb-4 opacity-60">
-                      <span className="text-xs font-mono text-muted-foreground">{item.category}</span>
-                      <Link2 className="w-3 h-3 text-muted-foreground" />
-                    </div>
-                    <span className="text-base lg:text-lg font-medium tracking-tight text-foreground/80">
-                      {item.stripe}
-                    </span>
-                  </div>
-
-                  {/* ArcenPay Cell */}
-                  <div className={`flex flex-col items-center justify-center text-center p-8 lg:p-10 relative z-10`}>
-                    <div className="flex items-center justify-center gap-1.5 mb-4 opacity-60">
-                      <span className="text-xs font-mono text-muted-foreground">{item.category}</span>
-                    </div>
-                    <span className="text-base lg:text-lg font-medium tracking-tight text-foreground">
-                      {item.arcenpay}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div className="grid gap-px bg-foreground/10 md:grid-cols-2">
+          {pillars.map((pillar, index) => (
+            <article
+              key={pillar.title}
+              className={`bg-background p-8 lg:p-10 transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+              style={{ transitionDelay: `${index * 90 + 120}ms` }}
+            >
+              <span className="mb-5 block text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-2xl lg:text-3xl font-display tracking-tight text-foreground mb-4">
+                {pillar.title}
+              </h3>
+              <p className="text-sm lg:text-base leading-7 text-muted-foreground">
+                {pillar.description}
+              </p>
+            </article>
+          ))}
         </div>
-
-        <p className="mt-12 text-xs text-muted-foreground/40 text-center font-mono uppercase tracking-widest">
-          Based on current Stripe stablecoin flows and ArcenPay capabilities.
-        </p>
       </div>
     </section>
   );

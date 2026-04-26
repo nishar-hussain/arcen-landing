@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     number: "I",
-    title: "Connect your wallet",
-    description: "Link your wallet with SIWE and wrap your app in ArcenPayProvider. Zero-config team onboarding with full RBAC — wagmi v2 and RainbowKit wired in from day one.",
+    title: "Connect your app",
+    description: "Add ArcenPay to your product with the React SDK and wallet-based auth, so billing can plug into the experience you already own.",
     code: `import { ArcenPayProvider } from '@arcenpay/react'
 
 export default function App({ children }) {
@@ -22,8 +22,8 @@ export default function App({ children }) {
   },
   {
     number: "II",
-    title: "Publish your plans",
-    description: "Author subscription plans in the dashboard catalog. Each plan is published directly to PlanFactory on-chain — tx hash and per-chain sync outcome returned immediately.",
+    title: "Define your plans",
+    description: "Create subscription plans, pricing logic, and billing rules in the dashboard so your commercial model is clear before you launch.",
     code: `// Dashboard creates plan → PlanFactory contract
 // Or call the contract directly with wagmi:
 
@@ -38,8 +38,8 @@ write({
   },
   {
     number: "III",
-    title: "Gate and settle",
-    description: "Drop in CheckoutModal for wallet-native subscription checkout. Use FeatureFlagGuard to gate features on-chain — no backend middleware, no iframes.",
+    title: "Turn billing into product access",
+    description: "Use checkout, usage rules, and entitlements together so payment state can control what customers and agents can actually do.",
     code: `import { CheckoutModal, FeatureFlagGuard } from '@arcenpay/react'
 
 <CheckoutModal
@@ -101,17 +101,25 @@ export function HowItWorksSection() {
         <div className="mb-16 lg:mb-24">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">
             <span className="w-8 h-px bg-background/30" />
-            Process
+            How it works
           </span>
           <h2
             className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Three steps.
+            Three steps to launch
             <br />
-            <span className="text-background/50">On-chain from the start.</span>
+            <span className="text-background/50">wallet-native billing.</span>
           </h2>
+          <p
+            className={`mt-6 max-w-2xl text-base lg:text-lg text-background/60 leading-8 transition-all duration-700 delay-100 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            Set up billing, publish plans, and connect access to payment state
+            without rebuilding your product around traditional payment rails.
+          </p>
         </div>
 
         {/* Main content */}
@@ -164,7 +172,7 @@ export function HowItWorksSection() {
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                   <div className="w-3 h-3 rounded-full bg-background/20" />
                 </div>
-                <span className="text-xs font-mono text-background/40">workflow.ts</span>
+                <span className="text-xs font-mono text-background/40">quickstart.tsx</span>
               </div>
 
               {/* Code content */}
@@ -200,7 +208,7 @@ export function HowItWorksSection() {
               {/* Status */}
               <div className="px-6 py-4 border-t border-background/10 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-xs font-mono text-background/40">Ready</span>
+                <span className="text-xs font-mono text-background/40">Integration ready</span>
               </div>
             </div>
           </div>
