@@ -103,7 +103,8 @@ export function HeroSection() {
             className={`text-xl lg:text-2xl text-[lab(75_-1.67_4.32)] sm:text-muted-foreground leading-relaxed max-w-xl transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
           >
-            x402 verification, on-chain subscriptions, and agent-native payments — deployed on Base and Sepolia, open-source contracts, no custodian.
+            ArcenPay gives wallet-native products a premium, non-custodial billing
+            stack for subscriptions, usage-based payments, and agent commerce.
           </p>
 
           {/* CTAs */}
