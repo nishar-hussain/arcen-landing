@@ -1,183 +1,195 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
-import { type CarouselApi } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 const items = [
   {
     id: 1,
-    title: "ArcenPay partners with major networks to enable better crypto payments.",
-    description: "Learn how the partnership can help you tap into a new global customer base by letting customers pay with their crypto balance directly at checkout.",
+    title: "Crypto Partnerships",
+    description: "Tap into a new global customer base with seamless crypto checkout integration.",
     linkText: "View announcement",
     href: "#",
-    component: (
-      <div className="w-full h-full bg-gradient-to-br from-[#0c132c] via-[#09224f] to-[#040914] rounded-2xl p-8 relative overflow-hidden flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-500">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-400 via-transparent to-transparent"></div>
-        {/* Placeholder for the 3D crypto box */}
-        <div className="relative z-10 w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-sm flex items-center justify-center shadow-[0_0_80px_rgba(37,99,235,0.2)] group-hover:shadow-[0_0_120px_rgba(37,99,235,0.3)] transition-shadow duration-500 delay-100">
-           <div className="flex gap-4 flex-wrap justify-center p-4">
-             <div className="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center shadow-lg transform -translate-y-2 rotate-12">₿</div>
-             <div className="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center shadow-lg transform translate-y-4 -rotate-6">◎</div>
-             <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center shadow-lg transform -translate-y-4 rotate-6">Ξ</div>
-           </div>
-        </div>
-        <div className="absolute bottom-6 left-8 font-bold text-white text-xl flex items-center gap-2">
-           <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs">▲</div>
-           ArcenPay
-        </div>
-      </div>
-    )
+    image: "/images/whats-happening/card1.png"
   },
   {
     id: 2,
-    title: "New Developer APIs for Agentic Checkout",
-    description: "Integrate autonomous agents with x402 right into your workflow with 3 lines of code.",
+    title: "Agentic APIs",
+    description: "Integrate autonomous AI agents effortlessly into your sophisticated payment workflows.",
     linkText: "Read the docs",
     href: "#",
-    component: (
-      <div className="w-full h-full bg-blue-600 rounded-2xl relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500">
-        {/* Grid pattern */}
-        <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-      </div>
-    )
+    image: "/images/whats-happening/card2.png"
   },
   {
     id: 3,
-    title: "Introducing Smart Billing Primitives",
-    description: "Use shared ABIs, addresses, and TypeScript types across checkout, subscriptions, usage, and entitlement checks.",
+    title: "Smart Primitives",
+    description: "Use shared ABIs and TypeScript types across automated smart entitlement checks.",
     linkText: "Learn more",
     href: "#",
-    component: (
-      <div className="w-full h-full bg-gradient-to-tr from-purple-600 to-indigo-400 rounded-2xl group-hover:scale-[1.02] transition-transform duration-500"></div>
-    )
+    image: "/images/whats-happening/card3.png"
   },
   {
     id: 4,
-    title: "Wallet stack ready for modern EVM apps",
-    description: "Built around wagmi v2 and viem v2, so it fits modern EVM apps without a custom wallet layer.",
-    linkText: "View integration guide",
+    title: "EVM Ready Wallet Stack",
+    description: "Built strictly around modern EVM tooling so it fits any app without complex custom layers.",
+    linkText: "View integration",
     href: "#",
-    component: (
-      <div className="w-full h-full bg-[#1a1a1a] rounded-2xl overflow-hidden relative group-hover:scale-[1.02] transition-transform duration-500">
-        <div className="absolute w-[200%] h-[200%] top-[-50%] left-[-50%] bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#333_50%,#000_100%)]"></div>
-      </div>
-    )
+    image: "/images/whats-happening/card4.png"
+  },
+  {
+    id: 5,
+    title: "Instant Global Payouts",
+    description: "Route funds to creators and sellers globally securely with instant finality.",
+    linkText: "Explore routing",
+    href: "#",
+    image: "/images/whats-happening/card5.png"
   }
 ];
 
+const NUM_COPIES = 20;
+const extendedItems = Array(NUM_COPIES).fill(items).flat().map((item, index) => ({
+  ...item,
+  extendedId: `${item.id}-${index}`
+}));
+
 export function WhatsHappeningSection() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
+  const START_INDEX = Math.floor(NUM_COPIES / 2) * items.length;
+  const [current, setCurrent] = useState(START_INDEX);
 
-  const onSelect = useCallback((api: CarouselApi) => {
-    if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-    setCanScrollPrev(api.canScrollPrev());
-    setCanScrollNext(api.canScrollNext());
-  }, []);
+  const handlePrev = () => {
+    if (current > 0) setCurrent(current - 1);
+  };
 
-  useEffect(() => {
-    if (!api) return;
-    onSelect(api);
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-  }, [api, onSelect]);
+  const handleNext = () => {
+    if (current < extendedItems.length - 1) setCurrent(current + 1);
+  };
 
-  const activeItem = items[current] || items[0];
+  const activeItem = extendedItems[current] || items[0];
 
   return (
-    <section className="py-24 lg:py-32 overflow-hidden bg-background">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section className="py-24 lg:py-32 bg-white overflow-hidden">
+      <div className="max-w-[1300px] mx-auto px-6 lg:px-12">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div>
-            <h2 className="text-3xl lg:text-5xl font-medium tracking-tight text-foreground mb-2">
+            <h2 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 mb-1">
               What's happening
             </h2>
-            <p className="text-xl lg:text-3xl text-muted-foreground font-light">
+            <p className="text-[20px] lg:text-[24px] text-slate-500">
               See the latest from ArcenPay.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 pb-2 scale-90 md:scale-100 origin-right">
             <button
-              onClick={() => api?.scrollPrev()}
-              disabled={!canScrollPrev}
-              className="w-12 h-12 flex items-center justify-center rounded-[12px] bg-blue-50/50 hover:bg-blue-100 disabled:opacity-30 disabled:hover:bg-blue-50/50 text-blue-600 transition-colors border border-blue-100/50"
-              aria-label="Previous slide"
+              onClick={handlePrev}
+              disabled={current === 0}
+              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] disabled:opacity-40 disabled:hover:bg-[#F6F8FA] text-[#635BFF] transition-colors"
+              aria-label="Previous"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <button
-              onClick={() => api?.scrollNext()}
-              disabled={!canScrollNext}
-              className="w-12 h-12 flex items-center justify-center rounded-[12px] bg-blue-50/50 hover:bg-blue-100 disabled:opacity-30 disabled:hover:bg-blue-50/50 text-blue-600 transition-colors border border-blue-100/50"
-              aria-label="Next slide"
+              onClick={handleNext}
+              disabled={current === extendedItems.length - 1}
+              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] disabled:opacity-40 disabled:hover:bg-[#F6F8FA] text-[#635BFF] transition-colors"
+              aria-label="Next"
             >
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Carousel Section */}
-        <Carousel
-          setApi={setApi}
-          opts={{
-            align: "start",
-            containScroll: "trimSnaps",
-            dragFree: true,
-          }}
-          className="w-full pb-8"
-        >
-          <CarouselContent className="-ml-4 md:-ml-6 py-4">
-            {items.map((item, index) => (
-              <CarouselItem
-                key={item.id}
-                className="pl-4 md:pl-6 basis-[85%] md:basis-[60%] lg:basis-[55%] min-w-0"
-              >
-                <div 
-                  className="group relative cursor-pointer"
-                  onClick={() => api?.scrollTo(index)}
-                >
-                  <div className="aspect-[16/10] w-full isolate">
-                    {item.component}
-                  </div>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        {/* The True Deck/Sliver Carousel */}
+        <div className="flex w-full h-[380px] md:h-[500px] mb-6">
+          {extendedItems.map((item, index) => {
+            const diff = index - current;
+            
+            // Logically determine widths to match Stripe deck exactly
+            let widthClass = "w-[0px]";
+            let opacity = 1;
+            let paddingRight = "pr-3 md:pr-4"; // native gap implementation using padding
 
-        {/* Active Content Context */}
-        <div className="mt-4 flex flex-col md:flex-row md:items-start justify-between gap-6 md:gap-12 animate-in fade-in slide-in-from-bottom-4 duration-500 w-full lg:w-[55%]">
-          <div className="space-y-2 flex-grow">
-            <p className="text-lg lg:text-xl text-foreground font-medium pr-4">
-              <span className="font-semibold">{activeItem.title.split('.')[0]}</span>. {activeItem.description}
+            if (diff < 0) {
+              widthClass = "w-[0px]";
+              opacity = 0;
+              paddingRight = "pr-0";
+            } else if (diff === 0) {
+              widthClass = "w-[72%] lg:w-[66%]"; // Main active block (wide)
+            } else if (diff === 1) {
+              widthClass = "w-[12%] lg:w-[15%]";
+            } else if (diff === 2) {
+              widthClass = "w-[8%] lg:w-[9%]";
+            } else if (diff === 3) {
+              widthClass = "w-[5%] lg:w-[5%]";
+            } else if (diff === 4) {
+              widthClass = "w-[2.5%] lg:w-[3%]";
+            } else if (diff === 5) {
+              widthClass = "w-[0.5%] lg:w-[2%]";
+              paddingRight = "pr-0"; 
+            } else {
+              widthClass = "w-[0px]";
+              opacity = 0;
+              paddingRight = "pr-0";
+            }
+
+            return (
+              <div
+                key={item.extendedId}
+                onClick={() => {
+                  if (diff > 0) setCurrent(index);
+                }}
+                className={cn(
+                  "shrink-0 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative h-full group",
+                  widthClass,
+                  paddingRight,
+                  diff > 0 ? "cursor-pointer" : ""
+                )}
+                style={{ 
+                  opacity, 
+                  transform: diff < 0 ? "translateX(-20px)" : diff > 5 ? "translateX(20px)" : "translateX(0)"
+                }}
+              >
+                {/* The card container */}
+                <div className="w-full h-full rounded-xl overflow-hidden relative shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.015] bg-slate-100">
+                  
+                  {/* Object cover image behaves perfectly inside dynamic widths */}
+                  <img 
+                    src={item.image}
+                    alt={item.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  
+                  {/* Overlay for inactive cards to make them slightly darker */}
+                  {diff > 0 && (
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                  )}
+
+                  {/* For diff === 0, we can also add a nice subtle gradient at the bottom if needed, 
+                      but since text is outside the image below the carousel, it's not strictly necessary. */}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Active Content Context (Below the images) */}
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-12 animate-in fade-in duration-500 w-full lg:w-[65%] xl:w-[66%]">
+          <div className="space-y-1 flex-grow">
+            <p className="text-[16px] md:text-[17px] text-slate-800 leading-relaxed pr-4">
+              <span className="font-semibold text-slate-900">{activeItem.title}.</span> {activeItem.description}
             </p>
           </div>
           <div className="shrink-0 pt-1">
             <a 
               href={activeItem.href}
-              className="inline-flex items-center gap-2 text-[#635BFF] hover:text-[#4A44D4] font-medium transition-colors border border-[#635BFF]/20 hover:border-[#635BFF]/40 rounded-full px-5 py-2 whitespace-nowrap bg-blue-50/30"
+              className="inline-flex items-center gap-1.5 text-[#635BFF] hover:text-[#0A2540] text-sm font-medium transition-colors border border-slate-200 hover:border-slate-300 rounded-full px-4 py-1.5 whitespace-nowrap bg-white shadow-sm"
             >
-              {activeItem.linkText} <span className="text-lg leading-none">›</span>
+              {activeItem.linkText} <span className="text-[16px] leading-none pb-[2px]">›</span>
             </a>
           </div>
         </div>
+
       </div>
     </section>
   );
