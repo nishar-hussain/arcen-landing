@@ -5,26 +5,26 @@ import { useEffect, useRef, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "x402 Payment Protocol",
-    description: "Every payment carries a signed x402 HTTP header. The Facilitator validates the signature, timestamp window, and nonce before any resource is served — replay attacks are structurally impossible. No bridge, no custodian, no redirect.",
+    title: "Programmable payment authorization",
+    description: "Each request carries signed payment authorization that ArcenPay verifies before access is granted, so products can charge in real time without redirects, custody, or fragile manual checks.",
     visual: "deploy",
   },
   {
     number: "02",
-    title: "On-Chain Subscriptions",
-    description: "Plans deploy to PlanFactory as on-chain records. Subscribers mint ERC-5643 NFTs via SubscriptionRegistry. ERC-7579 smart accounts handle recurring USDC pulls automatically — no wallet prompt on each billing cycle. Cancel by uninstalling the module.",
+    title: "Recurring subscriptions, built for wallets",
+    description: "Create subscription plans that work natively with wallets, then let ArcenPay handle recurring billing and plan state without pushing customers through a traditional card flow every month.",
     visual: "ai",
   },
   {
     number: "03",
-    title: "Agent Payments",
-    description: "Agents pre-fund a SessionVault with USDC to set a spending cap. ArcenPayAgent intercepts fetch() calls, attaches x402 headers, and settles against the vault balance. Every settlement is logged and verifiable — no human approval in the loop.",
+    title: "Agent payments with spending controls",
+    description: "Give agents a defined spending limit, let them pay for requests programmatically, and keep every settlement traceable without requiring a person to approve each action.",
     visual: "collab",
   },
   {
     number: "04",
-    title: "Feature Flags & Entitlements",
-    description: "Create boolean, event, and trait flags in the dashboard and link them to subscription plan tiers. FeatureFlagGuard and useEntitlement resolve access directly from on-chain state — no backend middleware, no trust assumptions, no cache invalidation.",
+    title: "Access tied directly to billing",
+    description: "Map plans to features, usage limits, and access rules so your product can unlock the right experience automatically when a customer pays.",
     visual: "security",
   },
 ];
