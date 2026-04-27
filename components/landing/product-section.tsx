@@ -161,7 +161,7 @@ const OveragesPanel = () => {
                 <p className="mt-[2px] text-[13px] text-[#71717A]">API calls of Billy.ai</p>
               </div>
               <div className="text-right">
-                <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(76,108,255)]">13.4k</span> queries used</div>
+                <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(0_0_255)]">13.4k</span> queries used</div>
                 <div className="text-[13px] text-[#71717a] mt-0.5">limit of 10k</div>
               </div>
             </div>
@@ -175,7 +175,7 @@ const OveragesPanel = () => {
               className="h-full rounded-full flex transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${barWidth}%` }}
             >
-              <div className="h-full rounded-l-full bg-[rgb(76,108,255)]" style={{ width: `${limitPercent}%` }} />
+              <div className="h-full rounded-l-full bg-[rgb(0_0_255)]" style={{ width: `${limitPercent}%` }} />
               <div className="h-full rounded-r-full bg-[#ef4444]" style={{ width: `${100 - limitPercent}%` }} />
             </div>
           </div>
@@ -223,7 +223,7 @@ const CreditBurndownPanel = () => {
         <div className="flex items-start justify-between mb-6">
           <h4 className="text-[24px] font-bold text-white tracking-tight">Credits</h4>
           <div className="text-right">
-            <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(76,108,255)]">3,240</span> credits</div>
+            <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(0_0_255)]">3,240</span> credits</div>
             <div className="text-[13px] text-[#71717a] mt-0.5">consumed across metered workflows in the last 60 days</div>
           </div>
         </div>
@@ -249,13 +249,13 @@ const CreditBurndownPanel = () => {
           >
             <defs>
               <linearGradient id="creditFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgb(76,108,255)" stopOpacity="0.25" />
-                <stop offset="60%" stopColor="rgb(76,108,255)" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="rgb(76,108,255)" stopOpacity="0" />
+                <stop offset="0%" stopColor="rgb(0 0 255)" stopOpacity="0.25" />
+                <stop offset="60%" stopColor="rgb(0 0 255)" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="rgb(0 0 255)" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgb(76,108,255)" />
-                <stop offset="55%" stopColor="rgb(76,108,255)" />
+                <stop offset="0%" stopColor="rgb(0 0 255)" />
+                <stop offset="55%" stopColor="rgb(0 0 255)" />
                 <stop offset="70%" stopColor="rgb(100,100,130)" />
                 <stop offset="100%" stopColor="rgb(70,70,90)" />
               </linearGradient>
@@ -295,7 +295,7 @@ const CreditBurndownPanel = () => {
             <circle
               cx={tooltipX} cy={tooltipY}
               r="5"
-              fill="rgb(76,108,255)"
+              fill="rgb(0 0 255)"
               stroke="black"
               strokeWidth="2"
               className="transition-opacity duration-500"
@@ -315,7 +315,7 @@ const CreditBurndownPanel = () => {
             }}
           >
             <div className="flex items-center gap-2">
-              <div className="h-[6px] w-[6px] rounded-full bg-[rgb(76,108,255)]" />
+              <div className="h-[6px] w-[6px] rounded-full bg-[rgb(0_0_255)]" />
               <span className="text-[13px] font-semibold text-white">3,240 credits</span>
             </div>
             <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">most recent usage checkpoint</div>
@@ -587,7 +587,7 @@ export function ProductSection() {
                         <span
                           className={cn(
                             "block w-[4px] rounded-full transition-all duration-500",
-                            active ? "bg-[rgb(76,108,255)] h-[32px] shadow-[0_0_14px_rgba(76,108,255,0.8)]" : "bg-[#23232b] h-[18px] group-hover:bg-[#3f3f4e]"
+                            active ? "bg-[rgb(0_0_255)] h-[32px] shadow-[0_0_14px_rgba(0,0,255,0.8)]" : "bg-[#23232b] h-[18px] group-hover:bg-[#3f3f4e]"
                           )}
                         />
                         <span
@@ -605,7 +605,7 @@ export function ProductSection() {
                         <p className="max-w-[25ch] text-[14px] leading-[1.7] text-[#8f90a0]">
                           {item.description}
                           {item.hasLearnMore && (
-                              <span className="text-[rgb(76,108,255)] ml-1 cursor-pointer hover:underline transition-colors">
+                              <span className="text-[rgb(0_0_255)] ml-1 cursor-pointer hover:underline transition-colors">
                                 Learn more.
                               </span>
                           )}
