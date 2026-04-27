@@ -3,69 +3,127 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 const items = [
   {
     id: 1,
-    title: "Crypto Partnerships",
-    description: "Tap into a new global customer base with seamless crypto checkout integration.",
-    linkText: "View announcement",
+    title: "Live on Base mainnet",
+    description: "ArcenPay is bringing wallet-native recurring billing to Base so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
+    linkText: "Base deployment",
     href: "#",
-    image: "/images/whats-happening/card1.png"
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden flex items-center justify-center">
+        <Image
+          src="/images/base/base-logo.png"
+          alt="Crypto Partnerships on Base"
+          className="object-cover object-center w-full h-full"
+          width={800}
+          height={500}
+          priority
+        />
+        <div className="absolute bottom-6 left-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-md">
+           <div className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-pulse" />
+           <span className="text-sm font-medium text-white tracking-wide">Live on Base</span>
+        </div>
+      </div>
+    )
   },
   {
     id: 2,
-    title: "Agentic APIs",
-    description: "Integrate autonomous AI agents effortlessly into your sophisticated payment workflows.",
-    linkText: "Read the docs",
+    title: "Agent payments with controls",
+    description: "Let agents pay for requests programmatically with defined limits, traceable settlement, and payment logic designed for machine-driven commerce.",
+    linkText: "Agent payments",
     href: "#",
-    image: "/images/whats-happening/card2.png"
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+        <Image
+          src="/images/whats-happening/agentic-computer.png"
+          alt="Agentic APIs"
+          className="object-cover object-center w-full h-full"
+          width={800}
+          height={500}
+          priority
+        />
+      </div>
+    )
   },
   {
     id: 3,
-    title: "Smart Primitives",
-    description: "Use shared ABIs and TypeScript types across automated smart entitlement checks.",
-    linkText: "Learn more",
+    title: "Billing tied to product access",
+    description: "Map plans, usage rules, and entitlements to the features customers can actually use so access changes automatically when payment state changes.",
+    linkText: "Access model",
     href: "#",
-    image: "/images/whats-happening/card3.png"
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+        <Image
+          src="/images/whats-happening/mobile-access-mockup.jpeg"
+          alt="Mobile product access and billing interface"
+          className="object-cover object-center w-full h-full"
+          width={800}
+          height={500}
+          priority
+        />
+      </div>
+    )
   },
   {
     id: 4,
-    title: "EVM Ready Wallet Stack",
-    description: "Built strictly around modern EVM tooling so it fits any app without complex custom layers.",
-    linkText: "View integration",
+    title: "Usage-based monetization",
+    description: "Charge for API calls, compute, or metered product activity with programmable payment authorization and on-chain settlement patterns.",
+    linkText: "Usage billing",
     href: "#",
-    image: "/images/whats-happening/card4.png"
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+        <video
+          className="object-cover object-center w-full h-full"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Usage-based monetization"
+        >
+          <source src="/ef276f98d492aab4a2df1920c5e1c652_720w.mp4" type="video/mp4" />
+        </video>
+      </div>
+    )
   },
   {
     id: 5,
-    title: "Instant Global Payouts",
-    description: "Route funds to creators and sellers globally securely with instant finality.",
-    linkText: "Explore routing",
+    title: "Embedded billing for your product",
+    description: "Use ArcenPay to bring pricing, checkout, and subscription flows directly into your app, so billing feels like part of the product instead of a separate system.",
+    linkText: "Embedded billing",
     href: "#",
-    image: "/images/whats-happening/card5.png"
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+        <Image
+          src="/images/whats-happening/embedded-billing-pricing.jpeg"
+          alt="Embedded billing pricing plans"
+          className="object-cover object-center w-full h-full"
+          width={800}
+          height={500}
+          priority
+        />
+      </div>
+    )
   }
 ];
 
-const NUM_COPIES = 20;
-const extendedItems = Array(NUM_COPIES).fill(items).flat().map((item, index) => ({
-  ...item,
-  extendedId: `${item.id}-${index}`
-}));
-
 export function WhatsHappeningSection() {
-  const START_INDEX = Math.floor(NUM_COPIES / 2) * items.length;
-  const [current, setCurrent] = useState(START_INDEX);
+  const [current, setCurrent] = useState(0);
+
+  const getWrappedIndex = (index: number) => (index + items.length) % items.length;
 
   const handlePrev = () => {
-    if (current > 0) setCurrent(current - 1);
+    setCurrent((prev) => getWrappedIndex(prev - 1));
   };
 
   const handleNext = () => {
-    if (current < extendedItems.length - 1) setCurrent(current + 1);
+    setCurrent((prev) => getWrappedIndex(prev + 1));
   };
 
-  const activeItem = extendedItems[current] || items[0];
+  const activeItem = items[current] || items[0];
 
   return (
     <section className="py-24 lg:py-32 bg-white overflow-hidden">
@@ -74,25 +132,23 @@ export function WhatsHappeningSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div>
             <h2 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 mb-1">
-              What's happening
+              What teams can build
             </h2>
             <p className="text-[20px] lg:text-[24px] text-slate-500">
-              See the latest from ArcenPay.
+              Explore the wallet-native billing and access flows ArcenPay is designed to power.
             </p>
           </div>
           <div className="flex items-center gap-2 pb-2 scale-90 md:scale-100 origin-right">
             <button
               onClick={handlePrev}
-              disabled={current === 0}
-              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] disabled:opacity-40 disabled:hover:bg-[#F6F8FA] text-[#635BFF] transition-colors"
+              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] text-[#635BFF] transition-colors"
               aria-label="Previous"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <button
               onClick={handleNext}
-              disabled={current === extendedItems.length - 1}
-              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] disabled:opacity-40 disabled:hover:bg-[#F6F8FA] text-[#635BFF] transition-colors"
+              className="w-10 h-10 flex items-center justify-center rounded bg-[#F6F8FA] hover:bg-[#EAEFF5] text-[#635BFF] transition-colors"
               aria-label="Next"
             >
               <ArrowRight className="w-5 h-5" />
@@ -102,31 +158,26 @@ export function WhatsHappeningSection() {
 
         {/* The True Deck/Sliver Carousel */}
         <div className="flex w-full h-[380px] md:h-[500px] mb-6">
-          {extendedItems.map((item, index) => {
-            const diff = index - current;
+          {items.map((_, offset) => {
+            const itemIndex = getWrappedIndex(current + offset);
+            const item = items[itemIndex];
+            const shouldRenderCardContent = offset <= 4;
             
             // Logically determine widths to match Stripe deck exactly
             let widthClass = "w-[0px]";
             let opacity = 1;
             let paddingRight = "pr-3 md:pr-4"; // native gap implementation using padding
 
-            if (diff < 0) {
-              widthClass = "w-[0px]";
-              opacity = 0;
-              paddingRight = "pr-0";
-            } else if (diff === 0) {
+            if (offset === 0) {
               widthClass = "w-[72%] lg:w-[66%]"; // Main active block (wide)
-            } else if (diff === 1) {
+            } else if (offset === 1) {
               widthClass = "w-[12%] lg:w-[15%]";
-            } else if (diff === 2) {
+            } else if (offset === 2) {
               widthClass = "w-[8%] lg:w-[9%]";
-            } else if (diff === 3) {
+            } else if (offset === 3) {
               widthClass = "w-[5%] lg:w-[5%]";
-            } else if (diff === 4) {
+            } else if (offset === 4) {
               widthClass = "w-[2.5%] lg:w-[3%]";
-            } else if (diff === 5) {
-              widthClass = "w-[0.5%] lg:w-[2%]";
-              paddingRight = "pr-0"; 
             } else {
               widthClass = "w-[0px]";
               opacity = 0;
@@ -135,38 +186,30 @@ export function WhatsHappeningSection() {
 
             return (
               <div
-                key={item.extendedId}
+                key={`${item.id}-${offset}`}
                 onClick={() => {
-                  if (diff > 0) setCurrent(index);
+                  if (offset > 0) setCurrent(itemIndex);
                 }}
                 className={cn(
                   "shrink-0 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative h-full group",
                   widthClass,
                   paddingRight,
-                  diff > 0 ? "cursor-pointer" : ""
+                  offset > 0 ? "cursor-pointer" : ""
                 )}
-                style={{ 
-                  opacity, 
-                  transform: diff < 0 ? "translateX(-20px)" : diff > 5 ? "translateX(20px)" : "translateX(0)"
-                }}
+                aria-hidden={offset !== 0}
+                style={{ opacity }}
               >
                 {/* The card container */}
                 <div className="w-full h-full rounded-xl overflow-hidden relative shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.015] bg-slate-100">
                   
-                  {/* Object cover image behaves perfectly inside dynamic widths */}
-                  <img 
-                    src={item.image}
-                    alt={item.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
+                  {/* Clean pure CSS React DOM mounts as component interior bypassing static images! */}
+                  {shouldRenderCardContent ? item.component : null}
                   
                   {/* Overlay for inactive cards to make them slightly darker */}
-                  {diff > 0 && (
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                  {offset > 0 && (
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
                   )}
 
-                  {/* For diff === 0, we can also add a nice subtle gradient at the bottom if needed, 
-                      but since text is outside the image below the carousel, it's not strictly necessary. */}
                 </div>
               </div>
             );
