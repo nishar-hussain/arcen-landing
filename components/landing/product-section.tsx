@@ -135,74 +135,196 @@ const PaygPanel = () => (
   </div>
 );
 
-const OveragesPanel = () => (
-  <div className="w-full max-w-[540px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500">
-    <div className="flex gap-4">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#18181b] border border-[#27272a] text-[#52525b]">
-        <Database className="h-5 w-5" />
-      </div>
-      <div className="flex-1">
-        <div className="flex items-start justify-between">
-          <div>
-            <h4 className="text-[17px] font-medium text-white tracking-tight">Included usage</h4>
-            <p className="mt-[2px] text-[13px] text-[#71717A]">Base plan volume is tracked first. Overage pricing starts only after the included limit is crossed.</p>
-          </div>
-          <div className="text-right">
-            <div className="text-[13px] font-medium text-white">82k <span className="text-[#a1a1aa] font-normal">events processed</span></div>
-            <div className="text-[12px] text-[#52525b] mt-0.5">80k included, 2k overage</div>
-          </div>
-        </div>
-        <div className="mt-5 flex items-center gap-4">
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
-            <AnimatedProgressBar width="100%" />
-          </div>
-          <span className="text-[11px] font-mono text-[#52525b]">102.5%</span>
-        </div>
-      </div>
-    </div>
-  </div>
-);
+const OveragesPanel = () => {
+  const [barWidth, setBarWidth] = useState(0);
 
-const CreditBurndownPanel = () => (
-  <div className="w-full max-w-[520px] relative z-10 transition-all duration-500">
-    {/* Soft glassmorphic border */}
-    <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent pointer-events-none" />
-    <div className="relative rounded-[14px] bg-black/80 backdrop-blur-md px-7 py-7 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.04)]">
-      <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
-        <div>
-          <h4 className="text-[19px] font-medium text-white tracking-tight">Out of Credits</h4>
-          <p className="mt-1 text-[13px] text-[#71717a]">Purchase credits to continue</p>
-        </div>
-        <button className="rounded-md border border-white/[0.08] bg-[#121214] hover:bg-[#18181b] px-4 py-2 text-[13px] font-medium text-white transition-colors">
-          Upgrade plan
-        </button>
-      </div>
-      
-      <div className="mt-7 flex flex-col gap-6">
-        <div>
-          <h4 className="text-[14px] font-medium text-white">DB Credits</h4>
-          <p className="text-[13px] text-[#71717a] mt-1">Used when viewing a company in Billy DB</p>
-          <div className="mt-4 flex items-center gap-4">
-            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
-              <AnimatedProgressBar width="100%" colorClass="bg-[rgb(76,108,255)]" delay={200} />
+  useEffect(() => {
+    setBarWidth(0);
+    const t = setTimeout(() => setBarWidth(134), 200);
+    return () => clearTimeout(t);
+  }, []);
+
+  // 10k limit, 13.4k used → 74.6% is within limit (blue), 25.4% is overage (red)
+  const limitPercent = 74.6;
+
+  return (
+    <div className="w-full max-w-[560px] rounded-xl border border-[#1f1f23] bg-black shadow-2xl relative z-10 transition-all duration-500 overflow-hidden">
+      <div className="px-6 py-6">
+        <div className="flex items-start gap-4">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#18181b] border border-[#27272a] text-[#52525b]">
+            <Database className="h-5 w-5" />
+          </div>
+          <div className="flex-1">
+            <div className="flex items-start justify-between">
+              <div>
+                <h4 className="text-[22px] font-semibold text-white tracking-tight">Queries</h4>
+                <p className="mt-[2px] text-[13px] text-[#71717A]">API calls of Billy.ai</p>
+              </div>
+              <div className="text-right">
+                <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(76,108,255)]">13.4k</span> queries used</div>
+                <div className="text-[13px] text-[#71717a] mt-0.5">limit of 10k</div>
+              </div>
             </div>
-            <span className="text-[12px] font-mono text-[#a1a1aa]">10/10</span>
           </div>
         </div>
-        <div>
-          <h4 className="text-[14px] font-medium text-white">AI Credits</h4>
-          <p className="text-[13px] text-[#71717a] mt-1">Used when prompting Billy.ai</p>
-          <div className="mt-4 flex items-center gap-4">
-            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
-              <AnimatedProgressBar width="80%" colorClass="bg-[#52525b]" delay={400} />
+
+        {/* Blue + Red overage bar */}
+        <div className="mt-5 relative">
+          <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#1a1a1f]">
+            <div
+              className="h-full rounded-full flex transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${barWidth}%` }}
+            >
+              <div className="h-full rounded-l-full bg-[rgb(76,108,255)]" style={{ width: `${limitPercent}%` }} />
+              <div className="h-full rounded-r-full bg-[#ef4444]" style={{ width: `${100 - limitPercent}%` }} />
             </div>
-            <span className="text-[12px] font-mono text-[#71717a]">4/5</span>
+          </div>
+          <div className="mt-2 flex justify-end">
+            <span className="text-[11px] font-mono text-[#71717a]">13.4k of 10k</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer with overage fee */}
+      <div className="border-t border-[#1f1f23] px-6 py-4 flex items-center justify-between">
+        <span className="text-[13px] text-[#71717a]">Overage fee: $2.50 per 1k queries</span>
+        <span className="text-[13px] font-medium"><span className="text-[#ef4444]">3,240 over limit</span> <span className="text-[#52525b]">·</span> <span className="text-[#ef4444]">$8.50</span></span>
+      </div>
+    </div>
+  );
+};
+
+const CreditBurndownPanel = () => {
+  const [drawn, setDrawn] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    setDrawn(false);
+    setShowTooltip(false);
+    const t1 = setTimeout(() => setDrawn(true), 300);
+    const t2 = setTimeout(() => setShowTooltip(true), 1800);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
+
+  // SVG path for credit burndown curve
+  // Starts high-left, plateau, gradual decline, then steeper drop with slight recovery
+  const linePath = "M 0 45 L 30 42 L 80 40 C 100 40, 120 42, 160 55 C 190 65, 220 80, 270 100 C 300 110, 340 118, 380 125 C 400 128, 430 126, 460 120";
+  const areaPath = `${linePath} L 460 180 L 0 180 Z`;
+  
+  // Point where tooltip appears (roughly middle of chart)
+  const tooltipX = 255;
+  const tooltipY = 95;
+
+  return (
+    <div className="w-full max-w-[560px] relative z-10 transition-all duration-500">
+      <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent pointer-events-none" />
+      <div className="relative rounded-[14px] bg-black px-7 pt-7 pb-4 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.04)] overflow-hidden">
+        {/* Header */}
+        <div className="flex items-start justify-between mb-6">
+          <h4 className="text-[24px] font-bold text-white tracking-tight">Credits</h4>
+          <div className="text-right">
+            <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(76,108,255)]">3,240</span> credits</div>
+            <div className="text-[13px] text-[#71717a] mt-0.5">used in last 60 days</div>
+          </div>
+        </div>
+
+        {/* Chart area */}
+        <div className="relative w-full h-[180px]">
+          {/* Y-axis tick lines */}
+          <div className="absolute left-0 top-0 h-full w-full pointer-events-none">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="absolute left-0 w-2 h-[2px] bg-[#2a2a30]"
+                style={{ top: `${10 + i * 38}px` }}
+              />
+            ))}
+          </div>
+
+          <svg
+            viewBox="0 460 180"
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full"
+            style={{ overflow: 'visible' }}
+          >
+            <defs>
+              <linearGradient id="creditFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgb(76,108,255)" stopOpacity="0.25" />
+                <stop offset="60%" stopColor="rgb(76,108,255)" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="rgb(76,108,255)" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgb(76,108,255)" />
+                <stop offset="55%" stopColor="rgb(76,108,255)" />
+                <stop offset="70%" stopColor="rgb(100,100,130)" />
+                <stop offset="100%" stopColor="rgb(70,70,90)" />
+              </linearGradient>
+            </defs>
+            
+            {/* Area fill */}
+            <path
+              d={areaPath}
+              fill="url(#creditFill)"
+              className="transition-opacity duration-[1200ms]"
+              style={{ opacity: drawn ? 1 : 0 }}
+            />
+
+            {/* Line */}
+            <path
+              d={linePath}
+              fill="none"
+              stroke="url(#lineGrad)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              strokeDasharray="600"
+              strokeDashoffset={drawn ? 0 : 600}
+            />
+
+            {/* Dashed vertical line at tooltip point */}
+            <line
+              x1={tooltipX} y1={tooltipY + 8} x2={tooltipX} y2="180"
+              stroke="#3a3a44"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+              className="transition-opacity duration-700"
+              style={{ opacity: showTooltip ? 1 : 0 }}
+            />
+
+            {/* Dot at tooltip point */}
+            <circle
+              cx={tooltipX} cy={tooltipY}
+              r="5"
+              fill="rgb(76,108,255)"
+              stroke="black"
+              strokeWidth="2"
+              className="transition-opacity duration-500"
+              style={{ opacity: showTooltip ? 1 : 0 }}
+            />
+          </svg>
+
+          {/* Tooltip */}
+          <div
+            className="absolute rounded-lg border border-[#2a2a30] bg-[#141416] px-4 py-2.5 shadow-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              left: `${(tooltipX / 460) * 100}%`,
+              top: `${((tooltipY - 55) / 180) * 100}%`,
+              transform: 'translateX(-50%)',
+              opacity: showTooltip ? 1 : 0,
+              pointerEvents: 'none',
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <div className="h-[6px] w-[6px] rounded-full bg-[rgb(76,108,255)]" />
+              <span className="text-[13px] font-semibold text-white">3,240 credits</span>
+            </div>
+            <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">june 27, 2024</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const FlatFeePanel = () => {
   const [showPro, setShowPro] = useState(false);
@@ -259,7 +381,7 @@ const FlatFeePanel = () => {
           
           <div className="mt-7 flex items-baseline">
             <span className="text-[16px] font-medium text-white/50 leading-none mr-[2px]">$</span>
-            <span className="text-[48px] font-semibold text-white/90 leading-none tracking-[-0.04em] tabular-nums">{proPrice}</span>
+            <span className="text-[48px] font-medium text-white/90 leading-none tracking-[-0.04em] tabular-nums">{proPrice}</span>
             <span className="text-[12px] text-[#50506a] ml-1 font-medium">/mo</span>
           </div>
 
@@ -301,7 +423,7 @@ const FlatFeePanel = () => {
           
           <div className="mt-7 flex items-baseline">
             <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
-            <span className="text-[52px] font-bold text-white leading-none tracking-[-0.04em] drop-shadow-sm tabular-nums">{premiumPrice}</span>
+            <span className="text-[52px] font-medium text-white leading-none tracking-[-0.04em] drop-shadow-sm tabular-nums">{premiumPrice}</span>
             <span className="text-[13px] text-[#55556a] ml-1 font-medium">/mo</span>
           </div>
 
