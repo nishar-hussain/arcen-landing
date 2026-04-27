@@ -33,6 +33,38 @@ const AnimatedProgressBar = ({ width, colorClass = "bg-[rgb(0_0_255)]", delay = 
   );
 };
 
+const useCountUp = (target: number, duration: number, start: boolean) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!start) {
+      setCount(0);
+      return;
+    }
+
+    let startTime: number | null = null;
+    let rafId: number;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // easeOutExpo for a satisfying deceleration
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setCount(Math.round(eased * target));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    rafId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafId);
+  }, [target, duration, start]);
+
+  return count;
+};
+
 // -- Panels --
 
 const SeatPanel = () => (
@@ -131,98 +163,170 @@ const OveragesPanel = () => (
   </div>
 );
 
-const CreditBurndownPanel = () => {
-  const [drawOffset, setDrawOffset] = useState(600);
-  const [showTooltip, setShowTooltip] = useState(false);
+const CreditBurndownPanel = () => (
+  <div className="w-full max-w-[520px] relative z-10 transition-all duration-500">
+    {/* Soft glassmorphic border */}
+    <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent pointer-events-none" />
+    <div className="relative rounded-[14px] bg-black/80 backdrop-blur-md px-7 py-7 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.04)]">
+      <div className="flex items-center justify-between border-b border-white/[0.06] pb-5">
+        <div>
+          <h4 className="text-[19px] font-medium text-white tracking-tight">Out of Credits</h4>
+          <p className="mt-1 text-[13px] text-[#71717a]">Purchase credits to continue</p>
+        </div>
+        <button className="rounded-md border border-white/[0.08] bg-[#121214] hover:bg-[#18181b] px-4 py-2 text-[13px] font-medium text-white transition-colors">
+          Upgrade plan
+        </button>
+      </div>
+      
+      <div className="mt-7 flex flex-col gap-6">
+        <div>
+          <h4 className="text-[14px] font-medium text-white">DB Credits</h4>
+          <p className="text-[13px] text-[#71717a] mt-1">Used when viewing a company in Billy DB</p>
+          <div className="mt-4 flex items-center gap-4">
+            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
+              <AnimatedProgressBar width="100%" colorClass="bg-[rgb(76,108,255)]" delay={200} />
+            </div>
+            <span className="text-[12px] font-mono text-[#a1a1aa]">10/10</span>
+          </div>
+        </div>
+        <div>
+          <h4 className="text-[14px] font-medium text-white">AI Credits</h4>
+          <p className="text-[13px] text-[#71717a] mt-1">Used when prompting Billy.ai</p>
+          <div className="mt-4 flex items-center gap-4">
+            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#27272a]">
+              <AnimatedProgressBar width="80%" colorClass="bg-[#52525b]" delay={400} />
+            </div>
+            <span className="text-[12px] font-mono text-[#71717a]">4/5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const FlatFeePanel = () => {
+  const [showPro, setShowPro] = useState(false);
+  const [showPremium, setShowPremium] = useState(false);
+  const [countPro, setCountPro] = useState(false);
+  const [countPremium, setCountPremium] = useState(false);
+
+  // Count up starts after the card has mostly slid in
+  const proPrice = useCountUp(285, 1800, countPro);
+  const premiumPrice = useCountUp(400, 2000, countPremium);
 
   useEffect(() => {
-    setDrawOffset(600);
-    setShowTooltip(false);
-    
-    // Start drawing the line
-    const timer1 = setTimeout(() => {
-      setDrawOffset(0);
-    }, 500);
-    
-    // Show tooltip and dot after line is drawn
-    const timer2 = setTimeout(() => {
-      setShowTooltip(true);
-    }, 4200);
+    setShowPro(false);
+    setShowPremium(false);
+    setCountPro(false);
+    setCountPremium(false);
+
+    // Professional card appears first
+    const t1 = setTimeout(() => setShowPro(true), 150);
+    // Start counting after the pro card is mostly visible (~800ms after slide starts)
+    const t3 = setTimeout(() => setCountPro(true), 900);
+    // Premium card follows with a longer staggered delay
+    const t2 = setTimeout(() => setShowPremium(true), 750);
+    // Start counting after premium card is mostly visible
+    const t4 = setTimeout(() => setCountPremium(true), 1500);
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
     };
   }, []);
 
   return (
-    <div className="w-full max-w-[500px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500 pb-10">
-      <div className="flex items-start justify-between mb-8">
-        <div>
-          <h4 className="text-[17px] font-medium text-white tracking-tight">Prepaid balance</h4>
-        </div>
-        <div className="text-right">
-          <div className="text-[13px] font-medium text-white">12,500 <span className="font-normal text-[#71717a]">credits remaining</span></div>
-          <div className="text-[12px] text-[#52525b] mt-0.5">Top-up trigger below 2,000</div>
+    <div className="w-full max-w-[640px] flex items-start gap-0 justify-center relative">
+      {/* Ambient glow behind Premium card */}
+      <div className="absolute right-[20px] top-[30px] w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(255,255,255,0.03),transparent_60%)] pointer-events-none" />
+
+      {/* Professional Card — slides up first */}
+      <div
+        className="w-[270px] relative z-10 mt-10"
+        style={{
+          opacity: showPro ? 1 : 0,
+          transform: showPro ? 'translateY(0px)' : 'translateY(120px)',
+          transition: 'opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        {/* Subtle border */}
+        <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-transparent" />
+        <div className="relative rounded-[12px] bg-black px-6 py-7 text-left shadow-[0_16px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.03)]">
+          <h4 className="text-[20px] font-medium text-white/90 tracking-tight">Professional</h4>
+          <p className="mt-1 text-[12px] text-[#707080] font-medium">Perfect for scaling teams</p>
+          
+          <div className="mt-7 flex items-baseline">
+            <span className="text-[16px] font-medium text-white/50 leading-none mr-[2px]">$</span>
+            <span className="text-[48px] font-semibold text-white/90 leading-none tracking-[-0.04em] tabular-nums">{proPrice}</span>
+            <span className="text-[12px] text-[#50506a] ml-1 font-medium">/mo</span>
+          </div>
+
+          <div className="mt-7 pt-6 border-t border-dashed border-white/[0.06]">
+            <ul className="space-y-[16px]">
+              {[
+                { icon: Database, text: "10 Queries per month" },
+                { icon: Users, text: "5 Seats" },
+                { icon: Folder, text: "5 Project" },
+                { icon: Hash, text: "Slack Integration" },
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <li key={i} className="flex items-center gap-3">
+                    <Icon className="h-[14px] w-[14px] text-[#505065] shrink-0" strokeWidth={1.5} />
+                    <span className="text-[12px] font-medium text-[#8a8a9a]">{item.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
-      
-      {/* Graph Area */}
-      <div className="relative h-[120px] w-full flex items-end ml-[12px] mt-6">
-        {/* Y-axis ticks */}
-        <div className="absolute left-[-12px] top-0 bottom-0 flex flex-col justify-between py-1">
-          {[...Array(7)].map((_, i) => (
-            <div key={i} className="w-1.5 h-[1px] bg-[#27272a]" />
-          ))}
-        </div>
-        
-        {/* SVG Graph line */}
-        <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute left-0 right-0 bottom-0 w-[calc(100%-12px)] h-full overflow-visible">
-          <path 
-            d="M 10 20 L 80 50 C 100 60, 110 80, 130 80 L 210 80" 
-            fill="none" 
-            stroke="url(#blue-gradient)" 
-            strokeWidth="2" 
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={600}
-            strokeDashoffset={drawOffset}
-            className="transition-all duration-[4200ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-          />
-          <path 
-            d="M 210 80 C 230 80, 240 100, 260 110 L 380 110" 
-            fill="none" 
-            stroke="#27272a" 
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <defs>
-            <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-               <stop offset="0%" stopColor="rgb(0 0 255)" />
-               <stop offset="100%" stopColor="rgb(0 0 255)" />
-            </linearGradient>
-          </defs>
-          <circle 
-            cx="210" 
-            cy="80" 
-            r="3" 
-            fill="rgb(0 0 255)" 
-            className={cn("transition-all duration-[1600ms] ease-out origin-center", showTooltip ? "opacity-100 scale-100" : "opacity-0 scale-50")}
-            style={{ transformOrigin: "210px 80px" }}
-          />
-        </svg>
 
-        {/* Tooltip */}
-        <div className={cn(
-          "absolute top-[35px] left-[150px] rounded-[6px] border border-[#27272a] bg-[#121214] px-3 py-2 shadow-2xl transition-all duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-          showTooltip ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
-        )}>
-           <div className="flex items-center gap-1.5 mb-1">
-             <div className="w-1.5 h-1.5 rounded-full bg-[rgb(0_0_255)]" />
-             <span className="text-[12px] font-medium text-white leading-none">8,400 credits used</span>
-           </div>
-           <div className="text-[10px] text-[#71717a] ml-3">This billing period</div>
+      {/* Premium Card — slides up second with delay */}
+      <div
+        className="w-[290px] relative z-20 -ml-1 hover:scale-[1.01]"
+        style={{
+          opacity: showPremium ? 1 : 0,
+          transform: showPremium ? 'translateY(0px)' : 'translateY(140px)',
+          transition: 'opacity 1600ms cubic-bezier(0.22, 1, 0.36, 1), transform 1600ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        {/* Glowing border effect */}
+        <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.15] via-white/[0.06] to-white/[0.02] shadow-[0_0_20px_rgba(255,255,255,0.04)]" />
+        <div className="relative rounded-[14px] bg-black px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <h4 className="text-[22px] font-semibold text-white tracking-tight">Premium</h4>
+          <p className="mt-1.5 text-[13px] text-[#808090] font-medium">Get the most out of Billy</p>
+          
+          <div className="mt-7 flex items-baseline">
+            <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
+            <span className="text-[52px] font-bold text-white leading-none tracking-[-0.04em] drop-shadow-sm tabular-nums">{premiumPrice}</span>
+            <span className="text-[13px] text-[#55556a] ml-1 font-medium">/mo</span>
+          </div>
+
+          <div className="mt-7 pt-6 border-t border-dashed border-white/[0.08]">
+            <div className="mb-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#606075] whitespace-nowrap">
+              Everything in Professional, plus
+            </div>
+            <ul className="space-y-[16px]">
+              {[
+                { icon: Database, text: "Unlimited Queries" },
+                { icon: Users, text: "10 Seats" },
+                { icon: Folder, text: "Unlimited Project" },
+                { icon: Headphones, text: "24/7 Support" },
+                { icon: RefreshCw, text: "Auto-syncing" },
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <li key={i} className="flex items-center gap-3">
+                    <Icon className="h-[15px] w-[15px] text-[#606075] shrink-0" strokeWidth={1.5} />
+                    <span className="text-[13px] font-medium text-[#9a9aaa]">{item.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -233,113 +337,34 @@ const models: Model[] = [
   {
     id: "flat-fee",
     title: "Flat fee subscription",
-    description: "Create wallet-native plans with recurring renewals, entitlement rules, add-ons, and usage allowances tied to each tier.",
+    description: "Start with the classic good, better, best plans and offer add ons to premium features.",
     hasLearnMore: true,
-    panel: (
-      <div className="w-full max-w-[620px] flex items-start gap-0 justify-center relative">
-        {/* Ambient glow behind primary card */}
-        <div className="absolute left-[40px] top-[60px] w-[250px] h-[250px] bg-[radial-gradient(circle,rgba(255,255,255,0.025),transparent_60%)] pointer-events-none" />
-
-        {/* Professional Card — PRIMARY FOCUS */}
-        <div className="w-[280px] relative z-20 mt-12 transition-all duration-500 hover:scale-[1.01]">
-          {/* Glassmorphic border glow */}
-          <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent" />
-          <div className="relative rounded-[12px] bg-black/80 backdrop-blur-md px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
-            <h4 className="text-[22px] font-medium text-white tracking-tight">Professional</h4>
-            <p className="mt-1.5 text-[13px] text-[#808090] font-medium">Perfect for scaling teams</p>
-            
-            <div className="mt-8 flex items-baseline">
-              <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
-              <span className="text-[52px] font-semibold text-white leading-none tracking-[-0.04em] drop-shadow-sm">285</span>
-              <span className="text-[13px] text-[#55556a] ml-1 font-medium">/mo</span>
-            </div>
-
-            <div className="mt-8 pt-7 border-t border-dashed border-white/[0.08]">
-              <ul className="space-y-[18px]">
-                {[
-                  { icon: Database, text: "10 Queries per month" },
-                  { icon: Users, text: "5 Seats" },
-                  { icon: Folder, text: "5 Project" },
-                  { icon: Hash, text: "Slack Integration" },
-                ].map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <li key={i} className="flex items-center gap-3">
-                      <Icon className="h-[15px] w-[15px] text-[#606075] shrink-0" strokeWidth={1.5} />
-                      <span className="text-[13px] font-medium text-[#9a9aaa]">{item.text}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Premium Card — DE-EMPHASIZED with fade */}
-        <div className="w-[290px] relative z-10 -ml-2 mt-4" style={{ opacity: 0.35, filter: 'brightness(0.7) blur(0.5px)' }}>
-          {/* Soft glassmorphic border */}
-          <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.06] via-white/[0.01] to-transparent" />
-          <div className="relative rounded-[12px] bg-black/40 backdrop-blur-sm px-7 py-8 text-left shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.02)]">
-            <h4 className="text-[22px] font-medium text-white tracking-tight">Premium</h4>
-            <p className="mt-1.5 text-[13px] text-[#606070] font-medium">Get the most out of Billy</p>
-            
-            <div className="mt-8 flex items-baseline">
-              <span className="text-[18px] font-medium text-white/50 leading-none mr-[2px]">$</span>
-              <span className="text-[52px] font-semibold text-white leading-none tracking-[-0.04em]">400</span>
-              <span className="text-[13px] text-[#45455a] ml-1 font-medium">/mo</span>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-dashed border-white/[0.04]">
-              <div className="mb-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505065] whitespace-nowrap">
-                Everything in Professional, plus
-              </div>
-              <ul className="space-y-[18px]">
-                {[
-                  { icon: Database, text: "Unlimited Queries" },
-                  { icon: Users, text: "10 Seats" },
-                  { icon: Folder, text: "Unlimited Project" },
-                  { icon: Headphones, text: "24/7 Support" },
-                  { icon: RefreshCw, text: "Auto-syncing" },
-                ].map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <li key={i} className="flex items-center gap-3">
-                      <Icon className="h-[15px] w-[15px] text-[#45455a] shrink-0" strokeWidth={1.5} />
-                      <span className="text-[13px] font-medium text-[#7a7a8a]">{item.text}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
+    panel: <FlatFeePanel />,
   },
   {
     id: "seat-based",
-    title: "Seat-based billing",
+    title: "Seat-based model",
     description: "Charge by active seats or provisioned accounts, with upgrades and true-ups reflected in access state.",
     hasLearnMore: true,
     panel: <SeatPanel />,
   },
   {
     id: "payg",
-    title: "Usage-based billing",
+    title: "Pay as you go",
     description: "Meter API calls, agent actions, or product events and roll usage into the current billing period.",
     hasLearnMore: true,
     panel: <PaygPanel />,
   },
   {
     id: "overages",
-    title: "Overage billing",
+    title: "Overages",
     description: "Set included usage per plan, then charge extra volume only after customers cross their allowance.",
     hasLearnMore: true,
     panel: <OveragesPanel />,
   },
   {
     id: "credits",
-    title: "Prepaid credits",
+    title: "Credit burndown",
     description: "Let customers prepay for usage and draw down credits across APIs, automation, and agent workflows.",
     hasLearnMore: false,
     panel: <CreditBurndownPanel />,
@@ -391,7 +416,7 @@ export function ProductSection() {
     transitionTimeoutRef.current = setTimeout(() => {
       setPreviousModel(null);
       transitionTimeoutRef.current = null;
-    }, 720);
+    }, 800);
   };
 
   return (
@@ -436,11 +461,11 @@ export function ProductSection() {
                       onClick={() => handleModelChange(index)}
                       className="group flex flex-col items-start text-left transition-all z-10"
                     >
-                      <div className="flex items-center gap-[20px]">
+                      <div className="flex items-center gap-[20px] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
                         <span
                           className={cn(
-                            "block h-[24px] w-[4px] transition-colors duration-500",
-                            active ? "bg-[rgb(76,108,255)]" : "bg-[#23232b]"
+                            "block w-[4px] rounded-full transition-all duration-500",
+                            active ? "bg-[rgb(76,108,255)] h-[32px] shadow-[0_0_14px_rgba(76,108,255,0.8)]" : "bg-[#23232b] h-[18px] group-hover:bg-[#3f3f4e]"
                           )}
                         />
                         <span
@@ -514,10 +539,10 @@ export function ProductSection() {
                     key={`prev-${previousModel}`}
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-8 flex items-center justify-center pointer-events-none animate-out fade-out zoom-out-[0.985] duration-[720ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "absolute inset-8 flex items-center justify-center pointer-events-none animate-out fade-out-0 zoom-out-[0.85] duration-[600ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
                       transitionDirection > 0
-                        ? "slide-out-to-top-12"
-                        : "slide-out-to-bottom-12"
+                        ? "slide-out-to-top-24"
+                        : "slide-out-to-bottom-24"
                     )}
                   >
                     {models[previousModel].panel}
@@ -527,8 +552,8 @@ export function ProductSection() {
                 <div
                   key={activeModel}
                   className={cn(
-                    "relative z-10 w-full flex justify-center animate-in fade-in zoom-in-[0.985] duration-[720ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-                    transitionDirection > 0 ? "slide-in-from-bottom-12" : "slide-in-from-top-12"
+                    "relative z-10 w-full flex justify-center animate-in fade-in-0 zoom-in-[0.85] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] delay-[75ms] fill-mode-both",
+                    transitionDirection > 0 ? "slide-in-from-bottom-24" : "slide-in-from-top-24"
                   )}
                 >
                   {models[activeModel].panel}
