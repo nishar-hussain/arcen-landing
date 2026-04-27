@@ -1,9 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+
+const deckSlots = [
+  "left-0 w-[78%] md:w-[72%] lg:w-[66%] opacity-100 z-50",
+  "left-[80%] w-[16%] md:left-[74%] md:w-[14%] lg:left-[69%] lg:w-[15%] opacity-100 z-40",
+  "left-[98%] w-[6%] md:left-[89%] md:w-[8%] lg:left-[86%] lg:w-[9%] opacity-90 z-30",
+  "hidden md:block md:left-[98.5%] md:w-[4%] lg:left-[96.5%] lg:w-[5%] opacity-75 z-20",
+  "hidden lg:block lg:left-[102%] lg:w-[3%] xl:left-[101.5%] xl:w-[2%] opacity-55 z-10",
+];
 
 const items = [
   {
@@ -107,21 +115,118 @@ const items = [
         />
       </div>
     )
+  },
+  {
+    id: 6,
+    title: "Usage rules teams can actually operate",
+    description: "Define plans, limits, and billing states in a way product and operations teams can manage without rebuilding the checkout flow every time pricing changes.",
+    linkText: "Usage rules",
+    href: "#",
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_34%),linear-gradient(135deg,#0f172a_0%,#1d4ed8_55%,#38bdf8_100%)]">
+        <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:44px_44px]" />
+        <div className="absolute left-[10%] top-[18%] w-[32%] rounded-[28px] border border-white/20 bg-white/12 p-5 backdrop-blur-xl">
+          <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-white/65">Metering</p>
+          <div className="mt-6 space-y-3">
+            <div className="h-3 rounded-full bg-white/20">
+              <div className="h-full w-[72%] rounded-full bg-white" />
+            </div>
+            <div className="h-3 rounded-full bg-white/15">
+              <div className="h-full w-[46%] rounded-full bg-cyan-200" />
+            </div>
+            <div className="h-3 rounded-full bg-white/15">
+              <div className="h-full w-[88%] rounded-full bg-sky-300" />
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-[14%] right-[12%] w-[34%] rounded-[30px] border border-white/20 bg-white/10 p-6 backdrop-blur-xl">
+          <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-white/65">Plan logic</p>
+          <div className="mt-4 space-y-3">
+            {["Base plan", "Usage threshold", "Overage enabled"].map((label) => (
+              <div key={label} className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 text-sm text-white">
+                <span>{label}</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,0.9)]" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 7,
+    title: "Subscription state your team can trust",
+    description: "Keep renewals, plan changes, and account status visible in one flow so support, finance, and product teams can work from the same billing state.",
+    linkText: "Subscription state",
+    href: "#",
+    component: (
+      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden bg-[linear-gradient(140deg,#f8fafc_0%,#e2e8f0_28%,#dbeafe_100%)]">
+        <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgba(37,99,235,0.12)_1px,transparent_0)] [background-size:24px_24px]" />
+        <div className="absolute left-[11%] top-[16%] w-[30%] rounded-[32px] border border-slate-200 bg-white/90 p-5 shadow-[0_24px_80px_rgba(15,23,42,0.12)]">
+          <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-slate-400">Subscriptions</p>
+          <div className="mt-5 space-y-4">
+            {[
+              { label: "Active", color: "bg-emerald-500", width: "w-[82%]" },
+              { label: "Renewing", color: "bg-blue-500", width: "w-[61%]" },
+              { label: "Upgrade pending", color: "bg-violet-500", width: "w-[44%]" },
+            ].map((row) => (
+              <div key={row.label}>
+                <div className="mb-2 flex items-center justify-between text-sm text-slate-600">
+                  <span>{row.label}</span>
+                  <span className={cn("h-2.5 w-2.5 rounded-full", row.color)} />
+                </div>
+                <div className="h-2 rounded-full bg-slate-100">
+                  <div className={cn("h-full rounded-full", row.color, row.width)} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="absolute bottom-[12%] right-[10%] w-[36%] rounded-[30px] border border-blue-100 bg-white/85 p-6 shadow-[0_24px_80px_rgba(37,99,235,0.14)]">
+          <div className="flex items-center justify-between text-sm text-slate-500">
+            <span>Plan status</span>
+            <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-600">Updated</span>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 text-slate-700">
+            {["Renewal date", "Seats", "Usage cap", "Invoices"].map((label) => (
+              <div key={label} className="rounded-2xl bg-slate-50 px-4 py-4 text-sm">
+                {label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
   }
 ];
 
 export function WhatsHappeningSection() {
   const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev" | null>(null);
 
   const getWrappedIndex = (index: number) => (index + items.length) % items.length;
 
   const handlePrev = () => {
+    if (direction) return;
+    setDirection("prev");
     setCurrent((prev) => getWrappedIndex(prev - 1));
   };
 
   const handleNext = () => {
+    if (direction) return;
+    setDirection("next");
     setCurrent((prev) => getWrappedIndex(prev + 1));
   };
+
+  useEffect(() => {
+    if (!direction) return;
+
+    const timeout = window.setTimeout(() => {
+      setDirection(null);
+    }, 820);
+
+    return () => window.clearTimeout(timeout);
+  }, [direction]);
 
   const activeItem = items[current] || items[0];
 
@@ -157,50 +262,40 @@ export function WhatsHappeningSection() {
         </div>
 
         {/* The True Deck/Sliver Carousel */}
-        <div className="flex w-full h-[380px] md:h-[500px] mb-6">
-          {items.map((_, offset) => {
-            const itemIndex = getWrappedIndex(current + offset);
-            const item = items[itemIndex];
-            const shouldRenderCardContent = offset <= 4;
-            
-            // Logically determine widths to match Stripe deck exactly
-            let widthClass = "w-[0px]";
-            let opacity = 1;
-            let paddingRight = "pr-3 md:pr-4"; // native gap implementation using padding
+        <div className="relative mb-6 h-[340px] w-full overflow-hidden sm:h-[380px] md:h-[460px] lg:h-[500px]">
+          {items.map((item, index) => {
+            const offset = (index - current + items.length) % items.length;
+            const shouldRenderCardContent = offset < deckSlots.length || (direction === "next" && offset === items.length - 1);
+            const isOutgoingLeft = direction === "next" && offset === items.length - 1;
+            const hiddenClass =
+              direction === "prev"
+                ? "-left-[18%] w-[14%] opacity-0"
+                : "left-[104%] w-[4%] opacity-0";
 
-            if (offset === 0) {
-              widthClass = "w-[72%] lg:w-[66%]"; // Main active block (wide)
-            } else if (offset === 1) {
-              widthClass = "w-[12%] lg:w-[15%]";
-            } else if (offset === 2) {
-              widthClass = "w-[8%] lg:w-[9%]";
-            } else if (offset === 3) {
-              widthClass = "w-[5%] lg:w-[5%]";
-            } else if (offset === 4) {
-              widthClass = "w-[2.5%] lg:w-[3%]";
-            } else {
-              widthClass = "w-[0px]";
-              opacity = 0;
-              paddingRight = "pr-0";
-            }
+            const slotClass = isOutgoingLeft
+              ? "-left-[18%] w-[14%] opacity-0 z-0"
+              : offset < deckSlots.length
+                ? deckSlots[offset]
+                : hiddenClass;
 
             return (
               <div
-                key={`${item.id}-${offset}`}
+                key={item.id}
                 onClick={() => {
-                  if (offset > 0) setCurrent(itemIndex);
+                  if (offset > 0 && !direction) {
+                    setDirection("next");
+                    setCurrent(index);
+                  }
                 }}
                 className={cn(
-                  "shrink-0 transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] relative h-full group",
-                  widthClass,
-                  paddingRight,
+                  "absolute top-0 h-full transition-[left,width,opacity,transform] duration-[820ms] ease-[cubic-bezier(0.16,1,0.3,1)] group",
+                  slotClass,
                   offset > 0 ? "cursor-pointer" : ""
                 )}
                 aria-hidden={offset !== 0}
-                style={{ opacity }}
               >
                 {/* The card container */}
-                <div className="w-full h-full rounded-xl overflow-hidden relative shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.015] bg-slate-100">
+                <div className="relative h-full w-full overflow-hidden rounded-xl bg-slate-100 shadow-sm transition-transform duration-500 ease-out group-hover:scale-[1.015]">
                   
                   {/* Clean pure CSS React DOM mounts as component interior bypassing static images! */}
                   {shouldRenderCardContent ? item.component : null}

@@ -36,7 +36,7 @@ const AnimatedProgressBar = ({ width, colorClass = "bg-[rgb(0_0_255)]", delay = 
 // -- Panels --
 
 const SeatPanel = () => (
-  <div className="w-full max-w-[540px] rounded-xl border border-[#1f1f23] bg-[#0c0c0e] p-6 shadow-2xl relative z-10 transition-all duration-500">
+  <div className="w-full max-w-[540px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500">
     <div className="flex gap-4">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#18181b] border border-[#27272a] text-[#52525b]">
         <Monitor className="h-5 w-5" />
@@ -67,7 +67,7 @@ const SeatPanel = () => (
 );
 
 const PaygPanel = () => (
-  <div className="w-full max-w-[520px] rounded-xl border border-[#1f1f23] bg-[#0a0a0c] p-6 shadow-2xl relative z-10 transition-all duration-500">
+  <div className="w-full max-w-[520px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500">
     <div className="flex items-center justify-between border-b border-[#1f1f23] pb-5">
       <div>
         <h4 className="text-[17px] font-medium text-white tracking-tight">Usage this cycle</h4>
@@ -104,7 +104,7 @@ const PaygPanel = () => (
 );
 
 const OveragesPanel = () => (
-  <div className="w-full max-w-[540px] rounded-xl border border-[#1f1f23] bg-[#0c0c0e] p-6 shadow-2xl relative z-10 transition-all duration-500">
+  <div className="w-full max-w-[540px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500">
     <div className="flex gap-4">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#18181b] border border-[#27272a] text-[#52525b]">
         <Database className="h-5 w-5" />
@@ -156,7 +156,7 @@ const CreditBurndownPanel = () => {
   }, []);
 
   return (
-    <div className="w-full max-w-[500px] rounded-xl border border-[#1f1f23] bg-[#0c0c0e] p-6 shadow-2xl relative z-10 transition-all duration-500 pb-10">
+    <div className="w-full max-w-[500px] rounded-xl border border-[#1f1f23] bg-black p-6 shadow-2xl relative z-10 transition-all duration-500 pb-10">
       <div className="flex items-start justify-between mb-8">
         <div>
           <h4 className="text-[17px] font-medium text-white tracking-tight">Prepaid balance</h4>
@@ -232,72 +232,85 @@ const CreditBurndownPanel = () => {
 const models: Model[] = [
   {
     id: "flat-fee",
-    title: "Subscriptions",
+    title: "Flat fee subscription",
     description: "Create wallet-native plans with recurring renewals, entitlement rules, add-ons, and usage allowances tied to each tier.",
     hasLearnMore: true,
     panel: (
-      <div className="w-full max-w-[580px] flex items-center gap-6 justify-center">
-        {/* Professional Card */}
-        <div className="w-[260px] rounded-xl border border-[#1f1f23] bg-[#0c0c0e] p-6 text-left mt-6 shadow-2xl">
-          <h4 className="text-[17px] font-medium text-white tracking-tight">Growth</h4>
-          <p className="mt-[2px] text-[13px] text-[#71717A]">For teams moving billing into production</p>
-          
-          <div className="mt-6 flex items-baseline gap-[2px]">
-            <span className="text-[32px] font-medium text-white leading-none">$39</span>
-            <span className="text-[12px] text-[#71717A] ml-1">/mo</span>
-          </div>
+      <div className="w-full max-w-[620px] flex items-start gap-0 justify-center relative">
+        {/* Ambient glow behind primary card */}
+        <div className="absolute left-[40px] top-[60px] w-[250px] h-[250px] bg-[radial-gradient(circle,rgba(255,255,255,0.025),transparent_60%)] pointer-events-none" />
 
-          <div className="mt-6 border-t border-dashed border-[#27272a] pt-6">
-            <ul className="space-y-[14px]">
-              {[
-                { icon: Database, text: "50k metered requests included" },
-                { icon: Users, text: "Up to 10 active seats" },
-                { icon: Folder, text: "3 billing workspaces" },
-                { icon: Hash, text: "Webhook delivery" },
-                { icon: RefreshCw, text: "Usage and invoice history" },
-              ].map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <li key={i} className="flex items-center gap-3">
-                    <Icon className="h-3.5 w-3.5 text-[#52525b]" strokeWidth={2} />
-                    <span className="text-[13px] text-[#A1A1AA]">{item.text}</span>
-                  </li>
-                );
-              })}
-            </ul>
+        {/* Professional Card — PRIMARY FOCUS */}
+        <div className="w-[280px] relative z-20 mt-12 transition-all duration-500 hover:scale-[1.01]">
+          {/* Glassmorphic border glow */}
+          <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent" />
+          <div className="relative rounded-[12px] bg-black/80 backdrop-blur-md px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <h4 className="text-[22px] font-medium text-white tracking-tight">Professional</h4>
+            <p className="mt-1.5 text-[13px] text-[#808090] font-medium">Perfect for scaling teams</p>
+            
+            <div className="mt-8 flex items-baseline">
+              <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
+              <span className="text-[52px] font-semibold text-white leading-none tracking-[-0.04em] drop-shadow-sm">285</span>
+              <span className="text-[13px] text-[#55556a] ml-1 font-medium">/mo</span>
+            </div>
+
+            <div className="mt-8 pt-7 border-t border-dashed border-white/[0.08]">
+              <ul className="space-y-[18px]">
+                {[
+                  { icon: Database, text: "10 Queries per month" },
+                  { icon: Users, text: "5 Seats" },
+                  { icon: Folder, text: "5 Project" },
+                  { icon: Hash, text: "Slack Integration" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={i} className="flex items-center gap-3">
+                      <Icon className="h-[15px] w-[15px] text-[#606075] shrink-0" strokeWidth={1.5} />
+                      <span className="text-[13px] font-medium text-[#9a9aaa]">{item.text}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Premium Card */}
-        <div className="w-[280px] rounded-xl border border-[#27272a] bg-[#121214] p-6 text-left mb-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] relative z-10 transition-transform hover:-translate-y-1 duration-500">
-          <h4 className="text-[17px] font-medium text-white tracking-tight">Enterprise</h4>
-          <p className="mt-[2px] text-[13px] text-[#71717A]">For higher-volume products and custom billing rules</p>
-          
-          <div className="mt-6 flex items-baseline gap-[2px]">
-            <span className="text-[32px] font-medium text-white leading-none">Custom</span>
-          </div>
-
-          <div className="mt-6 border-t border-dashed border-[#27272a] pt-5">
-            <div className="mb-4 text-[9px] font-mono uppercase tracking-[0.15em] text-[#52525b]">
-              Everything in Growth, plus
+        {/* Premium Card — DE-EMPHASIZED with fade */}
+        <div className="w-[290px] relative z-10 -ml-2 mt-4" style={{ opacity: 0.35, filter: 'brightness(0.7) blur(0.5px)' }}>
+          {/* Soft glassmorphic border */}
+          <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.06] via-white/[0.01] to-transparent" />
+          <div className="relative rounded-[12px] bg-black/40 backdrop-blur-sm px-7 py-8 text-left shadow-[0_10px_40px_-20px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.02)]">
+            <h4 className="text-[22px] font-medium text-white tracking-tight">Premium</h4>
+            <p className="mt-1.5 text-[13px] text-[#606070] font-medium">Get the most out of Billy</p>
+            
+            <div className="mt-8 flex items-baseline">
+              <span className="text-[18px] font-medium text-white/50 leading-none mr-[2px]">$</span>
+              <span className="text-[52px] font-semibold text-white leading-none tracking-[-0.04em]">400</span>
+              <span className="text-[13px] text-[#45455a] ml-1 font-medium">/mo</span>
             </div>
-            <ul className="space-y-[14px]">
-              {[
-                { icon: Database, text: "Custom usage tiers" },
-                { icon: Users, text: "Priority onboarding" },
-                { icon: Folder, text: "Unlimited billing workspaces" },
-                { icon: Headphones, text: "Dedicated support channel" },
-                { icon: RefreshCw, text: "Automated reconciliation" },
-              ].map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <li key={i} className="flex items-center gap-3">
-                    <Icon className="h-3.5 w-3.5 text-[#52525b]" strokeWidth={2} />
-                    <span className="text-[13px] text-[#A1A1AA]">{item.text}</span>
-                  </li>
-                );
-              })}
-            </ul>
+
+            <div className="mt-8 pt-6 border-t border-dashed border-white/[0.04]">
+              <div className="mb-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505065] whitespace-nowrap">
+                Everything in Professional, plus
+              </div>
+              <ul className="space-y-[18px]">
+                {[
+                  { icon: Database, text: "Unlimited Queries" },
+                  { icon: Users, text: "10 Seats" },
+                  { icon: Folder, text: "Unlimited Project" },
+                  { icon: Headphones, text: "24/7 Support" },
+                  { icon: RefreshCw, text: "Auto-syncing" },
+                ].map((item, i) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={i} className="flex items-center gap-3">
+                      <Icon className="h-[15px] w-[15px] text-[#45455a] shrink-0" strokeWidth={1.5} />
+                      <span className="text-[13px] font-medium text-[#7a7a8a]">{item.text}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -334,17 +347,20 @@ const models: Model[] = [
 ];
 
 const LayerLogo = () => (
-  <svg viewBox="0 0 40 40" width="32" height="32" fill="none" strokeWidth="1" className="text-white/10">
-    <path d="M20 8 L32 14 L20 20 L8 14 Z" fill="currentColor" stroke="rgba(255,255,255,0.05)" />
-    <path d="M20 16 L32 22 L20 28 L8 22 Z" fill="currentColor" stroke="rgba(255,255,255,0.05)" />
-    <path d="M20 24 L32 30 L20 36 L8 30 Z" fill="currentColor" stroke="rgba(255,255,255,0.05)" />
+  <svg viewBox="0 0 40 40" width="34" height="34" fill="none" strokeWidth="1" className="text-white/[0.12]">
+    <path d="M20 8 L32 14 L20 20 L8 14 Z" fill="currentColor" stroke="rgba(255,255,255,0.04)" />
+    <path d="M20 16 L32 22 L20 28 L8 22 Z" fill="currentColor" stroke="rgba(255,255,255,0.04)" />
+    <path d="M20 24 L32 30 L20 36 L8 30 Z" fill="currentColor" stroke="rgba(255,255,255,0.04)" />
   </svg>
 );
 
 export function ProductSection() {
   const [activeModel, setActiveModel] = useState(0);
+  const [previousModel, setPreviousModel] = useState<number | null>(null);
+  const [transitionDirection, setTransitionDirection] = useState(1);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -357,71 +373,80 @@ export function ProductSection() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
+    };
+  }, []);
+
+  const handleModelChange = (index: number) => {
+    if (index === activeModel) return;
+
+    if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
+
+    setPreviousModel(activeModel);
+    setTransitionDirection(index > activeModel ? 1 : -1);
+    setActiveModel(index);
+
+    transitionTimeoutRef.current = setTimeout(() => {
+      setPreviousModel(null);
+      transitionTimeoutRef.current = null;
+    }, 720);
+  };
+
   return (
-    <section id="product" ref={sectionRef} className="relative bg-[#050506] py-24 text-white lg:py-32">
-      <div className="mx-auto max-w-[1240px] px-6 lg:px-12">
-        <div className="mb-20">
+    <section id="product" ref={sectionRef} className="relative overflow-hidden bg-black py-24 text-white lg:py-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,0,255,0.08),transparent_26%)]" />
+      <div className="mx-auto max-w-[1380px] px-8 lg:px-16">
+        <div className="mb-16 lg:mb-20">
           <h2
             className={cn(
-              "text-[2rem] md:text-[2.8rem] lg:text-[3.2rem] font-medium leading-[1.1] tracking-tight text-white transition-all duration-700",
+              "max-w-[980px] text-[3.2rem] font-medium leading-[0.94] tracking-[-0.05em] text-[rgb(76,108,255)] md:text-[4.6rem] lg:text-[5.2rem] transition-all duration-700",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Billing that grows with your product
+            Turn on any pricing model especially usage-based
           </h2>
           <p
             className={cn(
-              "mt-5 max-w-2xl text-[15px] md:text-[16px] text-[rgb(0_0_255)] transition-all duration-700 delay-100",
+              "mt-7 max-w-3xl text-[17px] md:text-[18px] text-[#b6b6bf] transition-all duration-700 delay-100",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Start with subscriptions. Add usage, credits, and overages when you need them.
+            Launch the pricing model that works for you, then iterate without changing any code.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row items-stretch gap-10 lg:gap-[70px]">
+        <div className="flex flex-col lg:flex-row items-stretch gap-10 lg:gap-[88px]">
           
           {/* Left Navigation */}
           <div
             className={cn(
-              "w-full lg:w-[300px] shrink-0 transition-all duration-700 delay-150 flex flex-col pt-8",
+              "w-full lg:w-[360px] shrink-0 transition-all duration-700 delay-150 flex flex-col pt-10",
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
             )}
           >
             <div className="flex flex-col gap-6 relative">
-              {/* Highlight background box matching Image 2, 3 active states */}
-              <div 
-                className="absolute left-[-16px] right-[-16px] rounded-lg border border-white/10 bg-white/[0.02] transition-all duration-500 ease-in-out pointer-events-none hidden md:block"
-                style={{
-                  top: `${activeModel * 68}px`, // approximate height step
-                  height: activeModel === 0 ? '60px' : activeModel === 3 ? '100px' : '90px', // adapts based on content, but tricky to perfectly sync without refs. We'll use a CSS based approach per-item instead below.
-                  opacity: 0, 
-                }}
-              />
-
               {models.map((item, index) => {
                 const active = index === activeModel;
                 return (
                   <div key={item.id} className="flex flex-col relative w-full">
-                    {active && (
-                       <div className="absolute inset-[-12px] -right-4 rounded-lg border border-white/10 bg-white/[0.02] pointer-events-none animate-in fade-in zoom-in-[0.98] duration-[600ms] ease-out" />
-                    )}
                     <button
                       type="button"
-                      onClick={() => setActiveModel(index)}
+                      onClick={() => handleModelChange(index)}
                       className="group flex flex-col items-start text-left transition-all z-10"
                     >
-                      <div className="flex items-center gap-[18px]">
+                      <div className="flex items-center gap-[20px]">
                         <span
                           className={cn(
-                            "block w-[2px] h-[18px] transition-colors duration-500",
-                            active ? "bg-[rgb(0_0_255)]" : "bg-[#27272a]"
+                            "block h-[24px] w-[4px] transition-colors duration-500",
+                            active ? "bg-[rgb(76,108,255)]" : "bg-[#23232b]"
                           )}
                         />
                         <span
                           className={cn(
-                            "text-[15px] font-medium transition-colors duration-300",
-                            active ? "text-white" : "text-[#71717A] group-hover:text-white/70"
+                            "text-[17px] font-medium transition-colors duration-300",
+                            active ? "text-white" : "text-[#7b7b88] group-hover:text-white/70"
                           )}
                         >
                           {item.title}
@@ -429,11 +454,11 @@ export function ProductSection() {
                       </div>
                     </button>
                     {active && (
-                      <div className="pl-[36px] pr-4 mt-2 z-10 animate-in fade-in slide-in-from-top-2 duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
-                        <p className="text-[13px] leading-[1.6] text-[#A1A1AA]">
+                      <div className="pl-[40px] pr-5 mt-4 z-10 animate-in fade-in slide-in-from-top-2 duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                        <p className="max-w-[25ch] text-[14px] leading-[1.7] text-[#8f90a0]">
                           {item.description}
                           {item.hasLearnMore && (
-                              <span className="text-[rgb(0_0_255)] ml-1 cursor-pointer hover:underline transition-colors">
+                              <span className="text-[rgb(76,108,255)] ml-1 cursor-pointer hover:underline transition-colors">
                                 Learn more.
                               </span>
                           )}
@@ -445,9 +470,9 @@ export function ProductSection() {
               })}
             </div>
 
-            <div className="mt-14 pl-[36px] z-10">
-              <button className="flex items-center gap-2 rounded-md bg-[#18181A] px-4 py-2 border border-white/5 text-[13px] text-white hover:bg-[#27272A] transition-colors">
-                See pricing and metering
+            <div className="mt-14 pl-[32px] z-10">
+              <button className="flex items-center gap-2 rounded-[10px] border border-[#2a2a31] bg-[#16171b] px-5 py-3 text-[14px] text-[#f3f3f5] transition-colors hover:bg-[#1d1e23]">
+                View Pricing & Metering
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
               </button>
             </div>
@@ -456,34 +481,58 @@ export function ProductSection() {
           {/* Right Schematic Container */}
           <div
             className={cn(
-              "flex-1 overflow-hidden rounded-xl border border-[#1f1f23] bg-[#0A0A0A] shadow-2xl transition-all duration-700 delay-200 min-h-[500px]",
+              "flex-1 overflow-hidden rounded-[14px] border border-white/[0.04] bg-black shadow-[0_24px_90px_-30px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.02)] transition-all duration-700 delay-200 min-h-[500px]",
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
             )}
           >
             <div className="flex h-full min-h-[500px]">
               
-              {/* Left Strip (Toolbar) */}
-              <div className="w-[72px] shrink-0 border-r border-[#1f1f23] bg-[#0c0c0c] flex flex-col items-center py-6">
+              {/* Left Strip (Toolbar) — gradient fading lines */}
+              <div className="w-[86px] shrink-0 border-r border-white/[0.02] bg-black flex flex-col items-center py-8">
                 <LayerLogo />
-                <div className="mt-14 flex flex-col gap-3">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <div 
-                      key={i}
-                      className={cn(
-                        "h-[3px] rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
-                        activeModel === i ? "bg-[rgb(0_0_255)] w-9" : "bg-[#1f1f23] hover:bg-[#3f3f46] w-7"
-                      )}
-                    />
-                  ))}
+                <div className="mt-14 flex flex-col gap-5">
+                  {[0, 1, 2, 3, 4].map((i) => {
+                    const fadeOpacity = [1, 0.6, 0.3, 0.15, 0.05][i];
+                    return (
+                      <div 
+                        key={i}
+                        className={cn(
+                          "rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                          activeModel === i ? "bg-white/90 h-[3px] w-9 shadow-[0_0_12px_rgba(255,255,255,0.4)]" : "bg-white/20 h-[3px] w-9"
+                        )}
+                        style={{ opacity: activeModel === i ? 1 : fadeOpacity }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Cards Area */}
-              <div className="flex-1 relative flex items-center justify-center p-8 bg-[#09090b]">
-                 {/* Re-mount component trick to trigger animations on tab switch */}
-                 <div key={activeModel} className="w-full flex justify-center animate-in fade-in slide-in-from-bottom-[8px] zoom-in-[0.98] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
-                   {models[activeModel].panel}
-                 </div>
+              <div className="flex-1 relative flex items-center justify-center p-6 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.025),transparent_50%)]">
+                {previousModel !== null && (
+                  <div
+                    key={`prev-${previousModel}`}
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-8 flex items-center justify-center pointer-events-none animate-out fade-out zoom-out-[0.985] duration-[720ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      transitionDirection > 0
+                        ? "slide-out-to-top-12"
+                        : "slide-out-to-bottom-12"
+                    )}
+                  >
+                    {models[previousModel].panel}
+                  </div>
+                )}
+
+                <div
+                  key={activeModel}
+                  className={cn(
+                    "relative z-10 w-full flex justify-center animate-in fade-in zoom-in-[0.985] duration-[720ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    transitionDirection > 0 ? "slide-in-from-bottom-12" : "slide-in-from-top-12"
+                  )}
+                >
+                  {models[activeModel].panel}
+                </div>
               </div>
             </div>
           </div>
