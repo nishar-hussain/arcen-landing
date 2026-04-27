@@ -224,7 +224,7 @@ const CreditBurndownPanel = () => {
           <h4 className="text-[24px] font-bold text-white tracking-tight">Credits</h4>
           <div className="text-right">
             <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(76,108,255)]">3,240</span> credits</div>
-            <div className="text-[13px] text-[#71717a] mt-0.5">used in last 60 days</div>
+            <div className="text-[13px] text-[#71717a] mt-0.5">consumed across metered workflows in the last 60 days</div>
           </div>
         </div>
 
@@ -318,7 +318,7 @@ const CreditBurndownPanel = () => {
               <div className="h-[6px] w-[6px] rounded-full bg-[rgb(76,108,255)]" />
               <span className="text-[13px] font-semibold text-white">3,240 credits</span>
             </div>
-            <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">june 27, 2024</div>
+            <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">most recent usage checkpoint</div>
           </div>
         </div>
       </div>
@@ -419,7 +419,7 @@ const FlatFeePanel = () => {
         <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.15] via-white/[0.06] to-white/[0.02] shadow-[0_0_20px_rgba(255,255,255,0.04)]" />
         <div className="relative rounded-[14px] bg-black px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
           <h4 className="text-[22px] font-semibold text-white tracking-tight">Premium</h4>
-          <p className="mt-1.5 text-[13px] text-[#808090] font-medium">Get the most out of Billy</p>
+          <p className="mt-1.5 text-[13px] text-[#808090] font-medium">For higher-volume products with advanced billing controls</p>
           
           <div className="mt-7 flex items-baseline">
             <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
@@ -459,35 +459,35 @@ const models: Model[] = [
   {
     id: "flat-fee",
     title: "Flat fee subscription",
-    description: "Start with the classic good, better, best plans and offer add ons to premium features.",
+    description: "Launch recurring plans with billing cycles, renewals, entitlements, and add-ons managed from one billing layer.",
     hasLearnMore: true,
     panel: <FlatFeePanel />,
   },
   {
     id: "seat-based",
     title: "Seat-based model",
-    description: "Charge by active seats or provisioned accounts, with upgrades and true-ups reflected in access state.",
+    description: "Bill for active seats, licensed users, or workspace members with automatic true-ups as teams expand or contract.",
     hasLearnMore: true,
     panel: <SeatPanel />,
   },
   {
     id: "payg",
     title: "Pay as you go",
-    description: "Meter API calls, agent actions, or product events and roll usage into the current billing period.",
+    description: "Meter API calls, automation runs, and product events in real time, then invoice from actual usage data.",
     hasLearnMore: true,
     panel: <PaygPanel />,
   },
   {
     id: "overages",
     title: "Overages",
-    description: "Set included usage per plan, then charge extra volume only after customers cross their allowance.",
+    description: "Bundle included usage into each plan, then apply overage pricing automatically once customers exceed their allowance.",
     hasLearnMore: true,
     panel: <OveragesPanel />,
   },
   {
     id: "credits",
     title: "Credit burndown",
-    description: "Let customers prepay for usage and draw down credits across APIs, automation, and agent workflows.",
+    description: "Let customers prepay, fund a shared credit balance, and burn it down across APIs, automations, and agent workflows.",
     hasLearnMore: false,
     panel: <CreditBurndownPanel />,
   },
@@ -548,11 +548,11 @@ export function ProductSection() {
         <div className="mb-16 lg:mb-20">
           <h2
             className={cn(
-              "max-w-[980px] text-[3.2rem] font-medium leading-[0.94] tracking-[-0.05em] text-[rgb(76,108,255)] md:text-[4.6rem] lg:text-[5.2rem] transition-all duration-700",
+              "max-w-[760px] text-[2.2rem] font-medium leading-[1] tracking-[-0.04em] text-[rgb(0_0_255)] md:text-[3rem] lg:text-[3.5rem] transition-all duration-700",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Turn on any pricing model especially usage-based
+            Flexible billing for every pricing model
           </h2>
           <p
             className={cn(
@@ -560,7 +560,7 @@ export function ProductSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
-            Launch the pricing model that works for you, then iterate without changing any code.
+            Run subscriptions, seats, usage pricing, overages, and prepaid credits from one billing platform built for APIs, product-led growth, and automated workflows.
           </p>
         </div>
 
