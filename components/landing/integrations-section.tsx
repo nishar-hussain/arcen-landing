@@ -30,35 +30,35 @@ type ChainEntry = {
 };
 
 const rowOne: ChainEntry[] = [
-  { name: "Ethereum Sepolia", Icon: NetworkEthereum },
-  { name: "Base Sepolia", Icon: NetworkBase },
-  { name: "OP Sepolia", Icon: NetworkOptimism },
-  { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
-  { name: "Polygon Amoy", Icon: NetworkPolygon },
-  { name: "Avalanche Fuji", Icon: NetworkAvalanche },
-  { name: "BNB Smart Chain Testnet", Icon: NetworkBinanceSmartChainTestnet },
-  { name: "Scroll Sepolia", Icon: NetworkScrollSepolia },
-  { name: "Linea Sepolia", Icon: NetworkLineaSepolia },
-  { name: "Blast Sepolia", Icon: NetworkBlastSepolia },
-  { name: "Mantle Sepolia", Icon: NetworkMantleSepolia },
-  { name: "Mode Sepolia", Icon: NetworkModeSepolia },
-  { name: "zkSync Sepolia", Icon: NetworkZksyncSepolia },
+  { name: "Ethereum", Icon: NetworkEthereum },
+  { name: "Base", Icon: NetworkBase },
+  { name: "Optimism", Icon: NetworkOptimism },
+  { name: "Arbitrum", Icon: NetworkArbitrumOne },
+  { name: "Polygon", Icon: NetworkPolygon },
+  { name: "Avalanche", Icon: NetworkAvalanche },
+  { name: "BNB Smart Chain", Icon: NetworkBinanceSmartChainTestnet },
+  { name: "Scroll", Icon: NetworkScrollSepolia },
+  { name: "Linea", Icon: NetworkLineaSepolia },
+  { name: "Blast", Icon: NetworkBlastSepolia },
+  { name: "Mantle", Icon: NetworkMantleSepolia },
+  { name: "Mode", Icon: NetworkModeSepolia },
+  { name: "zkSync", Icon: NetworkZksyncSepolia },
 ];
 
 const rowTwo: ChainEntry[] = [
-  { name: "zkSync Sepolia", Icon: NetworkZksyncSepolia },
-  { name: "Mode Sepolia", Icon: NetworkModeSepolia },
-  { name: "Mantle Sepolia", Icon: NetworkMantleSepolia },
-  { name: "Blast Sepolia", Icon: NetworkBlastSepolia },
-  { name: "Linea Sepolia", Icon: NetworkLineaSepolia },
-  { name: "Scroll Sepolia", Icon: NetworkScrollSepolia },
-  { name: "BNB Smart Chain Testnet", Icon: NetworkBinanceSmartChainTestnet },
-  { name: "Avalanche Fuji", Icon: NetworkAvalanche },
-  { name: "Polygon Amoy", Icon: NetworkPolygon },
-  { name: "Arbitrum Sepolia", Icon: NetworkArbitrumOne },
-  { name: "OP Sepolia", Icon: NetworkOptimism },
-  { name: "Base Sepolia", Icon: NetworkBase },
-  { name: "Ethereum Sepolia", Icon: NetworkEthereum },
+  { name: "zkSync", Icon: NetworkZksyncSepolia },
+  { name: "Mode", Icon: NetworkModeSepolia },
+  { name: "Mantle", Icon: NetworkMantleSepolia },
+  { name: "Blast", Icon: NetworkBlastSepolia },
+  { name: "Linea", Icon: NetworkLineaSepolia },
+  { name: "Scroll", Icon: NetworkScrollSepolia },
+  { name: "BNB Smart Chain", Icon: NetworkBinanceSmartChainTestnet },
+  { name: "Avalanche", Icon: NetworkAvalanche },
+  { name: "Polygon", Icon: NetworkPolygon },
+  { name: "Arbitrum", Icon: NetworkArbitrumOne },
+  { name: "Optimism", Icon: NetworkOptimism },
+  { name: "Base", Icon: NetworkBase },
+  { name: "Ethereum", Icon: NetworkEthereum },
 ];
 
 function ChainCard({ chain }: { chain: ChainEntry }) {
@@ -112,7 +112,7 @@ export function IntegrationsSection() {
             <span className="w-8 h-px bg-foreground/30" />
           </span>
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
-            Live testnet coverage
+            Live network coverage
             <br />
             for ArcenPay.
           </h2>

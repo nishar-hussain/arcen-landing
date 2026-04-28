@@ -21,7 +21,7 @@ const commitments = [
   {
     value: "7",
     label: "Deployed contracts",
-    note: "Live on Sepolia — PlanFactory, SessionVault, SubscriptionRegistry & more",
+    note: "Live on Base — PlanFactory, SessionVault, SubscriptionRegistry & more",
   },
 ];
 
