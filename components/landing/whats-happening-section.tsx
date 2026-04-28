@@ -21,7 +21,7 @@ const items = [
     title: "Live on Base mainnet",
     description: "ArcenPay is bringing wallet-native recurring billing to Base so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
     linkText: "Base deployment",
-    href: "#",
+    href: "/#how-it-works",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden flex items-center justify-center">
         <Image
@@ -44,7 +44,7 @@ const items = [
     title: "Agent payments with controls",
     description: "Let agents pay for requests programmatically with defined limits, traceable settlement, and payment logic designed for machine-driven commerce.",
     linkText: "Agent payments",
-    href: "#",
+    href: "/#how-it-works",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
         <Image
@@ -63,7 +63,7 @@ const items = [
     title: "Billing tied to product access",
     description: "Map plans, usage rules, and entitlements to the features customers can actually use so access changes automatically when payment state changes.",
     linkText: "Access model",
-    href: "#",
+    href: "/#product",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
         <Image
@@ -82,7 +82,7 @@ const items = [
     title: "Usage-based monetization",
     description: "Charge for API calls, compute, or metered product activity with programmable payment authorization and on-chain settlement patterns.",
     linkText: "Usage billing",
-    href: "#",
+    href: "/#product",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
         <video
@@ -104,7 +104,7 @@ const items = [
     title: "Embedded billing for your product",
     description: "Use ArcenPay to bring pricing, checkout, and subscription flows directly into your app, so billing feels like part of the product instead of a separate system.",
     linkText: "Embedded billing",
-    href: "#",
+    href: "/#product",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
         <Image
@@ -123,7 +123,7 @@ const items = [
     title: "Subscription state your team can trust",
     description: "Keep renewals, plan changes, and account status visible in one flow so support, finance, and product teams can work from the same billing state.",
     linkText: "Subscription state",
-    href: "#",
+    href: "/#product",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
         <Image

@@ -358,7 +358,7 @@ export function HowItWorksSection() {
               transition: "all 600ms cubic-bezier(0.22,1,0.36,1) 100ms",
             }}
           >
-            <FeatureCard icon={Box} label="Components" dotColor="#f472b6" />
+            <FeatureCard icon={Box} label="Checkout UI" dotColor="#f472b6" />
           </div>
 
           <div
@@ -410,7 +410,7 @@ export function HowItWorksSection() {
           >
             <div className="w-[158px] h-[98px] rounded-xl border border-[#1e1e24] bg-[#17171d] flex flex-col items-center justify-center gap-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
               <AppWindow className="h-4 w-4 text-[#7a7a86]" strokeWidth={1.6} />
-              <span className="text-[15px] font-medium text-white/92">Application</span>
+              <span className="text-[15px] font-medium text-white/92">Product app</span>
             </div>
           </div>
         </div>

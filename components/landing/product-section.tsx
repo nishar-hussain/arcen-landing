@@ -224,7 +224,7 @@ const CreditBurndownPanel = () => {
           <h4 className="text-[24px] font-bold text-white tracking-tight">Credits</h4>
           <div className="text-right">
             <div className="text-[16px] font-semibold text-white"><span className="text-[rgb(0_0_255)]">3,240</span> credits</div>
-            <div className="text-[13px] text-[#71717a] mt-0.5">consumed across metered workflows in the last 60 days</div>
+            <div className="text-[13px] text-[#71717a] mt-0.5">used across API access, automations, and agent workflows in the last 60 days</div>
           </div>
         </div>
 
@@ -318,7 +318,7 @@ const CreditBurndownPanel = () => {
               <div className="h-[6px] w-[6px] rounded-full bg-[rgb(0_0_255)]" />
               <span className="text-[13px] font-semibold text-white">3,240 credits</span>
             </div>
-            <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">most recent usage checkpoint</div>
+            <div className="mt-1 text-[11px] font-mono text-[#71717a] text-center">balance after latest settlement sync</div>
           </div>
         </div>
       </div>
@@ -376,8 +376,8 @@ const FlatFeePanel = () => {
         {/* Subtle border */}
         <div className="absolute -inset-[1px] rounded-[12px] bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-transparent" />
         <div className="relative rounded-[12px] bg-black px-6 py-7 text-left shadow-[0_16px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.03)]">
-          <h4 className="text-[20px] font-medium text-white/90 tracking-tight">Professional</h4>
-          <p className="mt-1 text-[12px] text-[#707080] font-medium">Perfect for scaling teams</p>
+          <h4 className="text-[20px] font-medium text-white/90 tracking-tight">Growth</h4>
+          <p className="mt-1 text-[12px] text-[#707080] font-medium">For teams launching recurring billing in production</p>
           
           <div className="mt-7 flex items-baseline">
             <span className="text-[16px] font-medium text-white/50 leading-none mr-[2px]">$</span>
@@ -388,10 +388,10 @@ const FlatFeePanel = () => {
           <div className="mt-7 pt-6 border-t border-dashed border-white/[0.06]">
             <ul className="space-y-[16px]">
               {[
-                { icon: Database, text: "10 Queries per month" },
-                { icon: Users, text: "5 Seats" },
-                { icon: Folder, text: "5 Project" },
-                { icon: Hash, text: "Slack Integration" },
+                { icon: Database, text: "3 active plans with entitlements" },
+                { icon: Users, text: "5 operator seats included" },
+                { icon: Folder, text: "Hosted checkout and billing portal" },
+                { icon: Hash, text: "Usage meters and invoice generation" },
               ].map((item, i) => {
                 const Icon = item.icon;
                 return (
@@ -418,8 +418,8 @@ const FlatFeePanel = () => {
         {/* Glowing border effect */}
         <div className="absolute -inset-[1px] rounded-[14px] bg-gradient-to-b from-white/[0.15] via-white/[0.06] to-white/[0.02] shadow-[0_0_20px_rgba(255,255,255,0.04)]" />
         <div className="relative rounded-[14px] bg-black px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
-          <h4 className="text-[22px] font-semibold text-white tracking-tight">Premium</h4>
-          <p className="mt-1.5 text-[13px] text-[#808090] font-medium">For higher-volume products with advanced billing controls</p>
+          <h4 className="text-[22px] font-semibold text-white tracking-tight">Scale</h4>
+          <p className="mt-1.5 text-[13px] text-[#808090] font-medium">For products combining subscriptions, usage pricing, and credits</p>
           
           <div className="mt-7 flex items-baseline">
             <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
@@ -429,15 +429,15 @@ const FlatFeePanel = () => {
 
           <div className="mt-7 pt-6 border-t border-dashed border-white/[0.08]">
             <div className="mb-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#606075] whitespace-nowrap">
-              Everything in Professional, plus
+              Everything in Growth, plus
             </div>
             <ul className="space-y-[16px]">
               {[
-                { icon: Database, text: "Unlimited Queries" },
-                { icon: Users, text: "10 Seats" },
-                { icon: Folder, text: "Unlimited Project" },
-                { icon: Headphones, text: "24/7 Support" },
-                { icon: RefreshCw, text: "Auto-syncing" },
+                { icon: Database, text: "Unlimited plan versions and price books" },
+                { icon: Users, text: "10 finance and ops seats" },
+                { icon: Folder, text: "Credit balances and overage rules" },
+                { icon: Headphones, text: "Priority onboarding and support" },
+                { icon: RefreshCw, text: "Revenue exports and reconciliation syncs" },
               ].map((item, i) => {
                 const Icon = item.icon;
                 return (
@@ -543,7 +543,6 @@ export function ProductSection() {
 
   return (
     <section id="product" ref={sectionRef} className="relative overflow-hidden bg-black py-24 text-white lg:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,0,255,0.08),transparent_26%)]" />
       <div className="mx-auto max-w-[1380px] px-8 lg:px-16">
         <div className="mb-16 lg:mb-20">
           <h2
@@ -655,7 +654,7 @@ export function ProductSection() {
               </div>
 
               {/* Cards Area */}
-              <div className="flex-1 relative flex items-center justify-center p-6 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.025),transparent_50%)]">
+              <div className="flex-1 relative flex items-center justify-center bg-black p-6">
                 {previousModel !== null && (
                   <div
                     key={`prev-${previousModel}`}
