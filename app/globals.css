@@ -213,4 +213,12 @@
     0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
     50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.5; }
   }
+
+  /* How-it-works diagram animations */
+  @keyframes hiw-spin { to { transform: rotate(360deg); } }
+  @keyframes hiw-float0 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes hiw-float1 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes hiw-float2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes hiw-float3 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes hiw-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
 }
