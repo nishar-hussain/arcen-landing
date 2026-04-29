@@ -5,11 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const waitlistBenefits = [
-  "Early API and SDK access",
-  "Priority onboarding with the team",
-  "Product roadmap previews",
-  "Private beta invites",
+const waitlistPoints = [
+  "Early access to ArcenPay",
+  "Direct onboarding support",
+  "Updates on new features and rollout",
 ];
 
 export default function WaitlistPage() {
@@ -40,7 +39,7 @@ export default function WaitlistPage() {
 
       const data = (await response.json()) as { error?: string };
       if (!response.ok) {
-        setErrorMessage(data.error || "Unable to join waitlist right now.");
+        setErrorMessage(data.error || "Unable to join the waitlist right now.");
         return;
       }
 
@@ -55,58 +54,75 @@ export default function WaitlistPage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-background">
-      <div className="absolute inset-0 pointer-events-none opacity-35">
-        <div className="absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-foreground/5 blur-3xl" />
-        <div className="absolute bottom-0 -left-24 w-[24rem] h-[24rem] rounded-full bg-foreground/5 blur-3xl" />
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute -top-28 right-[-6rem] h-[30rem] w-[30rem] rounded-full bg-[rgb(0_0_255/0.06)] blur-3xl" />
+        <div className="absolute bottom-[-4rem] left-[-5rem] h-[22rem] w-[22rem] rounded-full bg-foreground/5 blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-[1100px] mx-auto px-6 lg:px-10 py-10 lg:py-14">
+      <div className="relative z-10 mx-auto max-w-[1240px] px-6 py-10 lg:px-10 lg:py-14">
         <div className="mb-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" />
             Back to landing
           </Link>
         </div>
 
-        <div className="grid lg:grid-cols-[1fr,560px] gap-10 lg:gap-14 items-start">
-          <section>
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-              <span className="w-8 h-px bg-foreground/30" />
-              <span className="text-[rgb(0_0_255/var(--tw-text-opacity,1))]">Waitlist</span>
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-16">
+          <section className="max-w-3xl">
+            <span className="mb-6 inline-flex items-center gap-3 text-sm font-mono text-muted-foreground uppercase tracking-[0.24em]">
+              <span className="h-px w-8 bg-foreground/30" />
+              Waitlist
             </span>
-            <h1 className="text-4xl lg:text-6xl font-display tracking-tight leading-[0.95] mb-6">
-              Join the waitlist.
-              <br />
-              Start faster.
+
+            <h1 className="mb-6 text-4xl font-display leading-[0.94] tracking-tight md:text-6xl">
+              Join the ArcenPay waitlist.
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mb-10">
-              Tell us about your product and stack. We invite teams in batches and share setup
-              support, SDK guidance, and early feature access.
+
+            <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              We are rolling out access in stages. Join the waitlist to hear from our team
+              about early access, onboarding, and upcoming product updates.
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-px bg-foreground/10 border border-foreground/10">
-              {waitlistBenefits.map((benefit) => (
-                <div key={benefit} className="bg-background px-5 py-4 text-sm text-muted-foreground">
-                  {benefit}
-                </div>
-              ))}
+            <div className="border border-foreground/10 bg-foreground/[0.02] p-6 md:p-8">
+              <p className="mb-5 text-xs font-mono uppercase tracking-[0.24em] text-muted-foreground">
+                What You Get
+              </p>
+              <div className="space-y-4">
+                {waitlistPoints.map((point) => (
+                  <div
+                    key={point}
+                    className="border-b border-foreground/10 pb-4 text-sm leading-6 text-foreground/85 last:border-b-0 last:pb-0"
+                  >
+                    {point}
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
-          <section className="border border-foreground/10 bg-background/80 backdrop-blur-sm p-6 lg:p-8">
+          <section className="border border-foreground/10 bg-background/85 p-6 backdrop-blur-sm lg:p-8">
             {!submitted ? (
               <>
-                <h2 className="text-2xl font-display mb-6">Waitlist form</h2>
+                <div className="mb-8">
+                  <p className="mb-3 text-xs font-mono uppercase tracking-[0.24em] text-muted-foreground">
+                    Request Access
+                  </p>
+                  <h2 className="text-2xl font-display tracking-tight">Request early access.</h2>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    Share your name and work email. We will reach out when access opens.
+                  </p>
+                </div>
+
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <input
                     type="text"
                     name="entityName"
                     required
-                    placeholder="Company or individual name"
-                    className="w-full px-4 py-3 border border-foreground/20 bg-transparent text-sm placeholder:text-muted-foreground focus:outline-none focus:border-foreground/60 transition-colors"
+                    placeholder="Company, product, or your name"
+                    className="w-full border border-foreground/20 bg-transparent px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-foreground/60 focus:outline-none transition-colors"
                   />
 
                   <input
@@ -114,31 +130,42 @@ export default function WaitlistPage() {
                     name="email"
                     required
                     placeholder="Work email"
-                    className="w-full px-4 py-3 border border-foreground/20 bg-transparent text-sm placeholder:text-muted-foreground focus:outline-none focus:border-foreground/60 transition-colors"
+                    className="w-full border border-foreground/20 bg-transparent px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-foreground/60 focus:outline-none transition-colors"
                   />
 
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[rgb(0_0_255/var(--tw-bg-opacity,1))] hover:bg-[rgb(0_0_255/0.9)] text-white h-12 rounded-full group"
+                    className="group h-12 w-full rounded-full bg-black text-white hover:bg-black/90"
                   >
                     {isSubmitting ? "Submitting..." : "Join waitlist"}
-                    <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
-                  {errorMessage && (
-                    <p className="text-sm text-red-600">{errorMessage}</p>
-                  )}
+
+                  {errorMessage ? <p className="text-sm text-red-600">{errorMessage}</p> : null}
                 </form>
+
+                <div className="mt-8 border-t border-foreground/10 pt-6">
+                  <p className="text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground mb-3">
+                    What Happens Next
+                  </p>
+                  <div className="space-y-2 text-sm leading-6 text-muted-foreground">
+                    <p>We review each signup and contact selected teams with next steps.</p>
+                  </div>
+                </div>
               </>
             ) : (
               <div className="py-6">
-                <div className="inline-flex items-center gap-2 text-sm font-mono border border-green-500/30 bg-green-500/10 text-green-700 px-3 py-2 mb-6">
-                  <CheckCircle2 className="w-4 h-4" />
+                <div className="mb-6 inline-flex items-center gap-2 border border-green-500/30 bg-green-500/10 px-3 py-2 text-sm font-mono text-green-700">
+                  <CheckCircle2 className="h-4 w-4" />
                   Submitted
                 </div>
-                <h2 className="text-3xl font-display mb-4">You are on the waitlist.</h2>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
-                  Thanks for signing up. We will reach out with next steps and onboarding details.
+                <h2 className="mb-4 text-3xl font-display tracking-tight">
+                  You are on the waitlist.
+                </h2>
+                <p className="mb-8 leading-relaxed text-muted-foreground">
+                  Thanks for your interest in ArcenPay. We will follow up if there is a strong fit
+                  for onboarding, early access, or a direct product conversation.
                 </p>
                 <Button asChild variant="outline" className="rounded-full">
                   <Link href="/">Return to landing</Link>

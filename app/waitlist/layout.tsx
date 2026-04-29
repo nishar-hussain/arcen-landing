@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Waitlist | Arcen",
-  description: "Join the Arcen waitlist for early access.",
+  title: "Waitlist | ArcenPay",
+  description: "Request early access to ArcenPay for wallet-native billing, agent payments, and on-chain payment infrastructure.",
 };
 
 export default function WaitlistLayout({
