@@ -547,7 +547,7 @@ export function ProductSection() {
         <div className="mb-16 lg:mb-20">
           <h2
             className={cn(
-              "max-w-[760px] text-[2.2rem] font-medium leading-[1] tracking-[-0.04em] text-[rgb(0_0_255)] md:text-[3rem] lg:text-[3.5rem] transition-all duration-700",
+              "max-w-[760px] text-[2.2rem] font-medium leading-[1] tracking-[-0.04em] text-white md:text-[3rem] lg:text-[3.5rem] transition-all duration-700",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
@@ -555,7 +555,7 @@ export function ProductSection() {
           </h2>
           <p
             className={cn(
-              "mt-7 max-w-3xl text-[17px] md:text-[18px] text-[#b6b6bf] transition-all duration-700 delay-100",
+              "mt-7 max-w-3xl text-[17px] md:text-[18px] text-white transition-all duration-700 delay-100",
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
           >
