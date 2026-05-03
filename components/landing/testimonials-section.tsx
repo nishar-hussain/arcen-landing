@@ -132,7 +132,7 @@ export function TestimonialsSection() {
               height={400}
               direction="left"
               autoPlay={true}
-              autoPlayInterval={3000}
+              autoPlayInterval={1500}
               enableDrag={true}
               perspective={800}
             />
