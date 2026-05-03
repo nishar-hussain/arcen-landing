@@ -126,16 +126,29 @@ export function TestimonialsSection() {
 
           {/* Right: 3D Box Carousel */}
           <div className="hidden lg:flex items-center justify-center">
-            <BoxCarousel
-              items={carouselItems}
-              width={400}
-              height={400}
-              direction="left"
-              autoPlay={true}
-              autoPlayInterval={1500}
-              enableDrag={true}
-              perspective={800}
-            />
+            <div className="relative h-[520px] w-[520px] [perspective:1100px]">
+              <div className="absolute inset-x-12 bottom-10 h-16 rounded-[50%] bg-black/25 blur-2xl [transform:rotateX(72deg)]" />
+              <div className="absolute left-1/2 top-1/2 h-[430px] w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-[28px] border border-white/70 bg-[linear-gradient(145deg,rgba(255,255,255,0.86),rgba(245,248,250,0.22))] shadow-[0_50px_120px_rgba(15,23,42,0.16)] [transform:rotateX(62deg)_rotateZ(-14deg)]" />
+              <div className="absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 border border-foreground/10 [transform:rotateX(62deg)_rotateZ(-14deg)]" />
+              <div className="absolute inset-0 flex items-center justify-center [transform-style:preserve-3d]">
+                <BoxCarousel
+                  items={carouselItems}
+                  width={410}
+                  height={410}
+                  direction="left"
+                  autoPlay={true}
+                  autoPlayInterval={1300}
+                  transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+                  enableDrag={true}
+                  perspective={560}
+                  className="[transform:rotateX(8deg)_rotateY(-18deg)_rotateZ(2deg)] [transform-style:preserve-3d] drop-shadow-[0_34px_54px_rgba(2,6,23,0.22)]"
+                  cubeClassName="rounded-[18px] shadow-[0_28px_70px_rgba(2,6,23,0.32)]"
+                  faceClassName="rounded-[18px] border border-white/40 bg-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-18px_34px_rgba(2,6,23,0.28)]"
+                  mediaClassName="scale-[1.03] contrast-[1.04] saturate-[1.08]"
+                />
+              </div>
+              <div className="pointer-events-none absolute left-[7%] top-[9%] h-px w-[72%] bg-gradient-to-r from-transparent via-white/80 to-transparent [transform:rotateZ(-11deg)]" />
+            </div>
           </div>
         </div>
       </div>

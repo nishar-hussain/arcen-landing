@@ -190,6 +190,21 @@ interface BoxCarouselProps extends React.HTMLProps<HTMLDivElement> {
   className?: string
 
   /**
+   * Additional CSS classes for the rotating cube
+   */
+  cubeClassName?: string
+
+  /**
+   * Additional CSS classes for each 3D face
+   */
+  faceClassName?: string
+
+  /**
+   * Additional CSS classes for rendered media
+   */
+  mediaClassName?: string
+
+  /**
    * Enable debug mode (shows extra info/overlays)
    */
   debug?: boolean
@@ -262,6 +277,9 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
       width,
       height,
       className,
+      cubeClassName,
+      faceClassName,
+      mediaClassName,
       perspective = 600,
       debug = false,
       direction = "left",
@@ -711,7 +729,7 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
         </div>
 
         <motion.div
-          className="relative w-full h-full [transform-style:preserve-3d]"
+          className={cn("relative w-full h-full [transform-style:preserve-3d]", cubeClassName)}
           style={{
             transform: transform,
           }}
@@ -719,6 +737,7 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
           {/* First face */}
           <CubeFace
             transform={faceTransforms[0]}
+            className={faceClassName}
             style={
               debug
                 ? { width, height, backgroundColor: "#ff9999" }
@@ -726,12 +745,13 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
             }
             debug={debug}
           >
-            <MediaRenderer item={items[prevIndex]} debug={debug} />
+            <MediaRenderer item={items[prevIndex]} className={mediaClassName} debug={debug} />
           </CubeFace>
 
           {/* Second face */}
           <CubeFace
             transform={faceTransforms[1]}
+            className={faceClassName}
             style={
               debug
                 ? { width, height, backgroundColor: "#99ff99" }
@@ -739,12 +759,13 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
             }
             debug={debug}
           >
-            <MediaRenderer item={items[currentIndex]} debug={debug} />
+            <MediaRenderer item={items[currentIndex]} className={mediaClassName} debug={debug} />
           </CubeFace>
 
           {/* Third face */}
           <CubeFace
             transform={faceTransforms[2]}
+            className={faceClassName}
             style={
               debug
                 ? { width, height, backgroundColor: "#9999ff" }
@@ -752,12 +773,13 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
             }
             debug={debug}
           >
-            <MediaRenderer item={items[nextIndex]} debug={debug} />
+            <MediaRenderer item={items[nextIndex]} className={mediaClassName} debug={debug} />
           </CubeFace>
 
           {/* Fourth face */}
           <CubeFace
             transform={faceTransforms[3]}
+            className={faceClassName}
             style={
               debug
                 ? { width, height, backgroundColor: "#ffff99" }
@@ -765,7 +787,7 @@ const BoxCarousel = forwardRef<BoxCarouselRef, BoxCarouselProps>(
             }
             debug={debug}
           >
-            <MediaRenderer item={items[afterNextIndex]} debug={debug} />
+            <MediaRenderer item={items[afterNextIndex]} className={mediaClassName} debug={debug} />
           </CubeFace>
         </motion.div>
       </div>
