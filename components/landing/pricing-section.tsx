@@ -27,7 +27,7 @@ const plans = [
   {
     name: "Growth",
     description: "For teams preparing production billing",
-    price: { monthly: 99, annual: 39 },
+    price: { monthly: 99, annual: 99 },
     features: [
       "Production billing workflows",
       "React, SDK, and agent packages",

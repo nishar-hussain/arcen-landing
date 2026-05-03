@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Wallet, AppWindow, Box, Layers, Activity, ToggleRight } from "lucide-react";
 import Image from "next/image";
 import logo from "@/app/bglogo.png";
+import { motion } from "framer-motion";
 
 /* ─── Layout constants (viewBox 980 × 420) ─────────────────────── */
 const WALLET_CX = 140, ARCEN_CX = 490, PRODUCT_CX = 840, MAIN_CY = 210;
@@ -160,51 +161,57 @@ export function HowItWorksSection() {
           {/* ── Cards ──────────────────────────────────────── */}
 
           {/* Wallet */}
-          <div className="absolute" style={{
+          <div className="absolute z-40" style={{
             left: pct(WALLET_CX, 980), top: pct(MAIN_CY, 420),
             transform: `translate(-50%, -50%)${phase >= 2 ? '' : ' translateX(-20px)'}`,
             opacity: phase >= 2 ? 1 : 0, transition: 'all 800ms cubic-bezier(0.22,1,0.36,1)',
           }}>
-            <MainCard>
-              <Wallet className="h-4 w-4 text-[#7a7a8a]" strokeWidth={1.7} />
-              <span className="text-[15px] font-medium text-white/90">Wallet</span>
-            </MainCard>
+            <motion.div drag dragConstraints={{ left: -40, right: 40, top: -40, bottom: 40 }} dragElastic={0.3} dragSnapToOrigin whileDrag={{ scale: 1.05, cursor: "grabbing" }} style={{ cursor: "grab" }}>
+              <MainCard>
+                <Wallet className="h-4 w-4 text-[#7a7a8a]" strokeWidth={1.7} />
+                <span className="text-[15px] font-medium text-white/90">Wallet</span>
+              </MainCard>
+            </motion.div>
           </div>
 
           {/* Arcenpay (hero center) */}
-          <div className="absolute" style={{
+          <div className="absolute z-40" style={{
             left: pct(ARCEN_CX, 980), top: pct(MAIN_CY, 420),
             transform: `translate(-50%, -50%) ${phase >= 1 ? 'scale(1)' : 'scale(0.6)'}`,
             opacity: phase >= 1 ? 1 : 0, transition: 'all 900ms cubic-bezier(0.22,1,0.36,1)',
           }}>
-            {/* Outer glow ring */}
-            <div className="absolute -inset-[1px] rounded-[21px] opacity-60" style={{
-              background: 'conic-gradient(from 0deg, rgba(0,0,255,0.3), rgba(0,0,255,0.05) 25%, transparent 50%, rgba(0,0,255,0.05) 75%, rgba(0,0,255,0.3))',
-              animation: 'hiw-spin 8s linear infinite',
-            }} />
-            {/* Card */}
-            <div className="relative flex h-[124px] w-[124px] items-center justify-center overflow-hidden rounded-[20px] border border-[#2a2a36] bg-[#0e0e14]"
-              style={{ boxShadow: '0 0 40px rgba(0,0,255,0.08), 0 0 80px rgba(0,0,255,0.04), inset 0 1px 0 rgba(255,255,255,0.05)' }}>
-              {/* Inner ambient glow */}
-              <div className="absolute inset-0 rounded-[20px]" style={{
-                background: 'radial-gradient(circle at 50% 30%, rgba(0,0,255,0.08) 0%, transparent 60%)',
+            <motion.div drag dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }} dragElastic={0.3} dragSnapToOrigin whileDrag={{ scale: 1.05, cursor: "grabbing" }} style={{ cursor: "grab" }}>
+              {/* Outer glow ring */}
+              <div className="absolute -inset-[1px] rounded-[21px] opacity-60 pointer-events-none" style={{
+                background: 'conic-gradient(from 0deg, rgba(0,0,255,0.3), rgba(0,0,255,0.05) 25%, transparent 50%, rgba(0,0,255,0.05) 75%, rgba(0,0,255,0.3))',
+                animation: 'hiw-spin 8s linear infinite',
               }} />
-              <div className="relative z-10 flex items-center justify-center">
-                <Image src={logo} alt="ArcenPay" width={94} height={25} className="brightness-0 invert" />
+              {/* Card */}
+              <div className="relative flex h-[124px] w-[124px] items-center justify-center overflow-hidden rounded-[20px] border border-[#2a2a36] bg-[#0e0e14]"
+                style={{ boxShadow: '0 0 40px rgba(0,0,255,0.08), 0 0 80px rgba(0,0,255,0.04), inset 0 1px 0 rgba(255,255,255,0.05)' }}>
+                {/* Inner ambient glow */}
+                <div className="absolute inset-0 rounded-[20px] pointer-events-none" style={{
+                  background: 'radial-gradient(circle at 50% 30%, rgba(0,0,255,0.08) 0%, transparent 60%)',
+                }} />
+                <div className="relative z-10 flex items-center justify-center pointer-events-none">
+                  <Image src={logo} alt="ArcenPay" width={94} height={25} className="brightness-0 invert" />
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Product app */}
-          <div className="absolute" style={{
+          <div className="absolute z-40" style={{
             left: pct(PRODUCT_CX, 980), top: pct(MAIN_CY, 420),
             transform: `translate(-50%, -50%)${phase >= 2 ? '' : ' translateX(20px)'}`,
             opacity: phase >= 2 ? 1 : 0, transition: 'all 800ms cubic-bezier(0.22,1,0.36,1) 300ms',
           }}>
-            <MainCard col>
-              <AppWindow className="h-4 w-4 text-[#7a7a8a]" strokeWidth={1.6} />
-              <span className="text-[15px] font-medium text-white/90">Product app</span>
-            </MainCard>
+            <motion.div drag dragConstraints={{ left: -40, right: 40, top: -40, bottom: 40 }} dragElastic={0.3} dragSnapToOrigin whileDrag={{ scale: 1.05, cursor: "grabbing" }} style={{ cursor: "grab" }}>
+              <MainCard col>
+                <AppWindow className="h-4 w-4 text-[#7a7a8a]" strokeWidth={1.6} />
+                <span className="text-[15px] font-medium text-white/90">Product app</span>
+              </MainCard>
+            </motion.div>
           </div>
 
           {/* Feature cards */}
@@ -214,13 +221,15 @@ export function HowItWorksSection() {
             { feat: FEAT.metering, icon: Activity,     label: 'Metering & Pricing',   dot: 'rgb(0,0,255)', delay: 340, idx: 2 },
             { feat: FEAT.flags,    icon: ToggleRight,  label: 'Feature Flags',        dot: '#d4d4d8', delay: 460,  idx: 3 },
           ] as const).map((f) => (
-            <div key={f.label} className="absolute" style={{
+            <div key={f.label} className="absolute z-30" style={{
               left: pct(f.feat.cx, 980), top: pct(f.feat.cy, 420),
               transform: `translate(-50%, -50%)${phase >= 3 ? '' : ' translateY(10px)'}`,
               opacity: phase >= 3 ? 1 : 0,
               transition: `all 600ms cubic-bezier(0.22,1,0.36,1) ${f.delay}ms`,
             }}>
-              <FeatureCard icon={f.icon} label={f.label} dotColor={f.dot} idx={f.idx} />
+              <motion.div drag dragConstraints={{ left: -30, right: 30, top: -30, bottom: 30 }} dragElastic={0.3} dragSnapToOrigin whileDrag={{ scale: 1.05, cursor: "grabbing" }} style={{ cursor: "grab" }}>
+                <FeatureCard icon={f.icon} label={f.label} dotColor={f.dot} idx={f.idx} />
+              </motion.div>
             </div>
           ))}
         </div>
