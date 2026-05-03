@@ -2,6 +2,39 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const BoxCarousel = dynamic(
+  () => import("@/components/fancy/carousel/box-carousel"),
+  { ssr: false }
+);
+
+const carouselItems = [
+  {
+    id: "coins",
+    type: "video" as const,
+    src: "/images/hiring/arcenpay-call-for-interns.mp4",
+    poster: "/carousel-1.png",
+  },
+  {
+    id: "entitlements",
+    type: "video" as const,
+    src: "/images/hiring/arcenpay-interns-style-cut.mp4",
+    poster: "/carousel-2.png",
+  },
+  {
+    id: "agents",
+    type: "image" as const,
+    src: "/images/hiring/arcenpay-phone-context.png",
+    alt: "ArcenPay mobile interface mockup",
+  },
+  {
+    id: "sdk",
+    type: "image" as const,
+    src: "/carousel-4.png",
+    alt: "React SDK and developer tools",
+  },
+];
 
 export function TestimonialsSection() {
   const [email, setEmail] = useState("");
@@ -44,7 +77,8 @@ export function TestimonialsSection() {
   return (
     <section className="relative py-32 lg:py-40 border-t border-foreground/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="max-w-3xl">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Left: CTA Content */}
           <div>
             <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase block mb-6">
               Early access
@@ -88,6 +122,20 @@ export function TestimonialsSection() {
             {errorMessage && (
               <p className="mt-3 text-sm text-red-600">{errorMessage}</p>
             )}
+          </div>
+
+          {/* Right: 3D Box Carousel */}
+          <div className="hidden lg:flex items-center justify-center">
+            <BoxCarousel
+              items={carouselItems}
+              width={400}
+              height={400}
+              direction="left"
+              autoPlay={true}
+              autoPlayInterval={3000}
+              enableDrag={true}
+              perspective={800}
+            />
           </div>
         </div>
       </div>
