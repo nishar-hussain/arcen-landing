@@ -29,10 +29,10 @@ const carouselItems = [
     alt: "ArcenPay mobile interface mockup",
   },
   {
-    id: "sdk",
+    id: "controller",
     type: "image" as const,
-    src: "/carousel-4.png",
-    alt: "React SDK and developer tools",
+    src: "/carousel-controller.png",
+    alt: "Pixel art game controller",
   },
 ];
 
