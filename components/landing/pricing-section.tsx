@@ -27,7 +27,7 @@ const plans = [
   {
     name: "Growth",
     description: "For teams preparing production billing",
-    price: { monthly: 49, annual: 39 },
+    price: { monthly: 99, annual: 39 },
     features: [
       "Production billing workflows",
       "React, SDK, and agent packages",
@@ -102,7 +102,7 @@ export function PricingSection() {
           </span>
           {isAnnual && (
             <span className="ml-2 px-2 py-1 bg-foreground text-primary-foreground text-xs font-mono">
-              Save 17%
+              Save 60%
             </span>
           )}
         </div>
