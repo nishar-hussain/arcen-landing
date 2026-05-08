@@ -2,9 +2,26 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Wallet, AppWindow, ShoppingCart, Layers, Activity, ToggleRight } from "lucide-react";
-import Image from "next/image";
-import logo from "@/app/bglogo.png";
+import { Wallet, Shield, CheckCircle2, FileText, Bell, MoreHorizontal, Circle } from "lucide-react";
+
+interface NodeProperty {
+  label: string;
+  value: string;
+  valueColor?: string;
+}
+
+interface FlowNode {
+  id: string;
+  title: string;
+  icon: any;
+  iconColor: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  properties: NodeProperty[];
+  badge?: { text: string; color: string };
+}
 
 export function HowItWorksSection() {
   const [phase, setPhase] = useState(0);
@@ -12,28 +29,113 @@ export function HowItWorksSection() {
 
   useEffect(() => {
     const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setPhase(1); setTimeout(() => setPhase(2), 600); setTimeout(() => setPhase(3), 1200); }},
+      ([e]) => { 
+        if (e.isIntersecting) { 
+          setPhase(1); 
+          setTimeout(() => setPhase(2), 600); 
+          setTimeout(() => setPhase(3), 1200); 
+        }
+      },
       { threshold: 0.2 }
     );
     if (sectionRef.current) obs.observe(sectionRef.current);
     return () => obs.disconnect();
   }, []);
 
-  const pWalletHub = "M 220 300 L 340 300";
-  const pHubTop = "M 400 240 L 400 132";
-  const pHubBottom = "M 400 360 L 400 468";
-  const pHubRight = "M 460 300 L 730 300";
-  const pHubPlans = "M 460 300 L 520 300 A 20 20 0 0 0 540 280 L 540 170 A 20 20 0 0 1 560 150 L 655 150";
-  const pHubMetering = "M 460 300 L 580 300 A 20 20 0 0 1 600 320 L 600 430 A 20 20 0 0 0 620 450 L 655 450";
+  const nodes: FlowNode[] = [
+    {
+      id: "start",
+      title: "Payment Request",
+      icon: Wallet,
+      iconColor: "#3b82f6",
+      x: 50,
+      y: 180,
+      width: 240,
+      height: 160,
+      properties: [
+        { label: "User", value: "0x742d...89ab" },
+        { label: "Timestamp", value: "2024-01-15 14:23 UTC" },
+        { label: "Plan", value: "pro-monthly" },
+        { label: "Amount", value: "$29.00 USDC" },
+      ],
+      badge: { text: "Start", color: "#3b82f6" }
+    },
+    {
+      id: "verify",
+      title: "verify_authorization",
+      icon: Shield,
+      iconColor: "#8b5cf6",
+      x: 380,
+      y: 120,
+      width: 240,
+      height: 180,
+      properties: [
+        { label: "Signature", value: "valid" },
+        { label: "Nonce", value: "0x4f2a...3c1d" },
+        { label: "Balance", value: "125.50 USDC" },
+        { label: "Duration", value: "45ms" },
+      ],
+    },
+    {
+      id: "process",
+      title: "process_payment",
+      icon: CheckCircle2,
+      iconColor: "#10b981",
+      x: 710,
+      y: 80,
+      width: 240,
+      height: 200,
+      properties: [
+        { label: "Status", value: "confirmed", valueColor: "#10b981" },
+        { label: "Settlement", value: "Base L2" },
+        { label: "Gas", value: "0.0012 ETH" },
+        { label: "Tx Hash", value: "0x8a3f...2b9c" },
+        { label: "Confidence", value: "99.8%" },
+      ],
+    },
+    {
+      id: "entitlements",
+      title: "entitlements.json",
+      icon: FileText,
+      iconColor: "#f59e0b",
+      x: 710,
+      y: 340,
+      width: 240,
+      height: 140,
+      properties: [
+        { label: "Plan", value: "pro" },
+        { label: "Features", value: "-- all" },
+        { label: "Expires", value: "2024-02-15" },
+        { label: "Format", value: "json" },
+      ],
+    },
+    {
+      id: "notify",
+      title: "notify_user",
+      icon: Bell,
+      iconColor: "#06b6d4",
+      x: 1040,
+      y: 340,
+      width: 240,
+      height: 140,
+      properties: [
+        { label: "Channel", value: "#payments" },
+        { label: "Via", value: "Webhook + Email" },
+        { label: "Status", value: "sent", valueColor: "#10b981" },
+      ],
+    },
+  ];
 
-  const allPaths = [pWalletHub, pHubTop, pHubBottom, pHubRight, pHubPlans, pHubMetering].join(" ");
+  const connections = [
+    { from: "start", to: "verify", fromSide: "right", toSide: "left" },
+    { from: "verify", to: "process", fromSide: "right", toSide: "left" },
+    { from: "process", to: "entitlements", fromSide: "bottom", toSide: "top" },
+    { from: "entitlements", to: "notify", fromSide: "right", toSide: "left" },
+  ];
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="relative py-28 lg:py-40 bg-[#0b0d14] text-white overflow-hidden">
-      {/* Background ambient light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none" />
-      
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-12">
+    <section id="how-it-works" ref={sectionRef} className="relative py-28 lg:py-40 bg-[#0a0b0d] text-white overflow-hidden">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="text-center mb-16 lg:mb-24">
           <h2 className="text-4xl lg:text-[3.6rem] font-display tracking-tight leading-[1.1]"
             style={{ opacity: phase >= 1 ? 1 : 0, transform: phase >= 1 ? 'translateY(0)' : 'translateY(20px)', transition: 'all 900ms cubic-bezier(0.22,1,0.36,1)' }}>
@@ -46,65 +148,73 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full" style={{ maxWidth: '1000px', aspectRatio: '1000 / 600' }}>
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+        <div className="relative mx-auto w-full" style={{ maxWidth: '1400px', minHeight: '600px' }}>
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid meet">
             <defs>
-              <filter id="blur-sm" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
-              <filter id="blur-md" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
-              <filter id="blur-lg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16" /></filter>
-              <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="8" result="blur1" />
-                <feGaussianBlur stdDeviation="16" result="blur2" />
-                <feMerge><feMergeNode in="blur2" /><feMergeNode in="blur1" /><feMergeNode in="SourceGraphic" /></feMerge>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
               </filter>
             </defs>
 
-            {/* Base Tubes */}
-            <g style={{ opacity: phase >= 2 ? 1 : 0, transition: 'opacity 1s ease' }}>
-              <Tube d={allPaths} />
+            {/* Connections */}
+            <g style={{ opacity: phase >= 2 ? 1 : 0, transition: 'opacity 0.8s ease 0.3s' }}>
+              {connections.map((conn, idx) => {
+                const fromNode = nodes.find(n => n.id === conn.from);
+                const toNode = nodes.find(n => n.id === conn.to);
+                if (!fromNode || !toNode) return null;
+
+                let startX = fromNode.x + fromNode.width;
+                let startY = fromNode.y + fromNode.height / 2;
+                let endX = toNode.x;
+                let endY = toNode.y + toNode.height / 2;
+
+                if (conn.fromSide === "bottom") {
+                  startX = fromNode.x + fromNode.width / 2;
+                  startY = fromNode.y + fromNode.height;
+                }
+                if (conn.toSide === "top") {
+                  endX = toNode.x + toNode.width / 2;
+                  endY = toNode.y;
+                }
+
+                const midX = (startX + endX) / 2;
+                const midY = (startY + endY) / 2;
+                
+                const path = `M ${startX} ${startY} Q ${midX} ${startY}, ${midX} ${midY} T ${endX} ${endY}`;
+
+                return (
+                  <g key={`conn-${idx}`}>
+                    <path
+                      d={path}
+                      fill="none"
+                      stroke="#374151"
+                      strokeWidth="2"
+                      opacity="0.5"
+                    />
+                    {phase >= 3 && (
+                      <circle r="4" fill="#3b82f6" filter="url(#glow)">
+                        <animateMotion
+                          dur="3s"
+                          begin={`${idx * 0.5}s`}
+                          repeatCount="indefinite"
+                          path={path}
+                        />
+                      </circle>
+                    )}
+                  </g>
+                );
+              })}
             </g>
 
-            {/* Liquid Flows */}
-            {phase >= 3 && (
-              <>
-                <LiquidGlow d={pWalletHub} length={120} duration="2.5s" delay="0s" />
-                <LiquidGlow d={pHubTop} length={108} duration="2s" delay="0.5s" />
-                <LiquidGlow d={pHubBottom} length={108} duration="2s" delay="1s" />
-                <LiquidGlow d={pHubRight} length={270} duration="3s" delay="0s" />
-                <LiquidGlow d={pHubPlans} length={328} duration="3.5s" delay="0.2s" />
-                <LiquidGlow d={pHubMetering} length={328} duration="3.5s" delay="0.4s" />
-              </>
-            )}
-
-            {/* Floating Icons */}
-            <g style={{ opacity: phase >= 2 ? 1 : 0, transition: 'opacity 1s ease' }}>
-              <FloatIcon cx={280} cy={300} delay={0}><BaseIcon /></FloatIcon>
-              <FloatIcon cx={400} cy={186} delay={0.3}><UsdcIcon /></FloatIcon>
-              <FloatIcon cx={400} cy={414} delay={0.6}><EthIcon /></FloatIcon>
-              <FloatIcon cx={660} cy={300} delay={0.9}><ReactIcon /></FloatIcon>
-            </g>
-
-            {/* Cards using foreignObject */}
-            <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 1s ease' }}>
-              {/* Center Hub */}
-              <foreignObject x={340} y={240} width={120} height={120} className="pointer-events-auto">
-                <motion.div drag dragConstraints={{ left: -10, right: 10, top: -10, bottom: 10 }} dragElastic={0.2} whileDrag={{ scale: 1.05, cursor: "grabbing" }} className="w-full h-full cursor-grab">
-                  <div className="w-full h-full flex flex-col items-center justify-center rounded-[24px] bg-[#0d0f16] border border-[#2a2e40] shadow-[0_0_50px_rgba(37,99,235,0.15),inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden group">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.15),transparent_60%)]" />
-                    <div className="relative z-10 flex flex-col items-center justify-center gap-3">
-                      <Image src={logo} alt="ArcenPay" width={86} height={24} className="brightness-0 invert drop-shadow-[0_2px_10px_rgba(255,255,255,0.3)]" />
-                    </div>
-                  </div>
-                </motion.div>
-              </foreignObject>
-
-              {/* Nodes */}
-              <NodeCard cx={140} cy={300} width={160} height={64} title="Wallet" icon={Wallet} color="#3b82f6" />
-              <NodeCard cx={820} cy={300} width={180} height={64} title="Product app" icon={AppWindow} color="#8b5cf6" />
-              <NodeCard cx={400} cy={100} width={180} height={64} title="Checkout UI" icon={ShoppingCart} color="#f43f5e" />
-              <NodeCard cx={400} cy={500} width={180} height={64} title="Feature Flags" icon={ToggleRight} color="#10b981" />
-              <NodeCard cx={760} cy={150} width={210} height={64} title="Plans & Entitlements" icon={Layers} color="#f59e0b" />
-              <NodeCard cx={760} cy={450} width={210} height={64} title="Metering & Pricing" icon={Activity} color="#06b6d4" />
+            {/* Nodes */}
+            <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
+              {nodes.map((node, idx) => (
+                <WorkflowNode key={node.id} node={node} delay={idx * 0.15} />
+              ))}
             </g>
           </svg>
         </div>
@@ -113,104 +223,72 @@ export function HowItWorksSection() {
   );
 }
 
-function Tube({ d }: { d: string }) {
-  return (
-    <g>
-      <path d={d} fill="none" stroke="rgba(0,0,0,0.6)" strokeWidth="32" strokeLinecap="round" strokeLinejoin="round" transform="translate(0, 12)" filter="url(#blur-lg)" />
-      <path d={d} fill="none" stroke="#12151e" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke="#0b0c12" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" transform="translate(0, -6)" />
-      <path d={d} fill="none" stroke="rgba(255,255,255,0.02)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" transform="translate(0, 10)" />
-    </g>
-  );
-}
+function WorkflowNode({ node, delay }: { node: FlowNode; delay: number }) {
+  const Icon = node.icon;
 
-function LiquidGlow({ d, length, duration, delay }: { d: string; length: number; duration: string; delay: string }) {
-  const dashoffsetValues = `${length + 150};0`;
   return (
-    <g>
-      <path d={d} fill="none" stroke="#3b82f6" strokeWidth="14" strokeLinecap="round" strokeDasharray={`150 ${length}`} opacity="0.7" filter="url(#glow-intense)">
-        <animate attributeName="stroke-dashoffset" values={dashoffsetValues} dur={duration} begin={delay} repeatCount="indefinite" />
-      </path>
-      <path d={d} fill="none" stroke="#93c5fd" strokeWidth="6" strokeLinecap="round" strokeDasharray={`150 ${length}`} opacity="1" filter="url(#blur-sm)">
-        <animate attributeName="stroke-dashoffset" values={dashoffsetValues} dur={duration} begin={delay} repeatCount="indefinite" />
-      </path>
-      <path d={d} fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeDasharray={`150 ${length}`} opacity="1">
-        <animate attributeName="stroke-dashoffset" values={dashoffsetValues} dur={duration} begin={delay} repeatCount="indefinite" />
-      </path>
-    </g>
-  );
-}
-
-function NodeCard({ cx, cy, width, height, title, icon: Icon, color }: any) {
-  return (
-    <foreignObject x={cx - width/2} y={cy - height/2} width={width} height={height} className="pointer-events-auto">
-      <motion.div drag dragConstraints={{ left: -10, right: 10, top: -10, bottom: 10 }} dragElastic={0.2} whileDrag={{ scale: 1.05, cursor: "grabbing" }} className="w-full h-full cursor-grab">
-        <div className="w-full h-full flex items-center gap-3 px-4 rounded-[20px] bg-[#161923] border border-white/5 shadow-[0_12px_30px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)] relative overflow-hidden group">
-          {/* Subtle gradient hover */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: `radial-gradient(circle at 10% 50%, ${color}15, transparent 60%)` }} />
-          
-          <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-[12px] bg-[#1d202f] border border-white/5 relative z-10 shadow-inner">
-            <div className="absolute inset-0 rounded-[12px] opacity-20 blur-[6px]" style={{ backgroundColor: color }} />
-            <Icon className="w-[18px] h-[18px] relative z-10" style={{ color }} />
+    <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+        drag
+        dragConstraints={{ left: -30, right: 30, top: -30, bottom: 30 }}
+        dragElastic={0.1}
+        whileDrag={{ scale: 1.02, cursor: "grabbing" }}
+        className="w-full h-full cursor-grab"
+      >
+        <div className="w-full h-full rounded-lg bg-[#1a1d23] border border-[#2a2d35] shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:border-[#3a3d45] transition-colors duration-300 overflow-hidden">
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#2a2d35]">
+            <div className="flex items-center gap-2.5">
+              <div 
+                className="flex items-center justify-center w-7 h-7 rounded-md"
+                style={{ backgroundColor: `${node.iconColor}20` }}
+              >
+                <Icon className="w-4 h-4" style={{ color: node.iconColor }} />
+              </div>
+              <span className="text-[13px] font-medium text-white">{node.title}</span>
+            </div>
+            <button className="text-[#6b7280] hover:text-white transition-colors">
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
           </div>
-          <span className="text-[14px] font-medium text-[#e2e8f0] tracking-wide relative z-10">{title}</span>
+
+          {/* Properties */}
+          <div className="px-4 py-3 space-y-2">
+            {node.properties.map((prop, idx) => (
+              <div key={idx} className="flex items-center justify-between text-[11px]">
+                <div className="flex items-center gap-2">
+                  <Circle className="w-2 h-2 text-[#4b5563]" fill="currentColor" />
+                  <span className="text-[#9ca3af]">{prop.label}</span>
+                </div>
+                <span 
+                  className="font-mono"
+                  style={{ color: prop.valueColor || '#d1d5db' }}
+                >
+                  {prop.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Badge */}
+          {node.badge && (
+            <div className="absolute top-2 right-2">
+              <span 
+                className="text-[9px] font-semibold px-2 py-0.5 rounded"
+                style={{ 
+                  backgroundColor: `${node.badge.color}20`,
+                  color: node.badge.color 
+                }}
+              >
+                {node.badge.text}
+              </span>
+            </div>
+          )}
         </div>
       </motion.div>
     </foreignObject>
-  );
-}
-
-function FloatIcon({ cx, cy, children, delay }: { cx: number; cy: number; children: React.ReactNode; delay: number }) {
-  return (
-    <g transform={`translate(${cx - 20}, ${cy - 20})`}>
-      <motion.g animate={{ y: [-4, 4, -4] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}>
-        <foreignObject x="0" y="0" width="40" height="40">
-           <div className="w-10 h-10 rounded-[14px] bg-[#1d202f] border border-white/5 shadow-[0_8px_16px_rgba(0,0,0,0.4)] flex items-center justify-center relative overflow-hidden">
-             <div className="absolute inset-0 bg-white/5 opacity-0 hover:opacity-100 transition-opacity" />
-             {children}
-           </div>
-        </foreignObject>
-      </motion.g>
-    </g>
-  );
-}
-
-function BaseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22">
-      <circle cx="12" cy="12" r="10" fill="#0052FF" />
-      <circle cx="12" cy="12" r="4" fill="white" />
-    </svg>
-  );
-}
-
-function UsdcIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22">
-      <circle cx="12" cy="12" r="10" fill="#2775CA" />
-      <text x="12" y="16" fill="white" fontSize="12" fontWeight="bold" textAnchor="middle">$</text>
-    </svg>
-  );
-}
-
-function EthIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18">
-      <path d="M12 2L6 12l6 4 6-4-6-10zm0 15.5l-6-6 6 8.5 6-8.5-6 6z" fill="#627EEA"/>
-    </svg>
-  );
-}
-
-function ReactIcon() {
-  return (
-    <svg viewBox="-11.5 -10.23174 23 20.46348" width="22" height="22">
-      <circle cx="0" cy="0" r="2.05" fill="#38bdf8"/>
-      <g stroke="#38bdf8" strokeWidth="1" fill="none">
-        <ellipse rx="11" ry="4.2"/>
-        <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
-        <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
-      </g>
-    </svg>
   );
 }
