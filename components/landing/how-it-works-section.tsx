@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Bot } from "lucide-react";
-import { NetworkArc, WalletMetamask, TokenUSDC } from '@web3icons/react';
+import { NetworkArc, WalletMetamask, TokenUSDC, TokenUSDT, TokenUNI } from '@web3icons/react';
 import { cn } from "@/lib/utils";
 
 interface IntegrationNode {
@@ -44,49 +44,47 @@ export function HowItWorksSection() {
 
   const nodes: IntegrationNode[] = [
     // Top container
-    { id: "top-container", label: "", x: 215, y: 34, width: 670, height: 68, type: "container" },
+    { id: "top-container", label: "", x: 225, y: 40, width: 650, height: 56, type: "container" },
 
     // Top
-    { id: "checkout", label: "Checkout UI", x: 235, y: 50, width: 110, height: 36, type: "animated-top-node", hoverColor: "#ec4899" }, // pink
-    { id: "wallets", label: "Wallets", x: 380, y: 50, width: 80, height: 36, type: "animated-top-node", hoverColor: "#eab308" }, // yellow
-    { id: "subs", label: "Subscriptions", x: 495, y: 50, width: 110, height: 36, type: "animated-top-node", hoverColor: "#10b981" }, // emerald
-    { id: "usage", label: "Usage Data", x: 630, y: 50, width: 100, height: 36, type: "animated-top-node", hoverColor: "#8b5cf6" }, // violet
-    { id: "agents", label: "Agent Workflows", x: 745, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#06b6d4" }, // cyan
+    { id: "checkout", label: "Subscription UI", x: 235, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#ec4899" }, // pink
+    { id: "wallets", label: "Entitlements", x: 375, y: 50, width: 120, height: 36, type: "animated-top-node", hoverColor: "#eab308" }, // yellow
+    { id: "subs", label: "Recurring Billing", x: 505, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#10b981" }, // emerald
+    { id: "usage", label: "Feature Flags", x: 645, y: 50, width: 120, height: 36, type: "animated-top-node", hoverColor: "#8b5cf6" }, // violet
+    { id: "agents", label: "AI Agents", x: 775, y: 50, width: 90, height: 36, type: "animated-top-node", hoverColor: "#06b6d4" }, // cyan
 
     // Left
-    { id: "sdk", label: "SDK", x: 390, y: 120, width: 80, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
-    { id: "web3", label: "Web3 Ecosystem", x: 220, y: 222, width: 160, height: 36, type: "integration", hasLink: true, hoverColor: "#3b82f6" }, // light blue
-    { id: "app-grid", label: "", x: 70, y: 190, width: 100, height: 100, type: "app-grid" },
+    { id: "sdk", label: "Arcen SDK", x: 300, y: 120, width: 90, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
+    { id: "app-grid", label: "", x: 130, y: 192, width: 140, height: 96, type: "app-grid" },
 
     // Center
     { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main", hoverColor: "#a855f7" }, // purple
 
     // Right
-    { id: "events", label: "Event Destinations", x: 600, y: 120, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
-    { id: "pipeline", label: "Data Pipeline", x: 720, y: 222, width: 120, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
-    { id: "snowflake", label: "", x: 880, y: 222, width: 36, height: 36, type: "snowflake" },
+    { id: "events", label: "Webhooks & APIs", x: 690, y: 120, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
+    { id: "pipeline", label: "dApp Ecosystem", x: 810, y: 222, width: 140, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
+    { id: "snowflake", label: "", x: 1060, y: 222, width: 36, height: 36, type: "snowflake" },
 
     // Bottom
-    { id: "settlement", label: "Settlement Engine", x: 480, y: 340, width: 140, height: 36, type: "integration", hoverColor: "#ef4444" }, // red
+    { id: "settlement", label: "On-Chain Settlement", x: 470, y: 340, width: 160, height: 36, type: "integration", hoverColor: "#ef4444" }, // red
     { id: "animated-bottom", label: "", x: 0, y: 0, width: 0, height: 0, type: "animated-bottom-row" },
   ];
 
   const connectionPaths = [
     // --- Vertical Drops from Top Container ---
-    "M 430 102 L 430 120", // Top to SDK
-    "M 670 102 L 670 120", // Top to Event Destinations
+    "M 345 96 L 345 120", // Top to SDK
+    "M 760 96 L 760 120", // Top to Event Destinations
     
     // --- Left Side T-Junction (Perfect rounded merge) ---
-    "M 380 240 L 430 240", // Web3 to Junction
-    "M 430 156 L 430 230 Q 430 240 440 240 L 480 240", // SDK curving into ArcenPay
+    "M 270 240 L 345 240", // App Grid to Junction
+    "M 345 156 L 345 230 Q 345 240 355 240 L 480 240", // SDK curving into ArcenPay
 
     // --- Right Side T-Junction (Perfect rounded merge) ---
-    "M 720 240 L 670 240", // Pipeline to Junction
-    "M 670 156 L 670 230 Q 670 240 660 240 L 620 240", // Events curving into ArcenPay
+    "M 810 240 L 760 240", // Pipeline to Junction
+    "M 760 156 L 760 230 Q 760 240 750 240 L 620 240", // Events curving into ArcenPay
 
     // --- Outermost Connections ---
-    "M 170 240 L 220 240", // App Grid to Web3 Ecosystem
-    "M 840 240 L 880 240", // Data Pipeline to Snowflake
+    "M 950 240 L 1060 240", // Data Pipeline to Snowflake
 
     // --- Center to Bottom ---
     "M 550 280 L 550 340", // ArcenPay to Settlement
@@ -110,16 +108,6 @@ export function HowItWorksSection() {
 
         <div className="relative mx-auto" style={{ maxWidth: '1100px', height: '500px' }}>
           <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <filter id="glow-line" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
             {/* Background containers */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
               {nodes.filter(n => n.type === "container").map((node, idx) => (
@@ -138,7 +126,7 @@ export function HowItWorksSection() {
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                   opacity="0.6"
-                  filter="url(#glow-line)"
+                  style={{ filter: "drop-shadow(0 0 3px rgba(0,0,255,0.8))" }}
                 />
               ))}
             </g>
@@ -167,7 +155,7 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full rounded-[14px] bg-[#1e293b]/40 border border-[#334155]/50 shadow-inner"
+          className="w-full h-full rounded-lg bg-[#1e293b]/40 border border-[#334155]/50 shadow-inner"
         />
       </foreignObject>
     );
@@ -180,34 +168,55 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full rounded-[14px] bg-[#0f1423] border border-[#232b42] p-3 grid grid-cols-2 gap-2 shadow-xl"
+          className="w-full h-full rounded-lg bg-[#0f1423] border border-[#232b42] p-2 grid grid-cols-3 gap-2 shadow-xl"
         >
-          <AnimatedGridCell startIndex={0} items={[
-            <div key="arc1" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={24} /></div>,
-            <div key="usdc1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={32} /></div>,
-            <div key="mm1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={32} /></div>,
-            <div key="bot1" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-5 h-5 text-white" /></div>
+          <AnimatedGridCell startIndex={0} sequenceDelay={0} cycleDuration={6000} items={[
+            <div key="arc1" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot1" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
           ]} />
-          
-          <AnimatedGridCell startIndex={1} items={[
-            <div key="arc2" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={24} /></div>,
-            <div key="usdc2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={32} /></div>,
-            <div key="mm2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={32} /></div>,
-            <div key="bot2" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-5 h-5 text-white" /></div>
+          <AnimatedGridCell startIndex={1} sequenceDelay={500} cycleDuration={6000} items={[
+            <div key="arc2" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot2" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
           ]} />
-          
-          <AnimatedGridCell startIndex={2} items={[
-            <div key="arc3" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={24} /></div>,
-            <div key="usdc3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={32} /></div>,
-            <div key="mm3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={32} /></div>,
-            <div key="bot3" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-5 h-5 text-white" /></div>
+          <AnimatedGridCell startIndex={2} sequenceDelay={1000} cycleDuration={6000} items={[
+            <div key="arc3" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot3" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
           ]} />
-          
-          <AnimatedGridCell startIndex={3} items={[
-            <div key="arc4" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={24} /></div>,
-            <div key="usdc4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={32} /></div>,
-            <div key="mm4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={32} /></div>,
-            <div key="bot4" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-5 h-5 text-white" /></div>
+          <AnimatedGridCell startIndex={3} sequenceDelay={1500} cycleDuration={6000} items={[
+            <div key="arc4" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot4" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
+          ]} />
+          <AnimatedGridCell startIndex={4} sequenceDelay={2000} cycleDuration={6000} items={[
+            <div key="arc5" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot5" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
+          ]} />
+          <AnimatedGridCell startIndex={5} sequenceDelay={2500} cycleDuration={6000} items={[
+            <div key="arc6" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+            <div key="usdc6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+            <div key="mm6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+            <div key="bot6" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+            <div key="usdt6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+            <div key="uni6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
           ]} />
         </motion.div>
       </foreignObject>
@@ -217,14 +226,20 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   if (node.type === "snowflake") {
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full rounded-lg bg-white flex items-center justify-center shadow-lg"
-        >
-          <span className="text-[#0052CC] font-bold text-[22px] leading-none tracking-tighter">A</span>
-        </motion.div>
+        <AnimatedGridCell 
+          startIndex={0} 
+          items={[
+            <div key="ape1" className="w-full h-full bg-black rounded-lg border border-[#334155]/50 shadow-md">
+              <img src="/ape1.png" alt="Ape 1" className="w-full h-full object-cover rounded-lg" />
+            </div>,
+            <div key="ape2" className="w-full h-full bg-black rounded-lg border border-[#334155]/50 shadow-md">
+              <img src="/ape2.png" alt="Ape 2" className="w-full h-full object-cover rounded-lg" />
+            </div>,
+            <div key="ape3" className="w-full h-full bg-black rounded-lg border border-[#334155]/50 shadow-md">
+              <img src="/ape3.png" alt="Ape 3" className="w-full h-full object-cover rounded-lg" />
+            </div>
+          ]} 
+        />
       </foreignObject>
     );
   }
@@ -251,10 +266,10 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
           className="w-full h-full cursor-pointer"
         >
           <motion.div 
-            onHoverStart={handleHover}
-            whileHover={{ backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+            whileHover={{ scale: 1.05, filter: "brightness(1.1)", transition: { duration: 0.15 } }}
             transition={{ duration: 0.15 }}
-            className="w-full h-full rounded-2xl bg-[#0000ff] shadow-[0_0_30px_rgba(0,0,255,0.4)] flex items-center justify-center border border-white/20 transition-colors duration-150"
+            style={{ background: "linear-gradient(135deg, #635bff 0%, #1a1f36 100%)" }}
+            className="w-full h-full rounded-2xl shadow-[0_0_30px_rgba(99,91,255,0.4)] flex items-center justify-center border border-white/20 transition-all duration-150"
           >
             <span className="text-[17px] font-bold text-white tracking-wide">
               {node.label}
@@ -282,10 +297,10 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
         onHoverStart={handleHover}
         whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
         transition={{ duration: 0.15 }}
-        style={{ backgroundColor: "rgb(0, 0, 255)" }}
-        className="w-full h-full cursor-pointer rounded-md border border-white/20 transition-all duration-150 flex items-center justify-center gap-1.5 px-3 shadow-md"
+        style={{ backgroundColor: "#533afd" }}
+        className="w-full h-full cursor-pointer rounded-md border border-transparent transition-all duration-150 flex items-center justify-center gap-1.5 px-3 shadow-md"
       >
-        <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
+        <span className="text-[13px] font-medium text-white whitespace-nowrap">
           {node.label}
         </span>
         {node.hasLink && (
@@ -296,12 +311,31 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   );
 }
 
-function AnimatedGridCell({ items, startIndex }: { items: React.ReactNode[], startIndex: number }) {
+function AnimatedGridCell({ items, startIndex, sequenceDelay, cycleDuration }: { items: React.ReactNode[], startIndex: number, sequenceDelay?: number, cycleDuration?: number }) {
   const [index, setIndex] = useState(startIndex);
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-    
+    let cycleInterval: NodeJS.Timeout;
+
+    if (sequenceDelay !== undefined && cycleDuration !== undefined) {
+      // Coordinated sequence mode
+      const scheduleCycle = () => {
+        timeout = setTimeout(() => {
+          setIndex((prev) => (prev + 1) % items.length);
+        }, sequenceDelay);
+      };
+      
+      scheduleCycle(); // First cycle
+      cycleInterval = setInterval(scheduleCycle, cycleDuration);
+      
+      return () => {
+        clearTimeout(timeout);
+        clearInterval(cycleInterval);
+      };
+    }
+
+    // Original random mode
     const scheduleNextFlip = () => {
       // Pick a random delay between 1.5s and 5.5s for the next flip
       const nextDelay = 1500 + Math.random() * 4000;
@@ -319,19 +353,26 @@ function AnimatedGridCell({ items, startIndex }: { items: React.ReactNode[], sta
       clearTimeout(timeout);
       clearTimeout(initialTimeout);
     };
-  }, [items.length]);
+  }, [items.length, sequenceDelay, cycleDuration]);
 
   return (
     <div className="relative w-full h-full" style={{ perspective: "1000px" }}>
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
-          initial={{ rotateX: 90, opacity: 0 }}
-          animate={{ rotateX: 0, opacity: 1 }}
-          exit={{ rotateX: -90, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="absolute inset-0 w-full h-full"
-          style={{ backfaceVisibility: "hidden", transformStyle: "preserve-3d" }}
+          initial={{ rotateX: -90, filter: "brightness(0.6)" }}
+          animate={{ 
+            rotateX: 0, 
+            filter: "brightness(1)",
+            transition: { duration: 0.25, ease: "easeOut" } 
+          }}
+          exit={{ 
+            rotateX: 90, 
+            filter: "brightness(0.6)",
+            transition: { duration: 0.25, ease: "easeIn" } 
+          }}
+          className="absolute inset-0 w-full h-full transform-gpu"
+          style={{ backfaceVisibility: "hidden" }}
         >
           {items[index]}
         </motion.div>
@@ -361,10 +402,10 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
   const currentVisible = sequences[phase];
 
   const boxes = [
-    { label: "App Chains", x: 320, y: 420, width: 100, height: 36, center: 370, hoverColor: "#8b5cf6" }, // violet
-    { label: "EVM Chains", x: 440, y: 420, width: 100, height: 36, center: 490, hoverColor: "#06b6d4" }, // cyan
-    { label: "Stablecoins", x: 560, y: 420, width: 100, height: 36, center: 610, hoverColor: "#10b981" }, // emerald
-    { label: "Fiat Onramps", x: 680, y: 420, width: 100, height: 36, center: 730, hoverColor: "#eab308" }, // yellow
+    { label: "L2 Rollups", x: 285, y: 420, width: 100, height: 36, center: 335, hoverColor: "#8b5cf6" }, // violet
+    { label: "Ethereum & EVM", x: 405, y: 420, width: 120, height: 36, center: 465, hoverColor: "#06b6d4" }, // cyan
+    { label: "USDC / Stablecoins", x: 545, y: 420, width: 140, height: 36, center: 615, hoverColor: "#10b981" }, // emerald
+    { label: "Fiat Payments", x: 705, y: 420, width: 110, height: 36, center: 760, hoverColor: "#eab308" }, // yellow
   ];
 
   return (
@@ -430,10 +471,10 @@ function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
               exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.4 } }}
               whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
               transition={{ duration: 0.15 }}
-              style={{ backgroundColor: "rgb(0, 0, 255)" }}
-              className="absolute inset-0 w-full h-full border border-white/20 flex items-center justify-center px-2 shadow-md rounded-md cursor-pointer transition-colors duration-150"
+              style={{ backgroundColor: "#2c2484" }}
+              className="absolute inset-0 w-full h-full border border-transparent flex items-center justify-center px-2 shadow-md rounded-md cursor-pointer transition-colors duration-150"
             >
-              <span className="text-[12px] font-medium text-[#e2e8f0] whitespace-nowrap">
+              <span className="text-[12px] font-medium text-white whitespace-nowrap">
                 {box.label}
               </span>
             </motion.div>
@@ -495,10 +536,10 @@ function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number
               exit={{ opacity: 0, y: -15, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
               whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
               transition={{ duration: 0.15 }}
-              style={{ backgroundColor: "rgb(0, 0, 255)" }}
-              className="absolute inset-0 w-full h-full border border-white/20 flex items-center justify-center px-3 shadow-md rounded-md cursor-pointer transition-colors duration-150"
+              style={{ backgroundColor: "#2c2484" }}
+              className="absolute inset-0 w-full h-full border border-transparent flex items-center justify-center px-3 shadow-md rounded-md cursor-pointer transition-colors duration-150"
             >
-              <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
+              <span className="text-[13px] font-medium text-white whitespace-nowrap">
                 {node.label}
               </span>
             </motion.div>
