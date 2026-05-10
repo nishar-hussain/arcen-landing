@@ -38,8 +38,8 @@
 - Publish migration notes and examples for integrators (dashboard API mode, facilitator mode, direct chain mode).
 
 - **Phase 5 (Weeks 9-14): Chain rollout + subgraph + cross-chain**
-- Deploy and validate Base Sepolia and Base mainnet contracts; remove zero-address placeholders from production chain registry.
-- Add controlled chain promotion flow (Sepolia → Base mainnet) tied to environment mode and readiness checks.
+- Deploy and validate Arc Sepolia and Arc testnet contracts; remove zero-address placeholders from production chain registry.
+- Add controlled chain promotion flow (Sepolia → Arc testnet) tied to environment mode and readiness checks.
 - Complete MirrorRegistry transport hardening and deterministic fallback behavior between Axelar/CCIP paths.
 - Upgrade subgraph production posture: start blocks, indexing health checks, reorg handling expectations, and analytics parity validation against on-chain reads.
 - Add dashboard read-path policy: subgraph for analytics/aggregates, direct chain for user-critical entitlement/session correctness.

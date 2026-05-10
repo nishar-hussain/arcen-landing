@@ -15,7 +15,7 @@ const plans = [
     description: "For builders validating wallet-native billing",
     price: { monthly: 0, annual: 0 },
     features: [
-      "Base sandbox access",
+      "Arc sandbox access",
       "React checkout components",
       "Core SDK types and ABIs",
       "Basic audit logs",
@@ -68,12 +68,12 @@ export function PricingSection() {
             Pricing
           </span>
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground mb-6">
-            Start on Base.
+            Start on Arc.
             <br />
             <span className="text-stroke">Scale when billing becomes real.</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Use the free tier to build on Base. Upgrade when you need production workflows, webhooks, invoices, team access, or guided support.
+            Use the free tier to build on Arc. Upgrade when you need production workflows, webhooks, invoices, team access, or guided support.
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export function PricingSection() {
 
         {/* Bottom Note */}
         <p className="mt-12 text-center text-sm text-muted-foreground">
-          All plans include x402 verification, audit logs, and Base access.{" "}
+          All plans include x402 verification, audit logs, and Arc access.{" "}
           <a href="/pricing" className="underline underline-offset-4 hover:text-foreground transition-colors">
             Compare features
           </a>

@@ -134,7 +134,7 @@ function SceneSubscription({ opacity }: { opacity: number }) {
             {tok("apiKey", BLUE)}{tok(": ", WHITE)}{tok("process.env", PURPLE)}{tok(".ARCENPAY_KEY,", DIM)}
           </CodeLine>
           <CodeLine startFrame={35} indent={1}>
-            {tok("chain", BLUE)}{tok(":  ", WHITE)}{tok("'base'", YELLOW)}{tok(",", DIM)}
+            {tok("chain", BLUE)}{tok(":  ", WHITE)}{tok("'arc'", YELLOW)}{tok(",", DIM)}
           </CodeLine>
           <CodeLine startFrame={45}>{tok("})", WHITE)}</CodeLine>
           <CodeLine startFrame={55}><span style={{ color: GRAY }}></span></CodeLine>
@@ -154,7 +154,7 @@ function SceneSubscription({ opacity }: { opacity: number }) {
             {tok("interval", BLUE)}{tok(": ", WHITE)}{tok("'month'", YELLOW)}{tok(",", DIM)}
           </CodeLine>
           <CodeLine startFrame={110} indent={1}>
-            {tok("chain", BLUE)}{tok(":    ", WHITE)}{tok("'base'", YELLOW)}{tok(",", DIM)}
+            {tok("chain", BLUE)}{tok(":    ", WHITE)}{tok("'arc'", YELLOW)}{tok(",", DIM)}
           </CodeLine>
           <CodeLine startFrame={120}>{tok("})", WHITE)}</CodeLine>
           <CodeLine startFrame={130}><span style={{ color: GRAY }}></span></CodeLine>
@@ -229,7 +229,7 @@ function SceneSettlement({ opacity }: { opacity: number }) {
           x402 Settlement Confirmed
         </div>
         <div style={{ opacity: hashOpacity, fontFamily: "monospace", fontSize: 13, color: GREEN, marginBottom: 6 }}>
-          tx: 0x4a2f...c8e1  •  Base Mainnet
+          tx: 0x4a2f...c8e1  •  Arc Testnet
         </div>
         <div style={{ opacity: confirmOpacity, fontFamily: "monospace", fontSize: 13, color: DIM }}>
           29.00 USDC  •  &lt;48ms  •  replay-protected
@@ -283,7 +283,7 @@ function SceneAgent({ opacity }: { opacity: number }) {
           <CodeLine startFrame={120}>
             <span style={{ color: GRAY }}>{"// → settled in "}</span>
             <span style={{ color: GREEN }}>{"42ms"}</span>
-            <span style={{ color: GRAY }}>{" on Base mainnet ✓"}</span>
+            <span style={{ color: GRAY }}>{" on Arc testnet ✓"}</span>
           </CodeLine>
         </div>
       </div>
@@ -406,7 +406,7 @@ function SceneSettlementInner({ frameOffset }: { frameOffset: number }) {
       </div>
       <div style={{ textAlign: "center" }}>
         <div style={{ fontSize: 28, fontWeight: 700, color: WHITE, fontFamily: "sans-serif", marginBottom: 8 }}>x402 Settlement Confirmed</div>
-        <div style={{ opacity: hashOpacity, fontFamily: "monospace", fontSize: 13, color: GREEN, marginBottom: 6 }}>tx: 0x4a2f…c8e1  •  Base Mainnet</div>
+        <div style={{ opacity: hashOpacity, fontFamily: "monospace", fontSize: 13, color: GREEN, marginBottom: 6 }}>tx: 0x4a2f…c8e1  •  Arc Testnet</div>
         <div style={{ opacity: confirmOpacity, fontFamily: "monospace", fontSize: 13, color: DIM }}>29.00 USDC  •  &lt;48ms  •  replay-protected</div>
       </div>
     </div>

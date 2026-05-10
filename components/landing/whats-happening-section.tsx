@@ -18,15 +18,15 @@ const deckSlots = [
 const items = [
   {
     id: 1,
-    title: "Live on Base mainnet",
-    description: "ArcenPay is bringing wallet-native recurring billing to Base so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
-    linkText: "Base deployment",
+    title: "Live on Arc testnet",
+    description: "ArcenPay is bringing wallet-native recurring billing to Arc so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
+    linkText: "Arc deployment",
     href: "/#how-it-works",
     component: (
       <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden flex items-center justify-center">
         <Image
-          src="/image.png"
-          alt="Crypto Partnerships on Base"
+          src="/arc-logo.jpeg"
+          alt="Crypto Partnerships on Arc"
           className="object-cover object-center w-full h-full"
           width={800}
           height={500}
@@ -34,7 +34,7 @@ const items = [
         />
         <div className="absolute bottom-6 left-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-md">
            <div className="w-2.5 h-2.5 rounded-full bg-[rgb(0_0_255)] shadow-[0_0_10px_rgba(0,0,255,0.8)] animate-pulse" />
-           <span className="text-sm font-medium text-[rgb(0_0_255)] tracking-wide">Live on Base</span>
+           <span className="text-sm font-medium text-[rgb(0_0_255)] tracking-wide">Live on Arc</span>
         </div>
       </div>
     )

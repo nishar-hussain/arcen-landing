@@ -2,25 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Wallet, Shield, CheckCircle2, FileText, Bell, MoreHorizontal, Circle } from "lucide-react";
+import { Wallet, Shield, CheckCircle2, FileText, Bell, ExternalLink } from "lucide-react";
+import Image from "next/image";
 
-interface NodeProperty {
-  label: string;
-  value: string;
-  valueColor?: string;
-}
-
-interface FlowNode {
+interface IntegrationNode {
   id: string;
-  title: string;
-  icon: any;
-  iconColor: string;
+  label: string;
   x: number;
   y: number;
-  width: number;
-  height: number;
-  properties: NodeProperty[];
-  badge?: { text: string; color: string };
+  type: "main" | "integration" | "icon-group";
+  color?: string;
+  hasLink?: boolean;
+  icons?: string[];
 }
 
 export function HowItWorksSection() {
@@ -33,7 +26,6 @@ export function HowItWorksSection() {
         if (e.isIntersecting) { 
           setPhase(1); 
           setTimeout(() => setPhase(2), 600); 
-          setTimeout(() => setPhase(3), 1200); 
         }
       },
       { threshold: 0.2 }
@@ -42,99 +34,62 @@ export function HowItWorksSection() {
     return () => obs.disconnect();
   }, []);
 
-  const nodes: FlowNode[] = [
-    {
-      id: "start",
-      title: "Payment Request",
-      icon: Wallet,
-      iconColor: "#3b82f6",
-      x: 50,
-      y: 180,
-      width: 240,
-      height: 160,
-      properties: [
-        { label: "User", value: "0x742d...89ab" },
-        { label: "Timestamp", value: "2024-01-15 14:23 UTC" },
-        { label: "Plan", value: "pro-monthly" },
-        { label: "Amount", value: "$29.00 USDC" },
-      ],
-      badge: { text: "Start", color: "#3b82f6" }
-    },
-    {
-      id: "verify",
-      title: "verify_authorization",
-      icon: Shield,
-      iconColor: "#8b5cf6",
-      x: 380,
-      y: 120,
-      width: 240,
-      height: 180,
-      properties: [
-        { label: "Signature", value: "valid" },
-        { label: "Nonce", value: "0x4f2a...3c1d" },
-        { label: "Balance", value: "125.50 USDC" },
-        { label: "Duration", value: "45ms" },
-      ],
-    },
-    {
-      id: "process",
-      title: "process_payment",
-      icon: CheckCircle2,
-      iconColor: "#10b981",
-      x: 710,
-      y: 80,
-      width: 240,
-      height: 200,
-      properties: [
-        { label: "Status", value: "confirmed", valueColor: "#10b981" },
-        { label: "Settlement", value: "Base L2" },
-        { label: "Gas", value: "0.0012 ETH" },
-        { label: "Tx Hash", value: "0x8a3f...2b9c" },
-        { label: "Confidence", value: "99.8%" },
-      ],
-    },
-    {
-      id: "entitlements",
-      title: "entitlements.json",
-      icon: FileText,
-      iconColor: "#f59e0b",
-      x: 710,
-      y: 340,
-      width: 240,
-      height: 140,
-      properties: [
-        { label: "Plan", value: "pro" },
-        { label: "Features", value: "-- all" },
-        { label: "Expires", value: "2024-02-15" },
-        { label: "Format", value: "json" },
-      ],
-    },
-    {
-      id: "notify",
-      title: "notify_user",
-      icon: Bell,
-      iconColor: "#06b6d4",
-      x: 1040,
-      y: 340,
-      width: 240,
-      height: 140,
-      properties: [
-        { label: "Channel", value: "#payments" },
-        { label: "Via", value: "Webhook + Email" },
-        { label: "Status", value: "sent", valueColor: "#10b981" },
-      ],
-    },
+  const nodes: IntegrationNode[] = [
+    // Top row
+    { id: "wallet", label: "Wallet", x: 340, y: 50, type: "integration", color: "#6366f1" },
+    { id: "subscriptions", label: "Subscriptions", x: 440, y: 50, type: "integration", color: "#6366f1" },
+    { id: "checkout", label: "Checkout UI", x: 660, y: 50, type: "integration", color: "#6366f1" },
+    
+    // Middle row - left
+    { id: "sdk", label: "SDK", x: 380, y: 120, type: "integration", color: "#6366f1" },
+    
+    // Middle row - center (main)
+    { id: "arcenpay", label: "ArcenPay", x: 500, y: 170, type: "main", color: "#1e293b" },
+    
+    // Middle row - right
+    { id: "events", label: "Event Destinations", x: 600, y: 120, type: "integration", color: "#6366f1" },
+    { id: "pipeline", label: "Data Pipeline", x: 640, y: 190, type: "integration", color: "#6366f1" },
+    
+    // Left icons
+    { id: "icons-left", label: "", x: 180, y: 175, type: "icon-group" },
+    
+    // Right icon
+    { id: "icon-right", label: "", x: 860, y: 190, type: "icon-group" },
+    
+    // Bottom
+    { id: "marketplace", label: "App Marketplace", x: 330, y: 190, type: "integration", color: "#6366f1", hasLink: true },
+    { id: "orchestration", label: "Orchestration", x: 480, y: 260, type: "integration", color: "#6366f1" },
   ];
 
   const connections = [
-    { from: "start", to: "verify", fromSide: "right", toSide: "left" },
-    { from: "verify", to: "process", fromSide: "right", toSide: "left" },
-    { from: "process", to: "entitlements", fromSide: "bottom", toSide: "top" },
-    { from: "entitlements", to: "notify", fromSide: "right", toSide: "left" },
+    // Top connections to main
+    { from: { x: 370, y: 80 }, to: { x: 520, y: 160 } },
+    { from: { x: 500, y: 80 }, to: { x: 540, y: 160 } },
+    { from: { x: 700, y: 80 }, to: { x: 580, y: 160 } },
+    
+    // Middle connections
+    { from: { x: 430, y: 145 }, to: { x: 500, y: 180 } },
+    { from: { x: 620, y: 145 }, to: { x: 560, y: 180 } },
+    { from: { x: 600, y: 180 }, to: { x: 640, y: 195 } },
+    
+    // Left icons to marketplace
+    { from: { x: 260, y: 200 }, to: { x: 340, y: 200 } },
+    
+    // Marketplace to main
+    { from: { x: 440, y: 200 }, to: { x: 500, y: 190 } },
+    
+    // Main to pipeline
+    { from: { x: 600, y: 200 }, to: { x: 660, y: 200 } },
+    
+    // Pipeline to right icon
+    { from: { x: 760, y: 200 }, to: { x: 840, y: 200 } },
+    
+    // Main to orchestration
+    { from: { x: 540, y: 220 }, to: { x: 520, y: 265 } },
   ];
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="relative py-28 lg:py-40 bg-[#0a0b0d] text-white overflow-hidden">
+    <section id="how-it-works" ref={sectionRef} className="relative py-28 lg:py-40 bg-[#0f172a] text-white overflow-hidden">
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="text-center mb-16 lg:mb-24">
           <h2 className="text-4xl lg:text-[3.6rem] font-display tracking-tight leading-[1.1]"
@@ -148,11 +103,11 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full" style={{ maxWidth: '1400px', minHeight: '600px' }}>
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid meet">
+        <div className="relative mx-auto" style={{ maxWidth: '1100px', minHeight: '400px' }}>
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 400" preserveAspectRatio="xMidYMid meet">
             <defs>
-              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
+              <filter id="glow-line" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -160,60 +115,28 @@ export function HowItWorksSection() {
               </filter>
             </defs>
 
-            {/* Connections */}
+            {/* Dotted connection lines */}
             <g style={{ opacity: phase >= 2 ? 1 : 0, transition: 'opacity 0.8s ease 0.3s' }}>
-              {connections.map((conn, idx) => {
-                const fromNode = nodes.find(n => n.id === conn.from);
-                const toNode = nodes.find(n => n.id === conn.to);
-                if (!fromNode || !toNode) return null;
-
-                let startX = fromNode.x + fromNode.width;
-                let startY = fromNode.y + fromNode.height / 2;
-                let endX = toNode.x;
-                let endY = toNode.y + toNode.height / 2;
-
-                if (conn.fromSide === "bottom") {
-                  startX = fromNode.x + fromNode.width / 2;
-                  startY = fromNode.y + fromNode.height;
-                }
-                if (conn.toSide === "top") {
-                  endX = toNode.x + toNode.width / 2;
-                  endY = toNode.y;
-                }
-
-                const midX = (startX + endX) / 2;
-                const midY = (startY + endY) / 2;
-                
-                const path = `M ${startX} ${startY} Q ${midX} ${startY}, ${midX} ${midY} T ${endX} ${endY}`;
-
-                return (
-                  <g key={`conn-${idx}`}>
-                    <path
-                      d={path}
-                      fill="none"
-                      stroke="#374151"
-                      strokeWidth="2"
-                      opacity="0.5"
-                    />
-                    {phase >= 3 && (
-                      <circle r="4" fill="#3b82f6" filter="url(#glow)">
-                        <animateMotion
-                          dur="3s"
-                          begin={`${idx * 0.5}s`}
-                          repeatCount="indefinite"
-                          path={path}
-                        />
-                      </circle>
-                    )}
-                  </g>
-                );
-              })}
+              {connections.map((conn, idx) => (
+                <line
+                  key={idx}
+                  x1={conn.from.x}
+                  y1={conn.from.y}
+                  x2={conn.to.x}
+                  y2={conn.to.y}
+                  stroke="#4f46e5"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                  opacity="0.4"
+                  filter="url(#glow-line)"
+                />
+              ))}
             </g>
 
             {/* Nodes */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
               {nodes.map((node, idx) => (
-                <WorkflowNode key={node.id} node={node} delay={idx * 0.15} />
+                <IntegrationNodeComponent key={node.id} node={node} delay={idx * 0.05} />
               ))}
             </g>
           </svg>
@@ -223,71 +146,82 @@ export function HowItWorksSection() {
   );
 }
 
-function WorkflowNode({ node, delay }: { node: FlowNode; delay: number }) {
-  const Icon = node.icon;
+function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; delay: number }) {
+  if (node.type === "icon-group") {
+    if (node.id === "icons-left") {
+      return (
+        <foreignObject x={node.x} y={node.y} width="90" height="50" className="pointer-events-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full rounded-lg bg-[#1e293b] border border-[#334155] p-2 flex gap-1.5 shadow-lg"
+          >
+            <div className="w-8 h-8 rounded bg-gradient-to-br from-[#ff6b35] to-[#ff4500] flex items-center justify-center">
+              <Wallet className="w-4 h-4 text-white" />
+            </div>
+            <div className="w-8 h-8 rounded bg-gradient-to-br from-[#4a90e2] to-[#357abd] flex items-center justify-center">
+              <Shield className="w-4 h-4 text-white" />
+            </div>
+            <div className="w-8 h-8 rounded bg-gradient-to-br from-[#7cb342] to-[#558b2f] flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4 text-white" />
+            </div>
+          </motion.div>
+        </foreignObject>
+      );
+    } else {
+      return (
+        <foreignObject x={node.x} y={node.y} width="35" height="35" className="pointer-events-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full rounded-lg bg-[#1e293b] border border-[#334155] flex items-center justify-center shadow-lg"
+          >
+            <FileText className="w-4 h-4 text-[#94a3b8]" />
+          </motion.div>
+        </foreignObject>
+      );
+    }
+  }
 
+  if (node.type === "main") {
+    return (
+      <foreignObject x={node.x} y={node.y} width="100" height="50" className="pointer-events-auto">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ scale: 1.05 }}
+          className="w-full h-full cursor-pointer"
+        >
+          <div className="w-full h-full rounded-lg bg-[#1e293b] border border-[#334155] shadow-lg flex items-center justify-center">
+            <span className="text-[14px] font-semibold text-white">
+              {node.label}
+            </span>
+          </div>
+        </motion.div>
+      </foreignObject>
+    );
+  }
+
+  // Regular integration nodes
+  const width = node.hasLink ? 130 : node.label.length > 12 ? 140 : 100;
   return (
-    <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
+    <foreignObject x={node.x} y={node.y} width={width} height="32" className="pointer-events-auto">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-        drag
-        dragConstraints={{ left: -30, right: 30, top: -30, bottom: 30 }}
-        dragElastic={0.1}
-        whileDrag={{ scale: 1.02, cursor: "grabbing" }}
-        className="w-full h-full cursor-grab"
+        transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ scale: 1.05, backgroundColor: "rgba(99, 102, 241, 0.25)" }}
+        className="w-full h-full cursor-pointer rounded-md bg-[#6366f1] hover:bg-[#7c3aed] transition-all duration-300 flex items-center justify-center gap-1.5 px-3 shadow-md"
       >
-        <div className="w-full h-full rounded-lg bg-[#1a1d23] border border-[#2a2d35] shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:border-[#3a3d45] transition-colors duration-300 overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#2a2d35]">
-            <div className="flex items-center gap-2.5">
-              <div 
-                className="flex items-center justify-center w-7 h-7 rounded-md"
-                style={{ backgroundColor: `${node.iconColor}20` }}
-              >
-                <Icon className="w-4 h-4" style={{ color: node.iconColor }} />
-              </div>
-              <span className="text-[13px] font-medium text-white">{node.title}</span>
-            </div>
-            <button className="text-[#6b7280] hover:text-white transition-colors">
-              <MoreHorizontal className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Properties */}
-          <div className="px-4 py-3 space-y-2">
-            {node.properties.map((prop, idx) => (
-              <div key={idx} className="flex items-center justify-between text-[11px]">
-                <div className="flex items-center gap-2">
-                  <Circle className="w-2 h-2 text-[#4b5563]" fill="currentColor" />
-                  <span className="text-[#9ca3af]">{prop.label}</span>
-                </div>
-                <span 
-                  className="font-mono"
-                  style={{ color: prop.valueColor || '#d1d5db' }}
-                >
-                  {prop.value}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Badge */}
-          {node.badge && (
-            <div className="absolute top-2 right-2">
-              <span 
-                className="text-[9px] font-semibold px-2 py-0.5 rounded"
-                style={{ 
-                  backgroundColor: `${node.badge.color}20`,
-                  color: node.badge.color 
-                }}
-              >
-                {node.badge.text}
-              </span>
-            </div>
-          )}
-        </div>
+        <span className="text-[12px] font-semibold text-white whitespace-nowrap">
+          {node.label}
+        </span>
+        {node.hasLink && (
+          <ExternalLink className="w-3 h-3 text-white opacity-70" />
+        )}
       </motion.div>
     </foreignObject>
   );

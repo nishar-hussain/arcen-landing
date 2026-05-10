@@ -96,7 +96,7 @@ export function ComparisonSection() {
                       </p>
                     </div>
                     <div className="shrink-0 border border-[rgba(0,0,255,0.3)] bg-[rgba(0,0,255,0.08)] px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[rgb(0_0_255)]">
-                      Base
+                      Arc
                     </div>
                   </div>
 
