@@ -49,7 +49,7 @@ export function HowItWorksSection() {
     // Top
     { id: "checkout", label: "Subscription UI", x: 235, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#ec4899" }, // pink
     { id: "wallets", label: "Entitlements", x: 375, y: 50, width: 120, height: 36, type: "animated-top-node", hoverColor: "#eab308" }, // yellow
-    { id: "subs", label: "Recurring Billing", x: 505, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#10b981" }, // emerald
+    { id: "subs", label: "Track Usage", x: 505, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#10b981" }, // emerald
     { id: "usage", label: "Feature Flags", x: 645, y: 50, width: 120, height: 36, type: "animated-top-node", hoverColor: "#8b5cf6" }, // violet
     { id: "agents", label: "AI Agents", x: 775, y: 50, width: 90, height: 36, type: "animated-top-node", hoverColor: "#06b6d4" }, // cyan
 
@@ -402,10 +402,10 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
   const currentVisible = sequences[phase];
 
   const boxes = [
-    { label: "L2 Rollups", x: 285, y: 420, width: 100, height: 36, center: 335, hoverColor: "#8b5cf6" }, // violet
-    { label: "Ethereum & EVM", x: 405, y: 420, width: 120, height: 36, center: 465, hoverColor: "#06b6d4" }, // cyan
-    { label: "USDC / Stablecoins", x: 545, y: 420, width: 140, height: 36, center: 615, hoverColor: "#10b981" }, // emerald
-    { label: "Fiat Payments", x: 705, y: 420, width: 110, height: 36, center: 760, hoverColor: "#eab308" }, // yellow
+    { label: "Invoices", x: 290, y: 420, width: 90, height: 36, center: 335, hoverColor: "#8b5cf6" }, // violet
+    { label: "X402", x: 430, y: 420, width: 70, height: 36, center: 465, hoverColor: "#06b6d4" }, // cyan
+    { label: "Recurring Payment", x: 540, y: 420, width: 150, height: 36, center: 615, hoverColor: "#10b981" }, // emerald
+    { label: "Billing", x: 715, y: 420, width: 90, height: 36, center: 760, hoverColor: "#eab308" }, // yellow
   ];
 
   return (
