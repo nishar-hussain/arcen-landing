@@ -54,16 +54,16 @@ export function HowItWorksSection() {
     { id: "agents", label: "AI Agents", x: 775, y: 50, width: 90, height: 36, type: "animated-top-node", hoverColor: "#06b6d4" }, // cyan
 
     // Left
-    { id: "sdk", label: "Arcen SDK", x: 300, y: 120, width: 90, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
-    { id: "app-grid", label: "", x: 130, y: 192, width: 140, height: 96, type: "app-grid" },
+    { id: "sdk", label: "Arcen SDK", x: 300, y: 130, width: 90, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
+    { id: "app-grid", label: "", x: 40, y: 210, width: 140, height: 96, type: "app-grid" },
 
     // Center
     { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main", hoverColor: "#a855f7" }, // purple
 
     // Right
-    { id: "events", label: "Webhooks & APIs", x: 690, y: 120, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
-    { id: "pipeline", label: "dApp Ecosystem", x: 810, y: 222, width: 140, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
-    { id: "snowflake", label: "", x: 1060, y: 222, width: 36, height: 36, type: "snowflake" },
+    { id: "events", label: "Webhooks & APIs", x: 690, y: 130, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
+    { id: "pipeline", label: "dApp Ecosystem", x: 810, y: 240, width: 140, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
+    { id: "snowflake", label: "", x: 1020, y: 240, width: 36, height: 36, type: "snowflake" },
 
     // Bottom
     { id: "settlement", label: "On-Chain Settlement", x: 470, y: 340, width: 160, height: 36, type: "integration", hoverColor: "#ef4444" }, // red
@@ -72,19 +72,19 @@ export function HowItWorksSection() {
 
   const connectionPaths = [
     // --- Vertical Drops from Top Container ---
-    "M 345 96 L 345 120", // Top to SDK
-    "M 760 96 L 760 120", // Top to Event Destinations
-    
-    // --- Left Side T-Junction (Perfect rounded merge) ---
-    "M 270 240 L 345 240", // App Grid to Junction
-    "M 345 156 L 345 230 Q 345 240 355 240 L 480 240", // SDK curving into ArcenPay
+    "M 345 96 L 345 130", // Top to SDK
+    "M 760 96 L 760 130", // Top to Webhooks
 
-    // --- Right Side T-Junction (Perfect rounded merge) ---
-    "M 810 240 L 760 240", // Pipeline to Junction
-    "M 760 156 L 760 230 Q 760 240 750 240 L 620 240", // Events curving into ArcenPay
+    // --- Left Side Connections to ArcenPay ---
+    "M 180 258 L 480 258", // App Grid straight to ArcenPay
+    "M 345 166 L 345 210 Q 345 220 355 220 L 480 220", // SDK drops and curves into top-left of ArcenPay
+
+    // --- Right Side Connections to ArcenPay ---
+    "M 810 258 L 620 258", // Pipeline straight to ArcenPay
+    "M 760 166 L 760 210 Q 760 220 750 220 L 620 220", // Webhooks drops and curves into top-right of ArcenPay
 
     // --- Outermost Connections ---
-    "M 950 240 L 1060 240", // Data Pipeline to Snowflake
+    "M 1020 258 L 950 258", // Snowflake to Pipeline
 
     // --- Center to Bottom ---
     "M 550 280 L 550 340", // ArcenPay to Settlement
