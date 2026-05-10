@@ -47,43 +47,42 @@ export function HowItWorksSection() {
     { id: "agents", label: "Agent Workflows", x: 745, y: 50, width: 130, height: 36, type: "animated-top-node" },
 
     // Left
-    { id: "sdk", label: "SDK", x: 385, y: 120, width: 70, height: 36, type: "integration" },
-    { id: "ecosystem", label: "Web3 Ecosystem", x: 260, y: 222, width: 150, height: 36, type: "integration", hasLink: true },
-    { id: "app-grid", label: "", x: 100, y: 185, width: 130, height: 110, type: "app-grid" },
+    { id: "sdk", label: "SDK", x: 390, y: 120, width: 80, height: 36, type: "integration" },
+    { id: "web3", label: "Web3 Ecosystem", x: 220, y: 222, width: 160, height: 36, type: "integration", hasLink: true },
+    { id: "app-grid", label: "", x: 70, y: 190, width: 100, height: 100, type: "app-grid" },
 
     // Center
-    { id: "arcenpay", label: "ArcenPay", x: 500, y: 170, width: 100, height: 100, type: "main" },
+    { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main" },
 
     // Right
-    { id: "events", label: "Event Destinations", x: 735, y: 120, width: 150, height: 36, type: "integration" },
-    { id: "pipeline", label: "Data Pipeline", x: 680, y: 222, width: 110, height: 36, type: "integration" },
-    { id: "snowflake", label: "", x: 840, y: 220, width: 40, height: 40, type: "snowflake" },
+    { id: "events", label: "Event Destinations", x: 600, y: 120, width: 140, height: 36, type: "integration" },
+    { id: "pipeline", label: "Data Pipeline", x: 720, y: 222, width: 120, height: 36, type: "integration" },
+    { id: "snowflake", label: "", x: 880, y: 222, width: 36, height: 36, type: "snowflake" },
 
     // Bottom
-    { id: "settlement", label: "Settlement Engine", x: 480, y: 320, width: 140, height: 36, type: "integration" },
+    { id: "settlement", label: "Settlement Engine", x: 480, y: 340, width: 140, height: 36, type: "integration" },
     { id: "animated-bottom", label: "", x: 0, y: 0, width: 0, height: 0, type: "animated-bottom-row" },
   ];
 
   const connectionPaths = [
-    // Container to ArcenPay
-    "M 550 102 L 550 170",
+    // --- Vertical Drops from Top Container ---
+    "M 430 102 L 430 120", // Top to SDK
+    "M 670 102 L 670 120", // Top to Event Destinations
+    
+    // --- Left Side T-Junction (Perfect rounded merge) ---
+    "M 380 240 L 430 240", // Web3 to Junction
+    "M 430 156 L 430 230 Q 430 240 440 240 L 480 240", // SDK curving into ArcenPay
 
-    // Top nodes to SDK / Events
-    "M 420 86 L 420 120", // Wallets to SDK
-    "M 810 86 L 810 120", // Agents to Event Destinations
+    // --- Right Side T-Junction (Perfect rounded merge) ---
+    "M 720 240 L 670 240", // Pipeline to Junction
+    "M 670 156 L 670 230 Q 670 240 660 240 L 620 240", // Events curving into ArcenPay
 
-    // Left nodes
-    "M 420 156 L 420 200 L 500 200", // SDK to ArcenPay
-    "M 410 240 L 500 240", // Ecosystem to ArcenPay
-    "M 230 240 L 260 240", // Grid to Ecosystem
+    // --- Outermost Connections ---
+    "M 170 240 L 220 240", // App Grid to Web3 Ecosystem
+    "M 840 240 L 880 240", // Data Pipeline to Snowflake
 
-    // Right nodes
-    "M 810 156 L 810 200 L 600 200", // Events to ArcenPay
-    "M 680 240 L 600 240", // Pipeline to ArcenPay
-    "M 790 240 L 840 240", // Pipeline to Snowflake
-
-    // Bottom nodes
-    "M 550 250 L 550 320", // Center down to Settlement
+    // --- Center to Bottom ---
+    "M 550 280 L 550 340", // ArcenPay to Settlement
   ];
 
   return (
@@ -128,7 +127,7 @@ export function HowItWorksSection() {
                   key={idx}
                   d={path}
                   fill="none"
-                  stroke="#4f46e5"
+                  stroke="rgb(0, 0, 255)"
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                   opacity="0.6"
@@ -243,7 +242,7 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
           whileHover={{ scale: 1.05 }}
           className="w-full h-full cursor-pointer"
         >
-          <div className="w-full h-full rounded-2xl bg-gradient-to-b from-[#5c55d9] to-[#3f38b5] shadow-[0_0_30px_rgba(79,70,229,0.4)] flex items-center justify-center border border-[#6b64e6]/50">
+          <div className="w-full h-full rounded-2xl bg-[#0000ff] shadow-[0_0_30px_rgba(0,0,255,0.4)] flex items-center justify-center border border-white/20">
             <span className="text-[17px] font-bold text-white tracking-wide">
               {node.label}
             </span>
@@ -268,8 +267,9 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-        whileHover={{ scale: 1.05, backgroundColor: "rgba(79, 70, 229, 0.9)" }}
-        className="w-full h-full cursor-pointer rounded-md bg-[#3730a3] border border-[#4f46e5]/30 transition-all duration-300 flex items-center justify-center gap-1.5 px-3 shadow-md"
+        whileHover={{ scale: 1.05, backgroundColor: "rgba(0, 0, 255, 0.9)" }}
+        style={{ backgroundColor: "rgb(0, 0, 255)" }}
+        className="w-full h-full cursor-pointer rounded-md border border-white/20 transition-all duration-300 flex items-center justify-center gap-1.5 px-3 shadow-md"
       >
         <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
           {node.label}
@@ -347,22 +347,31 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
   const currentVisible = sequences[phase];
 
   const boxes = [
-    { label: "App Chains", x: 320, y: 400, width: 100, height: 36, center: 370 },
-    { label: "EVM Chains", x: 440, y: 400, width: 100, height: 36, center: 490 },
-    { label: "Stablecoins", x: 560, y: 400, width: 100, height: 36, center: 610 },
-    { label: "Fiat Onramps", x: 680, y: 400, width: 100, height: 36, center: 730 },
+    { label: "App Chains", x: 320, y: 420, width: 100, height: 36, center: 370 },
+    { label: "EVM Chains", x: 440, y: 420, width: 100, height: 36, center: 490 },
+    { label: "Stablecoins", x: 560, y: 420, width: 100, height: 36, center: 610 },
+    { label: "Fiat Onramps", x: 680, y: 420, width: 100, height: 36, center: 730 },
   ];
 
   return (
     <>
       {boxes.map((box, idx) => {
         const isFilled = currentVisible.includes(idx);
-        const pathData = `M 550 356 L 550 376 L ${box.center} 376 L ${box.center} 400`;
+        const isLeft = box.center < 550;
+        const offset = isLeft ? 10 : -10;
+        
+        let pathData = "";
+        if (box.center === 550) {
+           pathData = `M 550 376 L 550 420`;
+        } else {
+           // Double rounded pipe just like Stripe!
+           pathData = `M 550 376 L 550 386 Q 550 396 ${550 - offset} 396 L ${box.center + offset} 396 Q ${box.center} 396 ${box.center} 406 L ${box.center} 420`;
+        }
         
         return (
           <g key={`bottom-group-${idx}`}>
             {/* Background faint path always visible */}
-            <path d={pathData} fill="none" stroke="#4f46e5" strokeWidth="2" strokeDasharray="4 4" className="opacity-30" />
+            <path d={pathData} fill="none" stroke="rgb(0, 0, 255)" strokeWidth="2" strokeDasharray="4 4" className="opacity-30" />
             
             {/* Animated bright path synced with box */}
             <AnimatePresence>
@@ -370,14 +379,14 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
                 <motion.path
                   d={pathData}
                   fill="none"
-                  stroke="#6366f1"
+                  stroke="rgb(0, 0, 255)"
                   strokeWidth="2"
                   strokeDasharray="4 4"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
                   exit={{ pathLength: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
-                  style={{ filter: "drop-shadow(0 0 4px rgba(99,102,241,0.5))" }}
+                  style={{ filter: "drop-shadow(0 0 4px rgba(0,0,255,0.5))" }}
                 />
               )}
             </AnimatePresence>
@@ -392,7 +401,7 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.4 }}
-                      className="absolute inset-0 w-full h-full bg-[#3730a3] border border-[#4f46e5]/30 flex items-center justify-center px-2 shadow-md rounded-md"
+                      className="absolute inset-0 w-full h-full bg-[rgb(0,0,255)] border border-white/20 flex items-center justify-center px-2 shadow-md rounded-md"
                     >
                       <span className="text-[12px] font-medium text-[#e2e8f0] whitespace-nowrap">
                         {box.label}
@@ -405,7 +414,7 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.4 }}
-                      className="absolute inset-0 w-full h-full border border-dashed border-[#4f46e5]/40 rounded-md"
+                      className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50 rounded-md"
                     />
                   )}
                 </AnimatePresence>
@@ -455,7 +464,7 @@ function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 w-full h-full bg-[#3730a3] border border-[#4f46e5]/30 flex items-center justify-center px-3 shadow-md"
+              className="absolute inset-0 w-full h-full bg-[rgb(0,0,255)] border border-white/20 flex items-center justify-center px-3 shadow-md"
             >
               <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
                 {node.label}
@@ -468,7 +477,7 @@ function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="absolute inset-0 w-full h-full border border-dashed border-[#4f46e5]/40"
+              className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50"
             />
           )}
         </AnimatePresence>
