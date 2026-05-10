@@ -15,7 +15,14 @@ interface IntegrationNode {
   width?: number;
   height?: number;
   hasLink?: boolean;
+  hoverColor?: string;
 }
+
+const RANDOM_COLORS = [
+  "#ec4899", "#eab308", "#10b981", "#8b5cf6", 
+  "#06b6d4", "#f97316", "#3b82f6", "#a855f7", 
+  "#f43f5e", "#14b8a6", "#ef4444"
+];
 
 export function HowItWorksSection() {
   const [phase, setPhase] = useState(0);
@@ -40,27 +47,27 @@ export function HowItWorksSection() {
     { id: "top-container", label: "", x: 215, y: 34, width: 670, height: 68, type: "container" },
 
     // Top
-    { id: "checkout", label: "Checkout UI", x: 235, y: 50, width: 110, height: 36, type: "animated-top-node" },
-    { id: "wallets", label: "Wallets", x: 380, y: 50, width: 80, height: 36, type: "animated-top-node" },
-    { id: "subs", label: "Subscriptions", x: 495, y: 50, width: 110, height: 36, type: "animated-top-node" },
-    { id: "usage", label: "Usage Data", x: 630, y: 50, width: 100, height: 36, type: "animated-top-node" },
-    { id: "agents", label: "Agent Workflows", x: 745, y: 50, width: 130, height: 36, type: "animated-top-node" },
+    { id: "checkout", label: "Checkout UI", x: 235, y: 50, width: 110, height: 36, type: "animated-top-node", hoverColor: "#ec4899" }, // pink
+    { id: "wallets", label: "Wallets", x: 380, y: 50, width: 80, height: 36, type: "animated-top-node", hoverColor: "#eab308" }, // yellow
+    { id: "subs", label: "Subscriptions", x: 495, y: 50, width: 110, height: 36, type: "animated-top-node", hoverColor: "#10b981" }, // emerald
+    { id: "usage", label: "Usage Data", x: 630, y: 50, width: 100, height: 36, type: "animated-top-node", hoverColor: "#8b5cf6" }, // violet
+    { id: "agents", label: "Agent Workflows", x: 745, y: 50, width: 130, height: 36, type: "animated-top-node", hoverColor: "#06b6d4" }, // cyan
 
     // Left
-    { id: "sdk", label: "SDK", x: 390, y: 120, width: 80, height: 36, type: "integration" },
-    { id: "web3", label: "Web3 Ecosystem", x: 220, y: 222, width: 160, height: 36, type: "integration", hasLink: true },
+    { id: "sdk", label: "SDK", x: 390, y: 120, width: 80, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
+    { id: "web3", label: "Web3 Ecosystem", x: 220, y: 222, width: 160, height: 36, type: "integration", hasLink: true, hoverColor: "#3b82f6" }, // light blue
     { id: "app-grid", label: "", x: 70, y: 190, width: 100, height: 100, type: "app-grid" },
 
     // Center
-    { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main" },
+    { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main", hoverColor: "#a855f7" }, // purple
 
     // Right
-    { id: "events", label: "Event Destinations", x: 600, y: 120, width: 140, height: 36, type: "integration" },
-    { id: "pipeline", label: "Data Pipeline", x: 720, y: 222, width: 120, height: 36, type: "integration" },
+    { id: "events", label: "Event Destinations", x: 600, y: 120, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
+    { id: "pipeline", label: "Data Pipeline", x: 720, y: 222, width: 120, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
     { id: "snowflake", label: "", x: 880, y: 222, width: 36, height: 36, type: "snowflake" },
 
     // Bottom
-    { id: "settlement", label: "Settlement Engine", x: 480, y: 340, width: 140, height: 36, type: "integration" },
+    { id: "settlement", label: "Settlement Engine", x: 480, y: 340, width: 140, height: 36, type: "integration", hoverColor: "#ef4444" }, // red
     { id: "animated-bottom", label: "", x: 0, y: 0, width: 0, height: 0, type: "animated-bottom-row" },
   ];
 
@@ -150,6 +157,9 @@ export function HowItWorksSection() {
 }
 
 function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; delay: number }) {
+  const [hoverColor, setHoverColor] = useState(node.hoverColor || "#a855f7");
+  const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
+
   if (node.type === "container") {
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-none">
@@ -237,16 +247,19 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] } }}
           className="w-full h-full cursor-pointer"
         >
-          <div className="w-full h-full rounded-2xl bg-[#0000ff] shadow-[0_0_30px_rgba(0,0,255,0.4)] flex items-center justify-center border border-white/20">
+          <motion.div 
+            onHoverStart={handleHover}
+            whileHover={{ backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.15 }}
+            className="w-full h-full rounded-2xl bg-[#0000ff] shadow-[0_0_30px_rgba(0,0,255,0.4)] flex items-center justify-center border border-white/20 transition-colors duration-150"
+          >
             <span className="text-[17px] font-bold text-white tracking-wide">
               {node.label}
             </span>
-          </div>
+          </motion.div>
         </motion.div>
       </foreignObject>
     );
@@ -265,11 +278,12 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
     <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-        whileHover={{ scale: 1.05, backgroundColor: "rgba(0, 0, 255, 0.9)" }}
+        animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] } }}
+        onHoverStart={handleHover}
+        whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+        transition={{ duration: 0.15 }}
         style={{ backgroundColor: "rgb(0, 0, 255)" }}
-        className="w-full h-full cursor-pointer rounded-md border border-white/20 transition-all duration-300 flex items-center justify-center gap-1.5 px-3 shadow-md"
+        className="w-full h-full cursor-pointer rounded-md border border-white/20 transition-all duration-150 flex items-center justify-center gap-1.5 px-3 shadow-md"
       >
         <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
           {node.label}
@@ -347,10 +361,10 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
   const currentVisible = sequences[phase];
 
   const boxes = [
-    { label: "App Chains", x: 320, y: 420, width: 100, height: 36, center: 370 },
-    { label: "EVM Chains", x: 440, y: 420, width: 100, height: 36, center: 490 },
-    { label: "Stablecoins", x: 560, y: 420, width: 100, height: 36, center: 610 },
-    { label: "Fiat Onramps", x: 680, y: 420, width: 100, height: 36, center: 730 },
+    { label: "App Chains", x: 320, y: 420, width: 100, height: 36, center: 370, hoverColor: "#8b5cf6" }, // violet
+    { label: "EVM Chains", x: 440, y: 420, width: 100, height: 36, center: 490, hoverColor: "#06b6d4" }, // cyan
+    { label: "Stablecoins", x: 560, y: 420, width: 100, height: 36, center: 610, hoverColor: "#10b981" }, // emerald
+    { label: "Fiat Onramps", x: 680, y: 420, width: 100, height: 36, center: 730, hoverColor: "#eab308" }, // yellow
   ];
 
   return (
@@ -391,35 +405,7 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
               )}
             </AnimatePresence>
             
-            <foreignObject x={box.x} y={box.y} width={box.width} height={box.height} className="pointer-events-auto">
-              <div className="relative w-full h-full overflow-hidden rounded-md">
-                <AnimatePresence mode="wait">
-                  {isFilled ? (
-                    <motion.div
-                      key="filled"
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.4 }}
-                      className="absolute inset-0 w-full h-full bg-[rgb(0,0,255)] border border-white/20 flex items-center justify-center px-2 shadow-md rounded-md"
-                    >
-                      <span className="text-[12px] font-medium text-[#e2e8f0] whitespace-nowrap">
-                        {box.label}
-                      </span>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="empty"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4 }}
-                      className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50 rounded-md"
-                    />
-                  )}
-                </AnimatePresence>
-              </div>
-            </foreignObject>
+            <AnimatedBottomBox box={box} isFilled={isFilled} />
           </g>
         );
       })}
@@ -427,9 +413,52 @@ function AnimatedBottomRow({ delay }: { delay: number }) {
   );
 }
 
+function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
+  const [hoverColor, setHoverColor] = useState(box.hoverColor || "#a855f7");
+  const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
+
+  return (
+    <foreignObject x={box.x} y={box.y} width={box.width} height={box.height} className="pointer-events-auto">
+      <div className="relative w-full h-full overflow-hidden rounded-md">
+        <AnimatePresence mode="wait">
+          {isFilled ? (
+            <motion.div
+              key="filled"
+              onHoverStart={handleHover}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1, transition: { duration: 0.4 } }}
+              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.4 } }}
+              whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.15 }}
+              style={{ backgroundColor: "rgb(0, 0, 255)" }}
+              className="absolute inset-0 w-full h-full border border-white/20 flex items-center justify-center px-2 shadow-md rounded-md cursor-pointer transition-colors duration-150"
+            >
+              <span className="text-[12px] font-medium text-[#e2e8f0] whitespace-nowrap">
+                {box.label}
+              </span>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50 rounded-md"
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    </foreignObject>
+  );
+}
+
 function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number }) {
-  // Randomly start some empty and some filled
+  const [index, setIndex] = useState(0);
+  const [hoverColor, setHoverColor] = useState(node.hoverColor || "#a855f7");
   const [isFilled, setIsFilled] = useState(() => Math.random() > 0.4);
+
+  const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
@@ -460,11 +489,14 @@ function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number
           {isFilled ? (
             <motion.div
               key="filled"
+              onHoverStart={handleHover}
               initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 w-full h-full bg-[rgb(0,0,255)] border border-white/20 flex items-center justify-center px-3 shadow-md"
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -15, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
+              whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.15 }}
+              style={{ backgroundColor: "rgb(0, 0, 255)" }}
+              className="absolute inset-0 w-full h-full border border-white/20 flex items-center justify-center px-3 shadow-md rounded-md cursor-pointer transition-colors duration-150"
             >
               <span className="text-[13px] font-medium text-[#e2e8f0] whitespace-nowrap">
                 {node.label}
