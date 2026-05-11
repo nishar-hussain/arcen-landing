@@ -221,4 +221,35 @@
   @keyframes hiw-float2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes hiw-float3 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   @keyframes hiw-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+
+  /* ─── Hero CSS animations (play on first paint, no JS needed) ─────────────
+     These replace the JS isVisible state that was causing 3,380ms LCP delay.
+     Each element animates in immediately using CSS, so the LCP <h1> is
+     visible before React hydrates. */
+
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes hero-fade-up-slow {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-hero-eyebrow {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* h1 — the LCP element — zero delay so it paints ASAP */
+  .animate-hero-heading {
+    animation: hero-fade-up-slow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-hero-description {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+  .animate-hero-cta {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  .animate-hero-stats {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  }
 }

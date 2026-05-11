@@ -62,7 +62,10 @@ export function Navigation() {
               <Image
                 src={logo}
                 alt="ArcenPay Logo"
-                className={`transition-all duration-500 ${isScrolled ? "h-6 w-auto" : "h-8 w-auto"}`}
+                width={123}
+                height={32}
+                sizes="(max-width: 768px) 90px, 123px"
+                className={`transition-all duration-500 object-contain ${isScrolled ? "h-6 w-auto" : "h-8 w-auto"}`}
                 priority
               />
             </a>

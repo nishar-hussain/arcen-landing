@@ -8,12 +8,8 @@ import { AnimatedSphere } from "./animated-sphere";
 const words = ["subscribe", "gate", "settle", "prove"];
 
 export function HeroSection() {
-  const [isVisible, setIsVisible] = useState(false);
+  // Only word-cycling needs JS — the visible headline uses CSS animations
   const [wordIndex, setWordIndex] = useState(0);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -56,38 +52,27 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        {/* Eyebrow */}
-        <div
-          className={`mb-8 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-        >
+        {/* Eyebrow — CSS animated, no JS needed */}
+        <div className="mb-8 animate-hero-eyebrow">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground">
             <span className="w-8 h-px bg-foreground/30" />
             The protocol for on-chain payments
           </span>
         </div>
 
-        {/* Main headline */}
+        {/* Main headline — CSS animated so LCP element is visible immediately */}
         <div className="mb-12">
-          <h1
-            className={`text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-          >
+          <h1 className="text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight animate-hero-heading">
             <span className="block">The protocol</span>
             <span className="block">
               to{" "}
               <span className="relative inline-block">
-                <span
-                  key={wordIndex}
-                  className="inline-flex"
-                >
+                <span key={wordIndex} className="inline-flex">
                   {words[wordIndex].split("").map((char, i) => (
                     <span
                       key={`${wordIndex}-${i}`}
                       className="inline-block animate-char-in"
-                      style={{
-                        animationDelay: `${i * 50}ms`,
-                      }}
+                      style={{ animationDelay: `${i * 50}ms` }}
                     >
                       {char}
                     </span>
@@ -101,19 +86,13 @@ export function HeroSection() {
 
         {/* Description */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
-          <p
-            className={`text-xl lg:text-2xl text-[lab(75_-1.67_4.32)] sm:text-muted-foreground leading-relaxed max-w-xl transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-          >
+          <p className="text-xl lg:text-2xl text-[lab(75_-1.67_4.32)] sm:text-muted-foreground leading-relaxed max-w-xl animate-hero-description">
             ArcenPay gives wallet-native products a premium, non-custodial billing
             stack for subscriptions, usage-based payments, and agent commerce.
           </p>
 
           {/* CTAs */}
-          <div
-            className={`flex flex-col sm:flex-row items-start gap-4 transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-          >
+          <div className="flex flex-col sm:flex-row items-start gap-4 animate-hero-cta">
             <Button
               asChild
               size="lg"
@@ -137,11 +116,8 @@ export function HeroSection() {
 
       </div>
 
-      {/* Stats marquee - full width outside container */}
-      <div
-        className={`absolute bottom-8 lg:bottom-10 left-0 right-0 transition-all duration-700 delay-500 ${isVisible ? "opacity-100" : "opacity-0"
-          }`}
-      >
+      {/* Stats marquee */}
+      <div className="absolute bottom-8 lg:bottom-10 left-0 right-0 animate-hero-stats">
         <div className="flex gap-16 marquee whitespace-nowrap">
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex gap-16">
