@@ -57,7 +57,7 @@ export function HowItWorksSection() {
 
     // Left
     { id: "sdk", label: "Arcen SDK", x: 300, y: 130, width: 90, height: 36, type: "integration", hoverColor: "#f97316" }, // orange
-    { id: "app-grid", label: "", x: 40, y: 210, width: 140, height: 96, type: "app-grid" },
+    { id: "app-grid", label: "", x: 40, y: 200, width: 180, height: 120, type: "app-grid" },
 
     // Center
     { id: "arcenpay", label: "ArcenPay", x: 480, y: 200, width: 140, height: 80, type: "main", hoverColor: "#a855f7" }, // purple
@@ -65,7 +65,7 @@ export function HowItWorksSection() {
     // Right
     { id: "events", label: "Webhooks & APIs", x: 690, y: 130, width: 140, height: 36, type: "integration", hoverColor: "#f43f5e" }, // rose
     { id: "pipeline", label: "dApp Ecosystem", x: 810, y: 240, width: 140, height: 36, type: "integration", hoverColor: "#14b8a6" }, // teal
-    { id: "snowflake", label: "", x: 1020, y: 240, width: 36, height: 36, type: "snowflake" },
+    { id: "snowflake", label: "", x: 1010, y: 230, width: 60, height: 60, type: "snowflake" },
 
     // Bottom
     { id: "settlement", label: "On-Chain Settlement", x: 470, y: 340, width: 160, height: 36, type: "integration", hoverColor: "#ef4444" }, // red
@@ -193,12 +193,12 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
 
   if (node.type === "app-grid") {
     const gridItems = [
-      <div key="arc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkArc variant="background" size={32} /></div>,
-      <div key="usdc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDC variant="branded" size={36} /></div>,
-      <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={36} /></div>,
-      <div key="bot" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><Bot className="w-7 h-7 text-emerald-400" /></div>,
-      <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={36} /></div>,
-      <div key="uni" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUNI variant="branded" size={36} /></div>,
+      <div key="arc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkArc variant="background" size={60} /></div>,
+      <div key="usdc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDC variant="branded" size={64} /></div>,
+      <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={64} /></div>,
+      <div key="bot" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><Bot className="w-16 h-16 text-emerald-400" /></div>,
+      <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={64} /></div>,
+      <div key="uni" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUNI variant="branded" size={64} /></div>,
     ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
