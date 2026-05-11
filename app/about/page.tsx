@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
 import { ArrowRight } from "lucide-react";
 import { Navigation } from "@/components/landing/navigation";
 import { FooterSection } from "@/components/landing/footer-section";
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'ArcenPay is infrastructure for on-chain payments. We help teams verify payment intent, automate recurring billing, support AI agent transactions, and connect access logic directly to settlement.',
+  alternates: { canonical: '/about' },
+  openGraph: { url: '/about' },
+};
 
 const platformPillars = [
   {

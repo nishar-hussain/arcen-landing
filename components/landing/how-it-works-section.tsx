@@ -26,21 +26,23 @@ const RANDOM_COLORS = [
 
 export function HowItWorksSection() {
   const [phase, setPhase] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
-      ([e]) => { 
-        if (e.isIntersecting) { 
-          setPhase(1); 
-          setTimeout(() => setPhase(2), 600); 
+      ([e]) => {
+        setIsVisible(e.isIntersecting);
+        if (e.isIntersecting && phase === 0) {
+          setPhase(1);
+          setTimeout(() => setPhase(2), 600);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
     if (sectionRef.current) obs.observe(sectionRef.current);
     return () => obs.disconnect();
-  }, []);
+  }, [phase]);
 
   const nodes: IntegrationNode[] = [
     // Top container
@@ -111,7 +113,7 @@ export function HowItWorksSection() {
             {/* Background containers */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
               {nodes.filter(n => n.type === "container").map((node, idx) => (
-                <IntegrationNodeComponent key={node.id} node={node} delay={0} />
+                <IntegrationNodeComponent key={node.id} node={node} delay={0} isVisible={isVisible} />
               ))}
             </g>
 
@@ -134,7 +136,7 @@ export function HowItWorksSection() {
             {/* Nodes */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
               {nodes.filter(n => n.type !== "container").map((node, idx) => (
-                <IntegrationNodeComponent key={node.id} node={node} delay={idx * 0.05} />
+                <IntegrationNodeComponent key={node.id} node={node} delay={idx * 0.05} isVisible={isVisible} />
               ))}
             </g>
           </svg>
@@ -144,7 +146,7 @@ export function HowItWorksSection() {
   );
 }
 
-function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; delay: number }) {
+function IntegrationNodeComponent({ node, delay, isVisible }: { node: IntegrationNode; delay: number; isVisible: boolean }) {
   const [hoverColor, setHoverColor] = useState(node.hoverColor || "#a855f7");
   const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
 
@@ -162,6 +164,14 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   }
 
   if (node.type === "app-grid") {
+    const gridItems = [
+      <div key="arc" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
+      <div key="usdc" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
+      <div key="mm" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
+      <div key="bot" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
+      <div key="usdt" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
+      <div key="uni" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>,
+    ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
         <motion.div
@@ -170,54 +180,9 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
           transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
           className="w-full h-full rounded-lg bg-[#0f1423] border border-[#232b42] p-2 grid grid-cols-3 gap-2 shadow-xl"
         >
-          <AnimatedGridCell startIndex={0} sequenceDelay={0} cycleDuration={6000} items={[
-            <div key="arc1" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot1" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni1" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
-          <AnimatedGridCell startIndex={1} sequenceDelay={500} cycleDuration={6000} items={[
-            <div key="arc2" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot2" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni2" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
-          <AnimatedGridCell startIndex={2} sequenceDelay={1000} cycleDuration={6000} items={[
-            <div key="arc3" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot3" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni3" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
-          <AnimatedGridCell startIndex={3} sequenceDelay={1500} cycleDuration={6000} items={[
-            <div key="arc4" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot4" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni4" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
-          <AnimatedGridCell startIndex={4} sequenceDelay={2000} cycleDuration={6000} items={[
-            <div key="arc5" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot5" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni5" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
-          <AnimatedGridCell startIndex={5} sequenceDelay={2500} cycleDuration={6000} items={[
-            <div key="arc6" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-            <div key="usdc6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-            <div key="mm6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-            <div key="bot6" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-            <div key="usdt6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-            <div key="uni6" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>
-          ]} />
+          {[0,1,2,3,4,5].map(i => (
+            <AnimatedGridCell key={i} startIndex={i % gridItems.length} sequenceDelay={i * 500} cycleDuration={6000} items={gridItems} isVisible={isVisible} />
+          ))}
         </motion.div>
       </foreignObject>
     );
@@ -226,8 +191,9 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   if (node.type === "snowflake") {
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
-        <AnimatedGridCell 
-          startIndex={0} 
+        <AnimatedGridCell
+          startIndex={0}
+          isVisible={isVisible}
           items={[
             <div key="ape1" className="w-full h-full bg-black rounded-lg border border-[#334155]/50 shadow-md">
               <img src="/ape1.png" alt="Ape 1" className="w-full h-full object-cover rounded-lg" />
@@ -281,11 +247,11 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   }
 
   if (node.type === "animated-top-node") {
-    return <AnimatedTopNode node={node} delay={delay} />;
+    return <AnimatedTopNode node={node} delay={delay} isVisible={isVisible} />;
   }
 
   if (node.type === "animated-bottom-row") {
-    return <AnimatedBottomRow delay={delay} />;
+    return <AnimatedBottomRow delay={delay} isVisible={isVisible} />;
   }
 
   // Regular integration nodes
@@ -311,41 +277,38 @@ function IntegrationNodeComponent({ node, delay }: { node: IntegrationNode; dela
   );
 }
 
-function AnimatedGridCell({ items, startIndex, sequenceDelay, cycleDuration }: { items: React.ReactNode[], startIndex: number, sequenceDelay?: number, cycleDuration?: number }) {
+function AnimatedGridCell({ items, startIndex, sequenceDelay, cycleDuration, isVisible }: { items: React.ReactNode[], startIndex: number, sequenceDelay?: number, cycleDuration?: number, isVisible: boolean }) {
   const [index, setIndex] = useState(startIndex);
 
   useEffect(() => {
+    // Pause all timers when section is off-screen
+    if (!isVisible) return;
+
     let timeout: NodeJS.Timeout;
     let cycleInterval: NodeJS.Timeout;
 
     if (sequenceDelay !== undefined && cycleDuration !== undefined) {
-      // Coordinated sequence mode
       const scheduleCycle = () => {
         timeout = setTimeout(() => {
           setIndex((prev) => (prev + 1) % items.length);
         }, sequenceDelay);
       };
-      
-      scheduleCycle(); // First cycle
+      scheduleCycle();
       cycleInterval = setInterval(scheduleCycle, cycleDuration);
-      
       return () => {
         clearTimeout(timeout);
         clearInterval(cycleInterval);
       };
     }
 
-    // Original random mode
     const scheduleNextFlip = () => {
-      // Pick a random delay between 1.5s and 5.5s for the next flip
       const nextDelay = 1500 + Math.random() * 4000;
       timeout = setTimeout(() => {
         setIndex((prev) => (prev + 1) % items.length);
-        scheduleNextFlip(); // recursively schedule the next one
+        scheduleNextFlip();
       }, nextDelay);
     };
 
-    // Start each cell off with a slightly different random initial delay
     const initialDelay = 500 + Math.random() * 2000;
     const initialTimeout = setTimeout(scheduleNextFlip, initialDelay);
 
@@ -353,7 +316,7 @@ function AnimatedGridCell({ items, startIndex, sequenceDelay, cycleDuration }: {
       clearTimeout(timeout);
       clearTimeout(initialTimeout);
     };
-  }, [items.length, sequenceDelay, cycleDuration]);
+  }, [items.length, sequenceDelay, cycleDuration, isVisible]);
 
   return (
     <div className="relative w-full h-full" style={{ perspective: "1000px" }}>
@@ -381,16 +344,16 @@ function AnimatedGridCell({ items, startIndex, sequenceDelay, cycleDuration }: {
   );
 }
 
-function AnimatedBottomRow({ delay }: { delay: number }) {
+function AnimatedBottomRow({ delay, isVisible }: { delay: number; isVisible: boolean }) {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    // 4 phases: 0=none, 1=middle two, 2=left three, 3=all four
+    if (!isVisible) return; // pause when off-screen
     const interval = setInterval(() => {
       setPhase(p => (p + 1) % 4);
-    }, 2500); // Switch every 2.5s
+    }, 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [isVisible]);
 
   const sequences = [
     [],              // Phase 0: []
@@ -494,29 +457,26 @@ function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
   );
 }
 
-function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number }) {
-  const [index, setIndex] = useState(0);
+function AnimatedTopNode({ node, delay, isVisible }: { node: IntegrationNode; delay: number; isVisible: boolean }) {
   const [hoverColor, setHoverColor] = useState(node.hoverColor || "#a855f7");
-  const [isFilled, setIsFilled] = useState(true); // Stable initial value for SSR
+  const [isFilled, setIsFilled] = useState(true);
 
   const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
 
   useEffect(() => {
+    if (!isVisible) return; // pause when off-screen
     let timeout: NodeJS.Timeout;
-    
-    // Randomize initial state after hydration
+
     setIsFilled(Math.random() > 0.4);
 
     const scheduleNextToggle = () => {
-      // Pick a random delay between 2s and 6s
       const nextDelay = 2000 + Math.random() * 4000;
       timeout = setTimeout(() => {
         setIsFilled(prev => !prev);
-        scheduleNextToggle(); // recursively schedule the next one
+        scheduleNextToggle();
       }, nextDelay);
     };
 
-    // Initial random delay before first toggle
     const initialDelay = delay * 1000 + Math.random() * 2000;
     const initialTimeout = setTimeout(scheduleNextToggle, initialDelay);
 
@@ -524,7 +484,7 @@ function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number
       clearTimeout(timeout);
       clearTimeout(initialTimeout);
     };
-  }, [delay]);
+  }, [delay, isVisible]);
 
   return (
     <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">

@@ -1,6 +1,16 @@
+import type { Metadata } from 'next';
 import { Navigation } from "@/components/landing/navigation";
 import { FooterSection } from "@/components/landing/footer-section";
 import { PricingSection } from "@/components/landing/pricing-section";
+
+export const metadata: Metadata = {
+  title: 'Pricing',
+  description:
+    'Transparent, developer-friendly pricing for ArcenPay. Start free, scale with Growth at $99/mo, or contact us for Enterprise with custom limits and SLAs.',
+  alternates: { canonical: '/pricing' },
+  openGraph: { url: '/pricing' },
+};
+
 
 export default function PricingPage() {
   return (
