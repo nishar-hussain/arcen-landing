@@ -169,16 +169,11 @@ export function AnimatedSphere() {
           <Scene />
         </Canvas>
       ) : (
-        // Placeholder glow while Three.js loads — no layout shift
+        // Invisible placeholder while Three.js loads — prevents layout shift
         <div
-          className="w-full h-full flex items-center justify-center"
+          className="w-full h-full"
           aria-hidden="true"
-        >
-          <div
-            className="w-[400px] h-[400px] rounded-full opacity-20 animate-pulse"
-            style={{ background: "radial-gradient(circle, #6366f1 0%, #1a1a2e 70%)" }}
-          />
-        </div>
+        />
       )}
     </div>
   );
