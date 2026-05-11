@@ -222,6 +222,14 @@
   @keyframes hiw-float3 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   @keyframes hiw-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
 
+  /* Beam-dash: drives the flowing colored stroke on SVG connection paths.
+     stroke-dasharray="32 900" → 32px colored segment, 900px transparent gap.
+     Animating dashoffset from 932→0 scrolls the segment along the path. */
+  @keyframes beam-dash {
+    from { stroke-dashoffset: 932; }
+    to   { stroke-dashoffset: 0; }
+  }
+
   /* ─── Hero CSS animations (play on first paint, no JS needed) ─────────────
      These replace the JS isVisible state that was causing 3,380ms LCP delay.
      Each element animates in immediately using CSS, so the LCP <h1> is

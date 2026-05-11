@@ -117,20 +117,48 @@ export function HowItWorksSection() {
               ))}
             </g>
 
-            {/* Connection lines */}
+            {/* Connection lines — thin white, no dash */}
             <g style={{ opacity: phase >= 2 ? 1 : 0, transition: 'opacity 0.8s ease 0.3s' }}>
               {connectionPaths.map((path, idx) => (
                 <path
                   key={idx}
                   d={path}
                   fill="none"
-                  stroke="rgb(0, 0, 255)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                  opacity="0.6"
-                  style={{ filter: "drop-shadow(0 0 3px rgba(0,0,255,0.8))" }}
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="1"
                 />
               ))}
+              {/* Flowing colored beam strokes along each path */}
+              {connectionPaths.map((path, idx) => {
+                const beamColors = [
+                  { stroke: "#22d3ee", glow: "rgba(34,211,238,0.8)" },  // cyan
+                  { stroke: "#a78bfa", glow: "rgba(167,139,250,0.8)" }, // violet
+                  { stroke: "#34d399", glow: "rgba(52,211,153,0.8)" },  // emerald
+                  { stroke: "#fb7185", glow: "rgba(251,113,133,0.8)" }, // rose
+                  { stroke: "#fbbf24", glow: "rgba(251,191,36,0.8)" },  // amber
+                  { stroke: "#2dd4bf", glow: "rgba(45,212,191,0.8)" },  // teal
+                  { stroke: "#818cf8", glow: "rgba(129,140,248,0.8)" }, // indigo
+                  { stroke: "#fb923c", glow: "rgba(251,146,60,0.8)" },  // orange
+                ];
+                const c = beamColors[idx % beamColors.length];
+                const dur = 2.0 + idx * 0.3;
+                return (
+                  <path
+                    key={`beam-${idx}`}
+                    d={path}
+                    fill="none"
+                    stroke={c.stroke}
+                    strokeWidth="2"
+                    strokeDasharray="32 900"
+                    strokeLinecap="round"
+                    style={{
+                      filter: `drop-shadow(0 0 4px ${c.glow}) drop-shadow(0 0 8px ${c.glow})`,
+                      animation: `beam-dash ${dur}s linear infinite`,
+                      animationDelay: `${idx * 0.4}s`,
+                    }}
+                  />
+                );
+              })}
             </g>
 
             {/* Nodes */}
@@ -157,7 +185,7 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full rounded-lg bg-[#1e293b]/40 border border-[#334155]/50 shadow-inner"
+          className="w-full h-full rounded-lg bg-white/[0.02] border border-white/[0.06] shadow-inner"
         />
       </foreignObject>
     );
@@ -165,12 +193,12 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
 
   if (node.type === "app-grid") {
     const gridItems = [
-      <div key="arc" className="bg-[#1e293b] w-full h-full rounded-lg flex items-center justify-center border border-white/10"><NetworkArc variant="background" size={32} /></div>,
-      <div key="usdc" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDC variant="branded" size={36} /></div>,
-      <div key="mm" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><WalletMetamask variant="branded" size={36} /></div>,
-      <div key="bot" className="bg-emerald-500 w-full h-full rounded-lg flex items-center justify-center"><Bot className="w-7 h-7 text-white" /></div>,
-      <div key="usdt" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUSDT variant="branded" size={36} /></div>,
-      <div key="uni" className="bg-transparent w-full h-full rounded-lg flex items-center justify-center"><TokenUNI variant="branded" size={36} /></div>,
+      <div key="arc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkArc variant="background" size={32} /></div>,
+      <div key="usdc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDC variant="branded" size={36} /></div>,
+      <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={36} /></div>,
+      <div key="bot" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><Bot className="w-7 h-7 text-emerald-400" /></div>,
+      <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={36} /></div>,
+      <div key="uni" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUNI variant="branded" size={36} /></div>,
     ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
@@ -178,7 +206,7 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full rounded-lg bg-[#0f1423] border border-[#232b42] p-2 grid grid-cols-3 gap-2 shadow-xl"
+          className="w-full h-full rounded-xl bg-[#0a0a0f] border border-white/[0.08] p-2 grid grid-cols-3 gap-1.5 shadow-xl"
         >
           {[0,1,2,3,4,5].map(i => (
             <AnimatedGridCell key={i} startIndex={i % gridItems.length} sequenceDelay={i * 500} cycleDuration={6000} items={gridItems} isVisible={isVisible} />
@@ -231,13 +259,18 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
           animate={{ opacity: 1, scale: 1, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] } }}
           className="w-full h-full cursor-pointer"
         >
-          <motion.div 
-            whileHover={{ scale: 1.05, filter: "brightness(1.1)", transition: { duration: 0.15 } }}
+          <motion.div
+            whileHover={{ scale: 1.05, filter: "brightness(1.15)", transition: { duration: 0.15 } }}
             transition={{ duration: 0.15 }}
-            style={{ background: "linear-gradient(135deg, #635bff 0%, #1a1f36 100%)" }}
-            className="w-full h-full rounded-2xl shadow-[0_0_30px_rgba(99,91,255,0.4)] flex items-center justify-center border border-white/20 transition-all duration-150"
+            className="w-full h-full rounded-2xl flex items-center justify-center border border-white/20 transition-all duration-150 relative overflow-hidden"
+            style={{
+              background: "#0f1117",
+              boxShadow: "0 0 0 1px rgba(255,255,255,0.12), 0 0 40px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.08)"
+            }}
           >
-            <span className="text-[17px] font-bold text-white tracking-wide">
+            {/* Subtle inner glow */}
+            <div className="absolute inset-0 rounded-2xl" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.06) 0%, transparent 70%)" }} />
+            <span className="relative text-[15px] font-semibold text-white tracking-wide">
               {node.label}
             </span>
           </motion.div>
@@ -254,23 +287,32 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
     return <AnimatedBottomRow delay={delay} isVisible={isVisible} />;
   }
 
-  // Regular integration nodes
+  // Regular integration nodes — dark panel style
   return (
     <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] } }}
         onHoverStart={handleHover}
-        whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
+        whileHover={{ scale: 1.05, transition: { duration: 0.15 } }}
         transition={{ duration: 0.15 }}
-        style={{ backgroundColor: "#533afd" }}
-        className="w-full h-full cursor-pointer rounded-md border border-transparent transition-all duration-150 flex items-center justify-center gap-1.5 px-3 shadow-md"
+        className="w-full h-full cursor-pointer rounded-lg flex items-center justify-center gap-1.5 px-3 shadow-md relative overflow-hidden group"
+        style={{
+          backgroundColor: "#0f1117",
+          border: "1px solid rgba(255,255,255,0.1)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)"
+        }}
       >
-        <span className="text-[13px] font-medium text-white whitespace-nowrap">
+        {/* Hover accent glow */}
+        <motion.div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity duration-300"
+          style={{ background: `radial-gradient(ellipse at 50% 100%, ${hoverColor}22 0%, transparent 70%)` }}
+        />
+        <span className="relative text-[12px] font-medium text-white/80 whitespace-nowrap">
           {node.label}
         </span>
         {node.hasLink && (
-          <ExternalLink className="w-3.5 h-3.5 text-[#a5b4fc]" />
+          <ExternalLink className="relative w-3 h-3 text-white/40" />
         )}
       </motion.div>
     </foreignObject>
@@ -377,38 +419,51 @@ function AnimatedBottomRow({ delay, isVisible }: { delay: number; isVisible: boo
         const isFilled = currentVisible.includes(idx);
         const isLeft = box.center < 550;
         const offset = isLeft ? 10 : -10;
-        
+
         let pathData = "";
         if (box.center === 550) {
-           pathData = `M 550 376 L 550 420`;
+          pathData = `M 550 376 L 550 420`;
         } else {
-           // Double rounded pipe just like Stripe!
-           pathData = `M 550 376 L 550 386 Q 550 396 ${550 - offset} 396 L ${box.center + offset} 396 Q ${box.center} 396 ${box.center} 406 L ${box.center} 420`;
+          pathData = `M 550 376 L 550 386 Q 550 396 ${550 - offset} 396 L ${box.center + offset} 396 Q ${box.center} 396 ${box.center} 406 L ${box.center} 420`;
         }
-        
+
         return (
           <g key={`bottom-group-${idx}`}>
-            {/* Background faint path always visible */}
-            <path d={pathData} fill="none" stroke="rgb(0, 0, 255)" strokeWidth="2" strokeDasharray="4 4" className="opacity-30" />
-            
-            {/* Animated bright path synced with box */}
+            {/* Faint static path */}
+            <path d={pathData} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
+
+            {/* Animated draw-in path when active */}
             <AnimatePresence>
               {isFilled && (
                 <motion.path
                   d={pathData}
                   fill="none"
-                  stroke="rgb(0, 0, 255)"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
+                  stroke="rgba(255,255,255,0.35)"
+                  strokeWidth="1"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
                   exit={{ pathLength: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
-                  style={{ filter: "drop-shadow(0 0 4px rgba(0,0,255,0.5))" }}
                 />
               )}
             </AnimatePresence>
-            
+
+            {/* Flowing beam stroke when active — uses box accent color */}
+            {isFilled && (
+              <path
+                d={pathData}
+                fill="none"
+                stroke={box.hoverColor}
+                strokeWidth="2"
+                strokeDasharray="20 900"
+                strokeLinecap="round"
+                style={{
+                  filter: `drop-shadow(0 0 4px ${box.hoverColor}) drop-shadow(0 0 8px ${box.hoverColor})`,
+                  animation: `beam-dash 1.1s linear infinite`,
+                }}
+              />
+            )}
+
             <AnimatedBottomBox box={box} isFilled={isFilled} />
           </g>
         );
@@ -423,21 +478,23 @@ function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
 
   return (
     <foreignObject x={box.x} y={box.y} width={box.width} height={box.height} className="pointer-events-auto">
-      <div className="relative w-full h-full overflow-hidden rounded-md">
+      <div className="relative w-full h-full overflow-hidden rounded-lg">
         <AnimatePresence mode="wait">
           {isFilled ? (
             <motion.div
               key="filled"
               onHoverStart={handleHover}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1, transition: { duration: 0.4 } }}
-              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.4 } }}
-              whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
-              transition={{ duration: 0.15 }}
-              style={{ backgroundColor: "#2c2484" }}
-              className="absolute inset-0 w-full h-full border border-transparent flex items-center justify-center px-2 shadow-md rounded-md cursor-pointer transition-colors duration-150"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1, transition: { duration: 0.35 } }}
+              exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.35 } }}
+              className="absolute inset-0 w-full h-full flex items-center justify-center px-2 rounded-lg cursor-pointer"
+              style={{
+                backgroundColor: "#0f1117",
+                border: "1px solid rgba(255,255,255,0.12)",
+                boxShadow: `inset 0 1px 0 rgba(255,255,255,0.06), 0 0 12px ${hoverColor}22`
+              }}
             >
-              <span className="text-[12px] font-medium text-white whitespace-nowrap">
+              <span className="text-[11px] font-medium text-white/80 whitespace-nowrap">
                 {box.label}
               </span>
             </motion.div>
@@ -448,7 +505,8 @@ function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50 rounded-md"
+              className="absolute inset-0 w-full h-full rounded-lg"
+              style={{ border: "1px dashed rgba(255,255,255,0.08)" }}
             />
           )}
         </AnimatePresence>
@@ -488,21 +546,23 @@ function AnimatedTopNode({ node, delay, isVisible }: { node: IntegrationNode; de
 
   return (
     <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
-      <div className="relative w-full h-full overflow-hidden rounded-md">
+      <div className="relative w-full h-full overflow-hidden rounded-lg">
         <AnimatePresence mode="wait">
           {isFilled ? (
             <motion.div
               key="filled"
               onHoverStart={handleHover}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
-              exit={{ opacity: 0, y: -15, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
-              whileHover={{ scale: 1.05, backgroundColor: hoverColor, transition: { duration: 0.15 } }}
-              transition={{ duration: 0.15 }}
-              style={{ backgroundColor: "#2c2484" }}
-              className="absolute inset-0 w-full h-full border border-transparent flex items-center justify-center px-3 shadow-md rounded-md cursor-pointer transition-colors duration-150"
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
+              className="absolute inset-0 w-full h-full flex items-center justify-center px-3 rounded-lg cursor-pointer"
+              style={{
+                backgroundColor: "#0f1117",
+                border: "1px solid rgba(255,255,255,0.12)",
+                boxShadow: `inset 0 1px 0 rgba(255,255,255,0.06), 0 0 16px ${hoverColor}18`
+              }}
             >
-              <span className="text-[13px] font-medium text-white whitespace-nowrap">
+              <span className="text-[12px] font-medium text-white/80 whitespace-nowrap">
                 {node.label}
               </span>
             </motion.div>
@@ -513,7 +573,8 @@ function AnimatedTopNode({ node, delay, isVisible }: { node: IntegrationNode; de
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="absolute inset-0 w-full h-full border border-dashed border-[rgb(0,0,255)]/50"
+              className="absolute inset-0 w-full h-full rounded-lg"
+              style={{ border: "1px dashed rgba(255,255,255,0.07)" }}
             />
           )}
         </AnimatePresence>
