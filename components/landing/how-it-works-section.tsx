@@ -497,13 +497,16 @@ function AnimatedBottomBox({ box, isFilled }: { box: any; isFilled: boolean }) {
 function AnimatedTopNode({ node, delay }: { node: IntegrationNode; delay: number }) {
   const [index, setIndex] = useState(0);
   const [hoverColor, setHoverColor] = useState(node.hoverColor || "#a855f7");
-  const [isFilled, setIsFilled] = useState(() => Math.random() > 0.4);
+  const [isFilled, setIsFilled] = useState(true); // Stable initial value for SSR
 
   const handleHover = () => setHoverColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
     
+    // Randomize initial state after hydration
+    setIsFilled(Math.random() > 0.4);
+
     const scheduleNextToggle = () => {
       // Pick a random delay between 2s and 6s
       const nextDelay = 2000 + Math.random() * 4000;

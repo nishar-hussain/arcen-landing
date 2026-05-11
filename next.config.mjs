@@ -7,6 +7,9 @@ const nextConfig = {
     unoptimized: true,
   },
   transpilePackages: ["@web3icons/react", "@web3icons/common"],
+  turbopack: {
+    root: '.'
+  }
 }
 
 export default nextConfig

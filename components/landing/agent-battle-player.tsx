@@ -48,6 +48,7 @@ export function AgentBattlePlayer() {
         }}
         autoPlay={false} // Disable autoPlay explicitly, managed by observer
         loop={false}     // Disable infinite loop as requested
+        acknowledgeRemotionLicense={true}
       />
     </div>
   );
