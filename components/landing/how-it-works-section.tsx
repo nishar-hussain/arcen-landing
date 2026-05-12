@@ -108,8 +108,9 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div className="relative mx-auto" style={{ maxWidth: '1100px', height: '500px' }}>
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
+        <div className="overflow-x-auto pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 lg:pb-0 no-scrollbar">
+          <div className="relative mx-auto" style={{ minWidth: '1100px', maxWidth: '1100px', height: '500px' }}>
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
             {/* Background containers */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
               {nodes.filter(n => n.type === "container").map((node, idx) => (
@@ -168,6 +169,7 @@ export function HowItWorksSection() {
               ))}
             </g>
           </svg>
+          </div>
         </div>
       </div>
     </section>
