@@ -28,6 +28,8 @@ export function HowItWorksSection() {
   const [phase, setPhase] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -43,6 +45,19 @@ export function HowItWorksSection() {
     if (sectionRef.current) obs.observe(sectionRef.current);
     return () => obs.disconnect();
   }, [phase]);
+
+  useEffect(() => {
+    const updateScale = () => {
+      if (containerRef.current) {
+        const parentWidth = containerRef.current.parentElement?.clientWidth || window.innerWidth;
+        const newScale = Math.min(1, (parentWidth - 48) / 1100);
+        setScale(newScale);
+      }
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   const nodes: IntegrationNode[] = [
     // Top container
@@ -108,8 +123,16 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div className="overflow-x-auto pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 lg:pb-0 no-scrollbar">
-          <div className="relative mx-auto" style={{ minWidth: '1100px', maxWidth: '1100px', height: '500px' }}>
+        <div ref={containerRef} className="w-full flex justify-center">
+          <div 
+            className="relative origin-top" 
+            style={{ 
+              width: '1100px', 
+              height: '500px',
+              transform: `scale(${scale})`,
+              marginBottom: `-${500 * (1 - scale)}px`
+            }}
+          >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
             {/* Background containers */}
             <g style={{ opacity: phase >= 1 ? 1 : 0, transition: 'opacity 0.8s ease' }}>
