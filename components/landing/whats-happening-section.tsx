@@ -23,7 +23,7 @@ const items = [
     linkText: "Arc deployment",
     href: "/#how-it-works",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center">
         <Image
           src="/arc-logo.jpeg"
           alt="Crypto Partnerships on Arc"
@@ -46,7 +46,7 @@ const items = [
     linkText: "Agent payments",
     href: "/#how-it-works",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <Image
           src="/images/whats-happening/agentic-computer.png"
           alt="Agentic APIs"
@@ -65,7 +65,7 @@ const items = [
     linkText: "Access model",
     href: "/#product",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <Image
           src="/images/whats-happening/billing-access-travel.jpeg"
           alt="Mobile product access and billing interface"
@@ -84,7 +84,7 @@ const items = [
     linkText: "Usage billing",
     href: "/#product",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <video
           className="object-cover object-center w-full h-full"
           autoPlay
@@ -106,7 +106,7 @@ const items = [
     linkText: "Embedded billing",
     href: "/#product",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <Image
           src="/images/whats-happening/embedded-billing-cash.jpeg"
           alt="Embedded billing pricing plans"
@@ -125,7 +125,7 @@ const items = [
     linkText: "Subscription state",
     href: "/#product",
     component: (
-      <div className="absolute inset-0 min-w-[800px] w-full h-full overflow-hidden">
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <Image
           src="/images/whats-happening/subscription-state-wallet.jpeg"
           alt="Subscription pricing plans"
