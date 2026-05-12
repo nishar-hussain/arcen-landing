@@ -123,14 +123,14 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div ref={containerRef} className="w-full flex justify-center">
+        <div ref={containerRef} className="w-full relative" style={{ height: `${500 * scale}px` }}>
           <div 
-            className="relative origin-top" 
+            className="absolute left-1/2 top-0" 
             style={{ 
               width: '1100px', 
               height: '500px',
-              transform: `scale(${scale})`,
-              marginBottom: `-${500 * (1 - scale)}px`
+              transform: `translateX(-50%) scale(${scale})`,
+              transformOrigin: 'top center',
             }}
           >
             <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
