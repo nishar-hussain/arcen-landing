@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 // Flex-grow values per rank slot (rank 0 = active/big … rank 5 = thinnest sliver)
 const FLEX_GROW =       [5, 1.7, 0.85, 0.32, 0.18, 0.10];
@@ -208,17 +209,24 @@ export function WhatsHappeningSection() {
           className="flex gap-[6px] h-[340px] sm:h-[380px] md:h-[450px] lg:h-[480px] w-full"
           onMouseLeave={() => setHovered(null)}
         >
-          {order.map((itemIdx, rank) => {
-            const item = items[itemIdx];
+          {/*
+            Items stay in FIXED DOM order (0-5) so React never moves nodes.
+            Visual order comes from CSS `order` property.
+            Motion `layout` FLIP-animates both position + size → silky smooth.
+          */}
+          {items.map((item, idx) => {
+            const rank = order.indexOf(idx); // visual rank: 0=active/big
             const isActive = rank === 0;
-            const isHovered = hovered === itemIdx && !isActive;
+            const isHovered = hovered === idx && !isActive;
             const fg = isHovered ? FLEX_GROW_HOVER[rank] : FLEX_GROW[rank];
 
             return (
-              <div
+              <motion.div
                 key={item.id}
+                layout
+                transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => handleCardClick(rank)}
-                onMouseEnter={() => setHovered(itemIdx)}
+                onMouseEnter={() => setHovered(idx)}
                 className={cn(
                   "relative overflow-hidden rounded-[14px] bg-slate-100 shadow-sm",
                   isActive ? "cursor-default" : "cursor-pointer"
@@ -227,7 +235,7 @@ export function WhatsHappeningSection() {
                   flexGrow: fg,
                   flexShrink: 1,
                   flexBasis: 0,
-                  transition: "flex-grow 520ms cubic-bezier(0.16,1,0.3,1)",
+                  order: rank,
                 }}
                 aria-current={isActive ? "true" : undefined}
               >
@@ -250,7 +258,7 @@ export function WhatsHappeningSection() {
                     )}
                   />
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>
