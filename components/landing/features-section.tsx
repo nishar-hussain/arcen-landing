@@ -66,166 +66,197 @@ const features = [
 ];
 
 /* ─────────────────────────────────────────────────────────────────
-   NFT Phone Screen — exact Turnkey UI
+   Dynamic Phone Screen
 ───────────────────────────────────────────────────────────────── */
-function PhoneScreen() {
+function PhoneScreen({ active }: { active: number }) {
   return (
-    <div style={{ background: "#f0f0f0", width: "100%", display: "flex", flexDirection: "column", fontFamily: "-apple-system, 'SF Pro Display', BlinkMacSystemFont, sans-serif" }}>
+    <div style={{ background: "#f0f0f0", width: "100%", height: "100%", display: "flex", flexDirection: "column", fontFamily: "-apple-system, 'SF Pro Display', BlinkMacSystemFont, sans-serif", position:"relative" }}>
 
       {/* ── Status bar ── */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"14px 22px 6px", position:"relative", zIndex:2 }}>
         <span style={{ fontSize:15, fontWeight:700, color:"#000", letterSpacing:"-0.2px" }}>9:41</span>
         <div style={{ display:"flex", alignItems:"center", gap:5 }}>
-          {/* Signal bars */}
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="#000">
-            <rect x="0"   y="9"  width="3" height="3"  rx="0.6"/>
-            <rect x="4"   y="6"  width="3" height="6"  rx="0.6"/>
-            <rect x="8"   y="3"  width="3" height="9"  rx="0.6"/>
-            <rect x="12"  y="0"  width="3" height="12" rx="0.6"/>
-          </svg>
-          {/* WiFi */}
-          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round">
-            <path d="M0.5 3.5C3.5 0.5 11.5 0.5 14.5 3.5"/>
-            <path d="M2.5 6C4.5 4 10.5 4 12.5 6"/>
-            <path d="M5 8.5C6 7.5 9 7.5 10 8.5"/>
-            <circle cx="7.5" cy="10.5" r="0.9" fill="#000" stroke="none"/>
-          </svg>
-          {/* Battery */}
-          <svg width="24" height="11" viewBox="0 0 24 11" fill="none">
-            <rect x="0.5" y="0.5" width="19.5" height="10" rx="2.5" stroke="#000" strokeWidth="1"/>
-            <rect x="2"   y="2"   width="14.5" height="7"  rx="1.5" fill="#000"/>
-            <path d="M21 3.5v4a1.6 1.6 0 0 0 0-4z" fill="#000" opacity="0.35"/>
-          </svg>
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="9" width="3" height="3" rx="0.6"/><rect x="4" y="6" width="3" height="6" rx="0.6"/><rect x="8" y="3" width="3" height="9" rx="0.6"/><rect x="12" y="0" width="3" height="12" rx="0.6"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round"><path d="M0.5 3.5C3.5 0.5 11.5 0.5 14.5 3.5"/><path d="M2.5 6C4.5 4 10.5 4 12.5 6"/><path d="M5 8.5C6 7.5 9 7.5 10 8.5"/><circle cx="7.5" cy="10.5" r="0.9" fill="#000" stroke="none"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="19.5" height="10" rx="2.5" stroke="#000" strokeWidth="1"/><rect x="2" y="2" width="14.5" height="7" rx="1.5" fill="#000"/><path d="M21 3.5v4a1.6 1.6 0 0 0 0-4z" fill="#000" opacity="0.35"/></svg>
         </div>
       </div>
 
-
       {/* ── Dynamic Island ── */}
       <div style={{ display:"flex", justifyContent:"center", marginTop:-36, position:"relative", zIndex:10, pointerEvents:"none" }}>
-        <div style={{
-          width:170, height:52, background:"#000", borderRadius:28,
-          display:"flex", alignItems:"center", justifyContent:"center",
-          boxShadow:"0 6px 24px rgba(0,0,0,0.55)"
-        }}>
-          {/* Face smiley */}
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="14" stroke="#00e676" strokeWidth="2"/>
-            <circle cx="15" cy="17" r="1.8" fill="#00e676"/>
-            <circle cx="25" cy="17" r="1.8" fill="#00e676"/>
-            <path d="M14 25Q20 31 26 25" stroke="#00e676" strokeWidth="2.2" strokeLinecap="round" fill="none"/>
-          </svg>
+        <div style={{ width:170, height:52, background:"#000", borderRadius:28, display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 6px 24px rgba(0,0,0,0.55)" }}>
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#00e676" strokeWidth="2"/><circle cx="15" cy="17" r="1.8" fill="#00e676"/><circle cx="25" cy="17" r="1.8" fill="#00e676"/><path d="M14 25Q20 31 26 25" stroke="#00e676" strokeWidth="2.2" strokeLinecap="round" fill="none"/></svg>
         </div>
       </div>
 
       {/* ── App header row ── */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 20px 0" }}>
-        {/* Checkerboard / dots logo */}
         <div style={{ width:38, height:38, borderRadius:"50%", background:"#1a1a1a", display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-            <rect x="0"  y="0"  width="10" height="10" fill="#fff" rx="1.5"/>
-            <rect x="12" y="0"  width="10" height="10" fill="#555" rx="1.5"/>
-            <rect x="0"  y="12" width="10" height="10" fill="#555" rx="1.5"/>
-            <rect x="12" y="12" width="10" height="10" fill="#fff" rx="1.5"/>
-          </svg>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="0" y="0" width="10" height="10" fill="#fff" rx="1.5"/><rect x="12" y="0" width="10" height="10" fill="#555" rx="1.5"/><rect x="0" y="12" width="10" height="10" fill="#555" rx="1.5"/><rect x="12" y="12" width="10" height="10" fill="#fff" rx="1.5"/></svg>
         </div>
-
-        {/* Avatar with notification dot */}
         <div style={{ position:"relative" }}>
           <div style={{ width:36, height:36, borderRadius:"50%", background:"#c8b89a", overflow:"hidden", border:"2px solid #fff" }}>
-            {/* Stylized avatar head */}
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-              <rect width="36" height="36" fill="#c8a87a"/>
-              <ellipse cx="18" cy="14" rx="8" ry="9" fill="#e8c99a"/>
-              <ellipse cx="18" cy="32" rx="14" ry="10" fill="#9e7c5a"/>
-              {/* cap */}
-              <path d="M10 13 Q18 4 26 13 Q22 8 18 8 Q14 8 10 13Z" fill="#5a8fd0"/>
-            </svg>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" fill="#c8a87a"/><ellipse cx="18" cy="14" rx="8" ry="9" fill="#e8c99a"/><ellipse cx="18" cy="32" rx="14" ry="10" fill="#9e7c5a"/><path d="M10 13 Q18 4 26 13 Q22 8 18 8 Q14 8 10 13Z" fill="#5a8fd0"/></svg>
           </div>
           <div style={{ position:"absolute", top:0, right:0, width:10, height:10, borderRadius:"50%", background:"#f5a623", border:"2px solid #f0f0f0" }}/>
         </div>
       </div>
 
-      {/* ── Search bar ── */}
-      <div style={{ margin:"14px 16px 0", background:"#fff", borderRadius:14, padding:"10px 14px", display:"flex", alignItems:"center", gap:10, boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
-        <span style={{ fontSize:15, color:"#9ca3af", flex:1 }}>Search</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="M21 21l-4.35-4.35"/>
-        </svg>
-      </div>
-
-      {/* ── NFTs heading ── */}
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"18px 18px 4px" }}>
-        <span style={{ fontSize:34, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>NFTs</span>
-        {/* filter icon */}
-        <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round">
-          <line x1="0" y1="3"  x2="22" y2="3"/>
-          <line x1="3" y1="9"  x2="19" y2="9"/>
-          <line x1="6" y1="15" x2="16" y2="15"/>
-        </svg>
-      </div>
-
-      {/* ── Crypto Punks row ── */}
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 18px 12px" }}>
-        <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-          {/* verified badge */}
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <path d="M10 1.5l2.1 2.8 3.4-.4 1 3.2 2.8 2-1.6 3.1 1.6 3.1-2.8 2-1 3.2-3.4-.4L10 18.5l-2.1-2.9-3.4.4-1-3.2-2.8-2 1.6-3.1L.7 4.6l2.8-2 1-3.2 3.4.4L10 1.5z" fill="#1d9bf0"/>
-            <path d="M6 10l2.5 2.5L14 7.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <span style={{ fontSize:13.5, fontWeight:600, color:"#000" }}>Crypto Punks</span>
-        </div>
-        <span style={{ fontSize:12, color:"#9ca3af" }}>9,994 results</span>
-      </div>
-
-      {/* ── NFT Cards ── */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, padding:"0 14px" }}>
-        {/* Card 1 — left punk */}
-        <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
-          <div style={{ height:130, overflow:"hidden", position:"relative" }}>
-            <Image
-              src="/cryptopunks.png"
-              alt="CryptoPunk #119"
-              width={640}
-              height={320}
-              style={{ position:"absolute", top:"50%", left:0, transform:"translateY(-50%)", width:"200%", height:"auto" }}
-            />
-          </div>
-          <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
-            <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #119</div>
-            <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>
-              Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>918A15</span>
+      {/* ── Dynamic Content container ── */}
+      <div style={{ flex: 1, position: "relative" }}>
+        
+        {/* Screen 0: Payment Auth */}
+        <div style={{
+          position: "absolute", inset: 0, padding:"18px 18px",
+          transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          opacity: active === 0 ? 1 : 0, transform: active === 0 ? "translateX(0)" : (active > 0 ? "translateX(-20px)" : "translateX(20px)"),
+          pointerEvents: active === 0 ? "auto" : "none",
+        }}>
+          <span style={{ fontSize:28, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>Authorization</span>
+          <div style={{ marginTop:20, background:"#fff", borderRadius:16, padding:"20px", boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ fontSize:14, color:"#71717a", marginBottom:8 }}>Request from</div>
+            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:24 }}>
+              <div style={{ width:32, height:32, borderRadius:8, background:"#4f46e5", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <span style={{ fontSize:16, fontWeight:600, color:"#111" }}>ArcenPay API</span>
+            </div>
+            <div style={{ fontSize:14, color:"#71717a", marginBottom:4 }}>Amount</div>
+            <div style={{ fontSize:36, fontWeight:700, color:"#000", marginBottom:24 }}>$124.00</div>
+            <div style={{ background:"#4f46e5", borderRadius:12, padding:"14px", textAlign:"center", color:"#fff", fontWeight:600, fontSize:15 }}>
+              Authorize Payment
             </div>
           </div>
         </div>
 
-        {/* Card 2 — right punk */}
-        <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
-          <div style={{ height:130, overflow:"hidden", position:"relative" }}>
-            <Image
-              src="/cryptopunks.png"
-              alt="CryptoPunk #1201"
-              width={640}
-              height={320}
-              style={{ position:"absolute", top:"50%", right:0, transform:"translateY(-50%)", width:"200%", height:"auto" }}
-            />
-          </div>
-          <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
-            <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #1201</div>
-            <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>
-              Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>B138E7</span>
+        {/* Screen 1: Subscriptions */}
+        <div style={{
+          position: "absolute", inset: 0, padding:"18px 18px",
+          transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          opacity: active === 1 ? 1 : 0, transform: active === 1 ? "translateX(0)" : (active > 1 ? "translateX(-20px)" : "translateX(20px)"),
+          pointerEvents: active === 1 ? "auto" : "none",
+        }}>
+          <span style={{ fontSize:28, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>Subscriptions</span>
+          <div style={{ display:"flex", flexDirection:"column", gap:12, marginTop:20 }}>
+            <div style={{ background:"#fff", borderRadius:16, padding:"16px", display:"flex", alignItems:"center", justifyContent:"space-between", boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+                <div style={{ width:40, height:40, borderRadius:"50%", background:"#f0f0f0", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <div>
+                  <div style={{ fontSize:15, fontWeight:600, color:"#111" }}>Pro Plan</div>
+                  <div style={{ fontSize:13, color:"#71717a", marginTop:2 }}>Billed monthly</div>
+                </div>
+              </div>
+              <div style={{ textAlign:"right" }}>
+                <div style={{ fontSize:15, fontWeight:600, color:"#111" }}>$49.00</div>
+                <div style={{ fontSize:12, color:"#10b981", fontWeight:500, marginTop:2 }}>Active</div>
+              </div>
+            </div>
+            
+            <div style={{ background:"#fff", borderRadius:16, padding:"16px", display:"flex", alignItems:"center", justifyContent:"space-between", boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+                <div style={{ width:40, height:40, borderRadius:"50%", background:"#f0f0f0", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div>
+                  <div style={{ fontSize:15, fontWeight:600, color:"#111" }}>Data API</div>
+                  <div style={{ fontSize:13, color:"#71717a", marginTop:2 }}>Usage based</div>
+                </div>
+              </div>
+              <div style={{ textAlign:"right" }}>
+                <div style={{ fontSize:15, fontWeight:600, color:"#111" }}>$12.50</div>
+                <div style={{ fontSize:12, color:"#10b981", fontWeight:500, marginTop:2 }}>Active</div>
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Screen 2: Agents */}
+        <div style={{
+          position: "absolute", inset: 0, padding:"18px 18px",
+          transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          opacity: active === 2 ? 1 : 0, transform: active === 2 ? "translateX(0)" : (active > 2 ? "translateX(-20px)" : "translateX(20px)"),
+          pointerEvents: active === 2 ? "auto" : "none",
+        }}>
+          <span style={{ fontSize:28, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>Agent Controls</span>
+          <div style={{ marginTop:20, background:"#fff", borderRadius:16, padding:"20px", boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:16 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                <div style={{ width:8, height:8, borderRadius:"50%", background:"#10b981" }}/>
+                <span style={{ fontSize:15, fontWeight:600, color:"#111" }}>AI Trading Bot</span>
+              </div>
+              <span style={{ fontSize:13, background:"#f4f4f5", padding:"4px 8px", borderRadius:6, color:"#52525b", fontWeight:500 }}>ID: 0x8a...2f</span>
+            </div>
+            
+            <div style={{ fontSize:14, color:"#71717a", marginBottom:8, marginTop:24 }}>Monthly Spend Limit</div>
+            <div style={{ display:"flex", alignItems:"flex-end", gap:6, marginBottom:12 }}>
+              <span style={{ fontSize:28, fontWeight:700, color:"#000", lineHeight:1 }}>$840</span>
+              <span style={{ fontSize:15, color:"#a1a1aa", paddingBottom:3 }}>/ $1,000</span>
+            </div>
+            
+            <div style={{ height:8, background:"#f4f4f5", borderRadius:4, overflow:"hidden", marginBottom:6 }}>
+              <div style={{ width:"84%", height:"100%", background:"#4f46e5", borderRadius:4 }}/>
+            </div>
+            <div style={{ fontSize:12, color:"#71717a", textAlign:"right" }}>84% utilized</div>
+          </div>
+        </div>
+
+        {/* Screen 3: NFTs */}
+        <div style={{
+          position: "absolute", inset: 0,
+          transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          opacity: active === 3 ? 1 : 0, transform: active === 3 ? "translateX(0)" : "translateX(20px)",
+          pointerEvents: active === 3 ? "auto" : "none",
+          display:"flex", flexDirection:"column",
+        }}>
+          <div style={{ margin:"14px 16px 0", background:"#fff", borderRadius:14, padding:"10px 14px", display:"flex", alignItems:"center", gap:10, boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+            <span style={{ fontSize:15, color:"#9ca3af", flex:1 }}>Search</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"18px 18px 4px" }}>
+            <span style={{ fontSize:34, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>NFTs</span>
+            <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round"><line x1="0" y1="3" x2="22" y2="3"/><line x1="3" y1="9" x2="19" y2="9"/><line x1="6" y1="15" x2="16" y2="15"/></svg>
+          </div>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 18px 12px" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 2.8 3.4-.4 1 3.2 2.8 2-1.6 3.1 1.6 3.1-2.8 2-1 3.2-3.4-.4L10 18.5l-2.1-2.9-3.4.4-1-3.2-2.8-2 1.6-3.1L.7 4.6l2.8-2 1-3.2 3.4.4L10 1.5z" fill="#1d9bf0"/><path d="M6 10l2.5 2.5L14 7.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              <span style={{ fontSize:13.5, fontWeight:600, color:"#000" }}>Crypto Punks</span>
+            </div>
+            <span style={{ fontSize:12, color:"#9ca3af" }}>9,994 results</span>
+          </div>
+          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, padding:"0 14px" }}>
+            <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
+              <div style={{ height:130, overflow:"hidden", position:"relative" }}>
+                <Image src="/cryptopunks.png" alt="CryptoPunk #119" width={640} height={320} style={{ position:"absolute", top:"50%", left:0, transform:"translateY(-50%)", width:"200%", height:"auto" }} />
+              </div>
+              <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
+                <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #119</div>
+                <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>918A15</span></div>
+              </div>
+            </div>
+            <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
+              <div style={{ height:130, overflow:"hidden", position:"relative" }}>
+                <Image src="/cryptopunks.png" alt="CryptoPunk #1201" width={640} height={320} style={{ position:"absolute", top:"50%", right:0, transform:"translateY(-50%)", width:"200%", height:"auto" }} />
+              </div>
+              <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
+                <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #1201</div>
+                <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>B138E7</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   );
 }
 
+
 /* ─────────────────────────────────────────────────────────────────
    iPhone 15 Pro Frame
 ───────────────────────────────────────────────────────────────── */
-function PhoneMockup() {
+function PhoneMockup({ active }: { active: number }) {
   return (
     <div style={{ position:"relative", width:360, flexShrink:0, height:720 }}>
 
@@ -251,7 +282,7 @@ function PhoneMockup() {
 
         {/* Screen — fixed height, clips content at bottom */}
         <div style={{ borderRadius:49, overflow:"hidden", background:"#f0f0f0", position:"relative", boxShadow:"inset 0 0 0 1px rgba(0,0,0,0.11)", height:712 }}>
-          <PhoneScreen />
+          <PhoneScreen active={active} />
           {/* Home bar */}
           <div style={{ position:"absolute", bottom:8, left:"50%", transform:"translateX(-50%)", width:110, height:4, borderRadius:99, background:"rgba(0,0,0,0.18)" }}/>
         </div>
@@ -352,7 +383,7 @@ export function FeaturesSection() {
 
         {/* ── RIGHT: Phone ── */}
         <div className="fs-right" style={{ flex:1, display:"flex", justifyContent:"center", alignItems:"flex-start", paddingTop:4 }}>
-          <PhoneMockup />
+          <PhoneMockup active={active} />
         </div>
 
       </div>
