@@ -565,7 +565,7 @@ export function FeaturesSection() {
         {/* ── LEFT: Headline + Accordion ── */}
         <div className="fs-left" style={{ flex: "0 0 460px", paddingBottom: 96 }}>
 
-          <h2 style={{ margin: "0 0 40px", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.025em", color: "#09090b" }}>
+          <h2 style={{ margin: "0 0 40px", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: 500, lineHeight: 1.15, letterSpacing: "-0.03em", color: "#111" }}>
             Built for payment infrastructure.{" "}
             <span style={{ color: "#71717a" }}>Production-grade from day one.</span>
           </h2>
