@@ -1,306 +1,219 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
 
+/* ─────────────────────────────────────────────────────────────────
+   Feature data
+───────────────────────────────────────────────────────────────── */
 const features = [
   {
-    number: "01",
+    id: "auth",
     title: "Programmable payment authorization",
-    description: "Each request carries signed payment authorization that ArcenPay verifies before access is granted, so products can charge in real time without redirects, custody, or fragile manual checks.",
-    visual: "deploy",
+    description:
+      "Each request carries signed payment authorization that ArcenPay verifies before access is granted — charge in real time without redirects, custody, or fragile manual checks.",
+    href: "/#how-it-works",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M2 10h20" stroke="currentColor" strokeWidth="1.6"/>
+        <rect x="5" y="14" width="5" height="2" rx="0.8" fill="currentColor" opacity="0.55"/>
+      </svg>
+    ),
   },
   {
-    number: "02",
+    id: "subs",
     title: "Recurring subscriptions, built for wallets",
-    description: "Create subscription plans that work natively with wallets, then let ArcenPay handle recurring billing and plan state without pushing customers through a traditional card flow every month.",
-    visual: "ai",
+    description:
+      "Create subscription plans that work natively with wallets. ArcenPay handles recurring billing and plan state without pushing customers through a traditional card flow.",
+    href: "/#how-it-works",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M4 12a8 8 0 1 1 8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        <path d="M12 6v5l3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M4 16v-4H8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ),
   },
   {
-    number: "03",
+    id: "agents",
     title: "Agent payments with spending controls",
-    description: "Give agents a defined spending limit, let them pay for requests programmatically, and keep every settlement traceable without requiring a person to approve each action.",
-    visual: "collab",
+    description:
+      "Give agents a defined spending limit, let them pay for requests programmatically, and keep every settlement traceable without requiring a person to approve each action.",
+    href: "/#how-it-works",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="10" cy="7" r="4" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M2 21c0-4 3.6-7 8-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        <path d="M17 13l2 2 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ),
   },
   {
-    number: "04",
+    id: "access",
     title: "Access tied directly to billing",
-    description: "Map plans to features, usage limits, and access rules so your product can unlock the right experience automatically when a customer pays.",
-    visual: "security",
+    description:
+      "Map plans to features, usage limits, and access rules so your product unlocks the right experience automatically when a customer pays — no manual gates needed.",
+    href: "/#product",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        <circle cx="12" cy="16" r="1.3" fill="currentColor"/>
+      </svg>
+    ),
   },
 ];
 
-const aiOrbitNodes = [
-  { x: "150", y: "80" },
-  { x: "125", y: "123.3013" },
-  { x: "75", y: "123.3013" },
-  { x: "50", y: "80" },
-  { x: "75", y: "36.6987" },
-  { x: "125", y: "36.6987" },
-];
-
-function DeployVisual() {
+/* ─────────────────────────────────────────────────────────────────
+   NFT Phone Screen — exact Turnkey UI
+───────────────────────────────────────────────────────────────── */
+function PhoneScreen() {
   return (
-    <svg viewBox="0 0 200 160" className="w-full h-full">
-      <defs>
-        <clipPath id="deployClip">
-          <rect x="30" y="20" width="140" height="120" rx="4" />
-        </clipPath>
-      </defs>
-      
-      {/* Container */}
-      <rect x="30" y="20" width="140" height="120" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
-      
-      {/* Animated bars */}
-      <g clipPath="url(#deployClip)">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect
-            key={i}
-            x="40"
-            y={35 + i * 16}
-            width="120"
-            height="10"
-            rx="2"
-            fill="currentColor"
-            opacity="0.15"
-          >
-            <animate
-              attributeName="opacity"
-              values="0.15;0.8;0.15"
-              dur="2s"
-              begin={`${i * 0.15}s`}
-              repeatCount="indefinite"
-            />
-            <animate
-              attributeName="width"
-              values="20;120;20"
-              dur="2s"
-              begin={`${i * 0.15}s`}
-              repeatCount="indefinite"
-            />
-          </rect>
-        ))}
-      </g>
-      
-      {/* Progress indicator */}
-      <circle cx="100" cy="155" r="3" fill="currentColor" opacity="0.3">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite" />
-      </circle>
-    </svg>
-  );
-}
+    <div style={{ background: "#f0f0f0", width: "100%", display: "flex", flexDirection: "column", fontFamily: "-apple-system, 'SF Pro Display', BlinkMacSystemFont, sans-serif" }}>
 
-function AIVisual() {
-  return (
-    <svg viewBox="0 0 200 160" className="w-full h-full">
-      {/* Central node */}
-      <circle cx="100" cy="80" r="12" fill="currentColor">
-        <animate attributeName="r" values="12;14;12" dur="2s" repeatCount="indefinite" />
-      </circle>
-      
-      {/* Orbiting nodes */}
-      {aiOrbitNodes.map((node, i) => (
-          <g key={`${node.x}-${node.y}`}>
-            {/* Connection line */}
-            <line
-              x1="100"
-              y1="80"
-              x2={node.x}
-              y2={node.y}
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.3"
-            >
-              <animate
-                attributeName="opacity"
-                values="0.3;0.8;0.3"
-                dur="2s"
-                begin={`${i * 0.3}s`}
-                repeatCount="indefinite"
-              />
-            </line>
-            
-            {/* Outer node */}
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r="6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <animate
-                attributeName="r"
-                values="6;8;6"
-                dur="2s"
-                begin={`${i * 0.3}s`}
-                repeatCount="indefinite"
-              />
-            </circle>
-          </g>
-      ))}
-      
-      {/* Pulse rings */}
-      <circle cx="100" cy="80" r="30" fill="none" stroke="currentColor" strokeWidth="1" opacity="0">
-        <animate attributeName="r" values="20;60" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.5;0" dur="2s" repeatCount="indefinite" />
-      </circle>
-    </svg>
-  );
-}
-
-function CollabVisual() {
-  return (
-    <svg viewBox="0 0 200 160" className="w-full h-full">
-      {/* Agent box */}
-      <rect x="10" y="60" width="52" height="36" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="36" y="74" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.5">AGENT</text>
-      <text x="36" y="86" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor">fetch()</text>
-
-      {/* Arrow agent → interceptor */}
-      <line x1="62" y1="78" x2="84" y2="78" stroke="currentColor" strokeWidth="1.5">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
-      </line>
-      <polygon points="84,74 92,78 84,82" fill="currentColor" opacity="0.7" />
-
-      {/* x402 interceptor */}
-      <rect x="92" y="56" width="48" height="44" rx="3" fill="currentColor" opacity="0.07" stroke="currentColor" strokeWidth="1.5" />
-      <text x="116" y="73" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.5">x402</text>
-      <text x="116" y="85" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="currentColor">sign</text>
-      <text x="116" y="95" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="currentColor" opacity="0.6">+ nonce</text>
-
-      {/* Arrow interceptor → vault */}
-      <line x1="140" y1="78" x2="158" y2="78" stroke="currentColor" strokeWidth="1.5">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
-      </line>
-      <polygon points="158,74 166,78 158,82" fill="currentColor" opacity="0.7" />
-
-      {/* SessionVault */}
-      <rect x="166" y="60" width="24" height="36" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text x="178" y="74" textAnchor="middle" fontSize="6" fontFamily="monospace" fill="currentColor" opacity="0.5">vault</text>
-      {/* Balance bar */}
-      <rect x="170" y="79" width="16" height="4" rx="1" fill="currentColor" opacity="0.15" />
-      <rect x="170" y="79" width="10" height="4" rx="1" fill="currentColor" opacity="0.6">
-        <animate attributeName="width" values="16;6;16" dur="3.6s" repeatCount="indefinite" />
-      </rect>
-
-      {/* Receipt tick below */}
-      <g transform="translate(116, 120)">
-        <circle r="9" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.4">
-          <animate attributeName="opacity" values="0.2;0.7;0.2" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
-        </circle>
-        <path d="M -4 0 L -1 3 L 5 -3" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.7">
-          <animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
-        </path>
-      </g>
-      <text x="116" y="148" textAnchor="middle" fontSize="6" fontFamily="monospace" fill="currentColor" opacity="0.4">settled</text>
-    </svg>
-  );
-}
-
-function SecurityVisual() {
-  return (
-    <svg viewBox="0 0 200 160" className="w-full h-full">
-      {/* Shield */}
-      <path
-        d="M 100 20 L 150 40 L 150 90 Q 150 130 100 145 Q 50 130 50 90 L 50 40 Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      
-      {/* Inner shield */}
-      <path
-        d="M 100 35 L 135 50 L 135 85 Q 135 115 100 128 Q 65 115 65 85 L 65 50 Z"
-        fill="currentColor"
-        opacity="0.1"
-      >
-        <animate attributeName="opacity" values="0.1;0.2;0.1" dur="2s" repeatCount="indefinite" />
-      </path>
-      
-      {/* Lock icon */}
-      <rect x="85" y="70" width="30" height="25" rx="3" fill="currentColor" />
-      <path
-        d="M 90 70 L 90 60 Q 90 50 100 50 Q 110 50 110 60 L 110 70"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      
-      {/* Keyhole */}
-      <circle cx="100" cy="80" r="4" fill="white" />
-      <rect x="98" y="82" width="4" height="8" fill="white" />
-      
-      {/* Scan lines */}
-      <line x1="60" y1="60" x2="140" y2="60" stroke="currentColor" strokeWidth="1" opacity="0">
-        <animate attributeName="y1" values="40;120;40" dur="3s" repeatCount="indefinite" />
-        <animate attributeName="y2" values="40;120;40" dur="3s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0;0.5;0" dur="3s" repeatCount="indefinite" />
-      </line>
-    </svg>
-  );
-}
-
-function AnimatedVisual({ type }: { type: string }) {
-  switch (type) {
-    case "deploy":
-      return <DeployVisual />;
-    case "ai":
-      return <AIVisual />;
-    case "collab":
-      return <CollabVisual />;
-    case "security":
-      return <SecurityVisual />;
-    default:
-      return <DeployVisual />;
-  }
-}
-
-function FeatureCard({ feature, index }: { feature: typeof features[0]; index: number }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-
-    if (cardRef.current) observer.observe(cardRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`group relative transition-all duration-700 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-      }`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 py-12 lg:py-20 border-b border-foreground/10">
-        {/* Number */}
-        <div className="shrink-0">
-          <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
+      {/* ── Status bar ── */}
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"14px 22px 6px", position:"relative", zIndex:2 }}>
+        <span style={{ fontSize:15, fontWeight:700, color:"#000", letterSpacing:"-0.2px" }}>9:41</span>
+        <div style={{ display:"flex", alignItems:"center", gap:5 }}>
+          {/* Signal bars */}
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="#000">
+            <rect x="0"   y="9"  width="3" height="3"  rx="0.6"/>
+            <rect x="4"   y="6"  width="3" height="6"  rx="0.6"/>
+            <rect x="8"   y="3"  width="3" height="9"  rx="0.6"/>
+            <rect x="12"  y="0"  width="3" height="12" rx="0.6"/>
+          </svg>
+          {/* WiFi */}
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round">
+            <path d="M0.5 3.5C3.5 0.5 11.5 0.5 14.5 3.5"/>
+            <path d="M2.5 6C4.5 4 10.5 4 12.5 6"/>
+            <path d="M5 8.5C6 7.5 9 7.5 10 8.5"/>
+            <circle cx="7.5" cy="10.5" r="0.9" fill="#000" stroke="none"/>
+          </svg>
+          {/* Battery */}
+          <svg width="24" height="11" viewBox="0 0 24 11" fill="none">
+            <rect x="0.5" y="0.5" width="19.5" height="10" rx="2.5" stroke="#000" strokeWidth="1"/>
+            <rect x="2"   y="2"   width="14.5" height="7"  rx="1.5" fill="#000"/>
+            <path d="M21 3.5v4a1.6 1.6 0 0 0 0-4z" fill="#000" opacity="0.35"/>
+          </svg>
         </div>
-        
-        {/* Content */}
-        <div className="flex-1 grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-3xl lg:text-4xl font-display mb-4 group-hover:translate-x-2 transition-transform duration-500">
-              {feature.title}
-            </h3>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {feature.description}
-            </p>
+      </div>
+
+
+      {/* ── Dynamic Island ── */}
+      <div style={{ display:"flex", justifyContent:"center", marginTop:-36, position:"relative", zIndex:10, pointerEvents:"none" }}>
+        <div style={{
+          width:170, height:52, background:"#000", borderRadius:28,
+          display:"flex", alignItems:"center", justifyContent:"center",
+          boxShadow:"0 6px 24px rgba(0,0,0,0.55)"
+        }}>
+          {/* Face smiley */}
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="14" stroke="#00e676" strokeWidth="2"/>
+            <circle cx="15" cy="17" r="1.8" fill="#00e676"/>
+            <circle cx="25" cy="17" r="1.8" fill="#00e676"/>
+            <path d="M14 25Q20 31 26 25" stroke="#00e676" strokeWidth="2.2" strokeLinecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      {/* ── App header row ── */}
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 20px 0" }}>
+        {/* Checkerboard / dots logo */}
+        <div style={{ width:38, height:38, borderRadius:"50%", background:"#1a1a1a", display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden" }}>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="0"  y="0"  width="10" height="10" fill="#fff" rx="1.5"/>
+            <rect x="12" y="0"  width="10" height="10" fill="#555" rx="1.5"/>
+            <rect x="0"  y="12" width="10" height="10" fill="#555" rx="1.5"/>
+            <rect x="12" y="12" width="10" height="10" fill="#fff" rx="1.5"/>
+          </svg>
+        </div>
+
+        {/* Avatar with notification dot */}
+        <div style={{ position:"relative" }}>
+          <div style={{ width:36, height:36, borderRadius:"50%", background:"#c8b89a", overflow:"hidden", border:"2px solid #fff" }}>
+            {/* Stylized avatar head */}
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" fill="#c8a87a"/>
+              <ellipse cx="18" cy="14" rx="8" ry="9" fill="#e8c99a"/>
+              <ellipse cx="18" cy="32" rx="14" ry="10" fill="#9e7c5a"/>
+              {/* cap */}
+              <path d="M10 13 Q18 4 26 13 Q22 8 18 8 Q14 8 10 13Z" fill="#5a8fd0"/>
+            </svg>
           </div>
-          
-          {/* Visual */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="w-48 h-40 text-foreground">
-              <AnimatedVisual type={feature.visual} />
+          <div style={{ position:"absolute", top:0, right:0, width:10, height:10, borderRadius:"50%", background:"#f5a623", border:"2px solid #f0f0f0" }}/>
+        </div>
+      </div>
+
+      {/* ── Search bar ── */}
+      <div style={{ margin:"14px 16px 0", background:"#fff", borderRadius:14, padding:"10px 14px", display:"flex", alignItems:"center", gap:10, boxShadow:"0 1px 4px rgba(0,0,0,0.06)" }}>
+        <span style={{ fontSize:15, color:"#9ca3af", flex:1 }}>Search</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+
+      {/* ── NFTs heading ── */}
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"18px 18px 4px" }}>
+        <span style={{ fontSize:34, fontWeight:700, color:"#000", letterSpacing:"-0.5px" }}>NFTs</span>
+        {/* filter icon */}
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round">
+          <line x1="0" y1="3"  x2="22" y2="3"/>
+          <line x1="3" y1="9"  x2="19" y2="9"/>
+          <line x1="6" y1="15" x2="16" y2="15"/>
+        </svg>
+      </div>
+
+      {/* ── Crypto Punks row ── */}
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 18px 12px" }}>
+        <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+          {/* verified badge */}
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M10 1.5l2.1 2.8 3.4-.4 1 3.2 2.8 2-1.6 3.1 1.6 3.1-2.8 2-1 3.2-3.4-.4L10 18.5l-2.1-2.9-3.4.4-1-3.2-2.8-2 1.6-3.1L.7 4.6l2.8-2 1-3.2 3.4.4L10 1.5z" fill="#1d9bf0"/>
+            <path d="M6 10l2.5 2.5L14 7.5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <span style={{ fontSize:13.5, fontWeight:600, color:"#000" }}>Crypto Punks</span>
+        </div>
+        <span style={{ fontSize:12, color:"#9ca3af" }}>9,994 results</span>
+      </div>
+
+      {/* ── NFT Cards ── */}
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, padding:"0 14px" }}>
+        {/* Card 1 — left punk */}
+        <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
+          <div style={{ height:130, overflow:"hidden", position:"relative" }}>
+            <Image
+              src="/cryptopunks.png"
+              alt="CryptoPunk #119"
+              width={640}
+              height={320}
+              style={{ position:"absolute", top:"50%", left:0, transform:"translateY(-50%)", width:"200%", height:"auto" }}
+            />
+          </div>
+          <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
+            <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #119</div>
+            <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>
+              Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>918A15</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 2 — right punk */}
+        <div style={{ borderRadius:14, overflow:"hidden", background:"#b8c5d6" }}>
+          <div style={{ height:130, overflow:"hidden", position:"relative" }}>
+            <Image
+              src="/cryptopunks.png"
+              alt="CryptoPunk #1201"
+              width={640}
+              height={320}
+              style={{ position:"absolute", top:"50%", right:0, transform:"translateY(-50%)", width:"200%", height:"auto" }}
+            />
+          </div>
+          <div style={{ padding:"8px 10px 10px", background:"#f0f0f0" }}>
+            <div style={{ fontSize:12.5, fontWeight:600, color:"#111" }}>CryptoPunk #1201</div>
+            <div style={{ fontSize:11, color:"#9ca3af", marginTop:2 }}>
+              Owned by <span style={{ color:"#4f46e5", textDecoration:"underline" }}>B138E7</span>
             </div>
           </div>
         </div>
@@ -309,53 +222,153 @@ function FeatureCard({ feature, index }: { feature: typeof features[0]; index: n
   );
 }
 
+/* ─────────────────────────────────────────────────────────────────
+   iPhone 15 Pro Frame
+───────────────────────────────────────────────────────────────── */
+function PhoneMockup() {
+  return (
+    <div style={{ position:"relative", width:360, flexShrink:0, height:720 }}>
+
+      {/* Ambient glow */}
+      <div style={{
+        position:"absolute", inset:-80,
+        background:"radial-gradient(ellipse at 50% 38%, rgba(160,160,190,0.28) 0%, transparent 68%)",
+        pointerEvents:"none", zIndex:0
+      }}/>
+
+      {/* Titanium frame */}
+      <div style={{
+        position:"relative", zIndex:1,
+        borderRadius:52, padding:"3px",
+        background:"linear-gradient(160deg, #424244 0%, #1b1b1d 55%, #2d2d2f 100%)",
+        boxShadow:"0 48px 110px rgba(0,0,0,0.40), 0 18px 44px rgba(0,0,0,0.20), inset 0 1.5px 0 rgba(255,255,255,0.13), inset 0 -1px 0 rgba(0,0,0,0.36)"
+      }}>
+        {/* Buttons */}
+        <div style={{ position:"absolute", left:-4, top:78,  width:4, height:26, borderRadius:"3px 0 0 3px", background:"linear-gradient(90deg,#0f0f0f,#2b2b2b)" }}/>
+        <div style={{ position:"absolute", left:-4, top:118, width:4, height:42, borderRadius:"3px 0 0 3px", background:"linear-gradient(90deg,#0f0f0f,#2b2b2b)" }}/>
+        <div style={{ position:"absolute", left:-4, top:172, width:4, height:42, borderRadius:"3px 0 0 3px", background:"linear-gradient(90deg,#0f0f0f,#2b2b2b)" }}/>
+        <div style={{ position:"absolute", right:-4, top:138, width:4, height:64, borderRadius:"0 3px 3px 0", background:"linear-gradient(270deg,#0f0f0f,#2b2b2b)" }}/>
+
+        {/* Screen — fixed height, clips content at bottom */}
+        <div style={{ borderRadius:49, overflow:"hidden", background:"#f0f0f0", position:"relative", boxShadow:"inset 0 0 0 1px rgba(0,0,0,0.11)", height:712 }}>
+          <PhoneScreen />
+          {/* Home bar */}
+          <div style={{ position:"absolute", bottom:8, left:"50%", transform:"translateX(-50%)", width:110, height:4, borderRadius:99, background:"rgba(0,0,0,0.18)" }}/>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Main Section
+───────────────────────────────────────────────────────────────── */
 export function FeaturesSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const [active, setActive] = useState(0);
 
   return (
     <section
       id="features"
-      ref={sectionRef}
-      className="relative py-24 lg:py-32"
+      style={{
+        background: "#ffffff",
+        overflow: "hidden",
+        fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Capabilities
-          </span>
-          <h2
-            className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            Built for payment infrastructure.
-            <br />
-            <span className="text-muted-foreground">Production-grade from day one.</span>
+      <div className="fs-outer" style={{ maxWidth:1280, margin:"0 auto", padding:"88px 56px 0", display:"flex", alignItems:"flex-start", gap:80 }}>
+
+        {/* ── LEFT: Headline + Accordion ── */}
+        <div className="fs-left" style={{ flex:"0 0 460px", paddingBottom:96 }}>
+
+          <h2 style={{ margin:"0 0 40px", fontSize:"clamp(28px, 3.2vw, 44px)", fontWeight:700, lineHeight:1.1, letterSpacing:"-0.025em", color:"#09090b" }}>
+            Built for payment infrastructure.{" "}
+            <span style={{ color:"#71717a" }}>Production-grade from day one.</span>
           </h2>
+
+          <div style={{ display:"flex", flexDirection:"column", gap:0 }}>
+            {features.map((f, i) => {
+              const isActive = i === active;
+              return (
+                <div
+                  key={f.id}
+                  onClick={() => setActive(i)}
+                  style={{
+                    cursor:"pointer", borderRadius:12, marginBottom:4,
+                    border: isActive ? "1px solid #e4e4e7" : "1px solid transparent",
+                    background: isActive ? "#ffffff" : "transparent",
+                    boxShadow: isActive ? "0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06)" : "none",
+                    padding: isActive ? "18px 20px 20px" : "12px 20px",
+                    transition:"all 0.22s ease",
+                    position:"relative", userSelect:"none",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isActive) {
+                      (e.currentTarget as HTMLElement).style.background = "#fafafa";
+                      (e.currentTarget as HTMLElement).style.border = "1px solid #f0f0f2";
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isActive) {
+                      (e.currentTarget as HTMLElement).style.background = "transparent";
+                      (e.currentTarget as HTMLElement).style.border = "1px solid transparent";
+                    }
+                  }}
+                >
+                  {/* Icon + Title */}
+                  <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+                    <div style={{
+                      flexShrink:0, width:36, height:36, borderRadius:8,
+                      display:"flex", alignItems:"center", justifyContent:"center",
+                      background: isActive ? "rgba(79,70,229,0.08)" : "#f4f4f6",
+                      color: isActive ? "#4f46e5" : "#a1a1aa",
+                      transition:"all 0.2s ease",
+                    }}>
+                      {f.icon}
+                    </div>
+                    <p style={{ margin:0, fontSize:15, fontWeight:600, lineHeight:1.4, color: isActive ? "#09090b" : "#71717a", transition:"color 0.2s ease" }}>
+                      {f.title}
+                    </p>
+                  </div>
+
+                  {/* Expandable */}
+                  <div style={{ display:"grid", gridTemplateRows: isActive ? "1fr" : "0fr", opacity: isActive ? 1 : 0, transition:"grid-template-rows 0.28s ease, opacity 0.22s ease" }}>
+                    <div style={{ overflow:"hidden" }}>
+                      <p style={{ margin:"12px 0 14px 50px", fontSize:14, lineHeight:1.65, color:"#71717a" }}>
+                        {f.description}
+                      </p>
+                      <a
+                        href={f.href}
+                        style={{ display:"inline-block", marginLeft:50, fontSize:14, fontWeight:500, color:"#4f46e5", textDecoration:"underline", textUnderlineOffset:3 }}
+                      >
+                        Learn more
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Features List */}
-        <div>
-          {features.map((feature, index) => (
-            <FeatureCard key={feature.number} feature={feature} index={index} />
-          ))}
+        {/* ── RIGHT: Phone ── */}
+        <div className="fs-right" style={{ flex:1, display:"flex", justifyContent:"center", alignItems:"flex-start", paddingTop:4 }}>
+          <PhoneMockup />
         </div>
+
       </div>
+
+      <style>{`
+        @media (max-width: 980px) {
+          .fs-outer { flex-direction: column !important; padding: 60px 28px 60px !important; gap: 48px !important; }
+          .fs-left  { flex: none !important; width: 100% !important; padding-bottom: 0 !important; }
+          .fs-right { width: 100% !important; padding-top: 0 !important; }
+        }
+        @media (max-width: 640px) {
+          .fs-outer { padding: 48px 20px 48px !important; }
+        }
+
+
+      `}</style>
     </section>
   );
 }
