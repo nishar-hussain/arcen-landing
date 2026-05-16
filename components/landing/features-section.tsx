@@ -73,20 +73,9 @@ function PhoneScreen({ active }: { active: number }) {
   return (
     <div style={{ background: "#f0f0f0", width: "100%", height: "100%", display: "flex", flexDirection: "column", fontFamily: "-apple-system, 'SF Pro Display', BlinkMacSystemFont, sans-serif", position: "relative" }}>
 
-      {/* ── Status bar ── */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 22px 6px", position: "relative", zIndex: 2 }}>
-        <span style={{ fontSize: 15, fontWeight: 700, color: "#000", letterSpacing: "-0.2px" }}>9:41</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="9" width="3" height="3" rx="0.6" /><rect x="4" y="6" width="3" height="6" rx="0.6" /><rect x="8" y="3" width="3" height="9" rx="0.6" /><rect x="12" y="0" width="3" height="12" rx="0.6" /></svg>
-          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round"><path d="M0.5 3.5C3.5 0.5 11.5 0.5 14.5 3.5" /><path d="M2.5 6C4.5 4 10.5 4 12.5 6" /><path d="M5 8.5C6 7.5 9 7.5 10 8.5" /><circle cx="7.5" cy="10.5" r="0.9" fill="#000" stroke="none" /></svg>
-          <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="19.5" height="10" rx="2.5" stroke="#000" strokeWidth="1" /><rect x="2" y="2" width="14.5" height="7" rx="1.5" fill="#000" /><path d="M21 3.5v4a1.6 1.6 0 0 0 0-4z" fill="#000" opacity="0.35" /></svg>
-        </div>
-      </div>
+      {/* ── Status bar & Dynamic Island Spacer ── */}
+      <div style={{ height: 44, width: "100%", flexShrink: 0 }} />
 
-      {/* ── Dynamic Island ── */}
-      <div style={{ display: "flex", justifyContent: "center", marginTop: -35, position: "relative", zIndex: 10, pointerEvents: "none" }}>
-        <div style={{ width: 126, height: 37, background: "#000", borderRadius: 24 }} />
-      </div>
 
       {/* ── App header row ── */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "8px 20px 0" }}>
@@ -512,7 +501,7 @@ function PhoneScreen({ active }: { active: number }) {
 ───────────────────────────────────────────────────────────────── */
 function PhoneMockup({ active }: { active: number }) {
   return (
-    <div style={{ position: "relative", width: 360, flexShrink: 0, height: 720 }}>
+    <div style={{ position: "relative", width: 360, flexShrink: 0, height: 743 }}>
 
       {/* Ambient glow */}
       <div style={{
@@ -521,25 +510,43 @@ function PhoneMockup({ active }: { active: number }) {
         pointerEvents: "none", zIndex: 0
       }} />
 
-      {/* Titanium frame */}
-      <div style={{
-        position: "relative", zIndex: 1,
-        borderRadius: 52, padding: "3px",
-        background: "linear-gradient(160deg, #424244 0%, #1b1b1d 55%, #2d2d2f 100%)",
-        boxShadow: "0 48px 110px rgba(0,0,0,0.40), 0 18px 44px rgba(0,0,0,0.20), inset 0 1.5px 0 rgba(255,255,255,0.13), inset 0 -1px 0 rgba(0,0,0,0.36)"
-      }}>
-        {/* Buttons */}
-        <div style={{ position: "absolute", left: -4, top: 78, width: 4, height: 26, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)" }} />
-        <div style={{ position: "absolute", left: -4, top: 118, width: 4, height: 42, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)" }} />
-        <div style={{ position: "absolute", left: -4, top: 172, width: 4, height: 42, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)" }} />
-        <div style={{ position: "absolute", right: -4, top: 138, width: 4, height: 64, borderRadius: "0 3px 3px 0", background: "linear-gradient(270deg,#0f0f0f,#2b2b2b)" }} />
+      {/* Side Buttons */}
+      <div style={{ position: "absolute", left: -4, top: 78, width: 4, height: 26, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)", zIndex: 1 }} />
+      <div style={{ position: "absolute", left: -4, top: 118, width: 4, height: 42, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)", zIndex: 1 }} />
+      <div style={{ position: "absolute", left: -4, top: 172, width: 4, height: 42, borderRadius: "3px 0 0 3px", background: "linear-gradient(90deg,#0f0f0f,#2b2b2b)", zIndex: 1 }} />
+      <div style={{ position: "absolute", right: -4, top: 138, width: 4, height: 64, borderRadius: "0 3px 3px 0", background: "linear-gradient(270deg,#0f0f0f,#2b2b2b)", zIndex: 1 }} />
 
-        {/* Screen — fixed height, clips content at bottom */}
-        <div style={{ borderRadius: 49, overflow: "hidden", background: "#f0f0f0", position: "relative", boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.11)", height: 712 }}>
-          <PhoneScreen active={active} />
-          {/* Home bar */}
-          <div style={{ position: "absolute", bottom: 8, left: "50%", transform: "translateX(-50%)", width: 110, height: 4, borderRadius: 99, background: "rgba(0,0,0,0.18)" }} />
-        </div>
+      {/* Phone Frame Image Overlay */}
+      <img 
+        src="/image.png" 
+        alt="iPhone Frame"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: 10,
+          pointerEvents: "none",
+          objectFit: "contain"
+        }}
+      />
+
+      {/* Screen Content placed under the frame overlay */}
+      <div style={{
+        position: "absolute",
+        left: 15,
+        top: 16,
+        width: 330,
+        height: 711,
+        borderRadius: 36,
+        overflow: "hidden",
+        background: "#f0f0f0",
+        zIndex: 5
+      }}>
+        <PhoneScreen active={active} />
+        {/* Home bar placeholder if needed, though image might provide it */}
+        <div style={{ position: "absolute", bottom: 8, left: "50%", transform: "translateX(-50%)", width: 110, height: 4, borderRadius: 99, background: "rgba(0,0,0,0.18)", zIndex: 20 }} />
       </div>
     </div>
   );
@@ -578,55 +585,48 @@ export function FeaturesSection() {
                   key={f.id}
                   onClick={() => setActive(i)}
                   style={{
-                    cursor: "pointer", borderRadius: 12, marginBottom: 4,
-                    border: isActive ? "1px solid #e4e4e7" : "1px solid transparent",
-                    background: isActive ? "#ffffff" : "transparent",
-                    boxShadow: isActive ? "0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06)" : "none",
-                    padding: isActive ? "18px 20px 20px" : "12px 20px",
+                    cursor: "pointer", borderRadius: 0, marginBottom: 16,
+                    border: "1px solid #e4e4e7",
+                    background: isActive ? "#f9f9fa" : "#ffffff",
+                    boxShadow: "none",
+                    padding: isActive ? "24px" : "16px 24px",
                     transition: "all 0.22s ease",
                     position: "relative", userSelect: "none",
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) {
                       (e.currentTarget as HTMLElement).style.background = "#fafafa";
-                      (e.currentTarget as HTMLElement).style.border = "1px solid #f0f0f2";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive) {
-                      (e.currentTarget as HTMLElement).style.background = "transparent";
-                      (e.currentTarget as HTMLElement).style.border = "1px solid transparent";
+                      (e.currentTarget as HTMLElement).style.background = "#ffffff";
                     }
                   }}
                 >
                   {/* Icon + Title */}
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                     <div style={{
-                      flexShrink: 0, width: 36, height: 36, borderRadius: 8,
+                      flexShrink: 0, width: 44, height: 44, borderRadius: 0,
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      background: isActive ? "rgba(79,70,229,0.08)" : "#f4f4f6",
-                      color: isActive ? "#4f46e5" : "#a1a1aa",
+                      background: "#ffffff",
+                      border: "1px solid #e4e4e7",
+                      color: "#111",
                       transition: "all 0.2s ease",
                     }}>
                       {f.icon}
                     </div>
-                    <p style={{ margin: 0, fontSize: 15, fontWeight: 600, lineHeight: 1.4, color: isActive ? "#09090b" : "#71717a", transition: "color 0.2s ease" }}>
+                    <p style={{ margin: 0, fontSize: 16, fontWeight: 500, lineHeight: 1.4, color: "#111", transition: "color 0.2s ease" }}>
                       {f.title}
                     </p>
                   </div>
 
-                  {/* Expandable */}
+                  {/* Description Accordion */}
                   <div style={{ display: "grid", gridTemplateRows: isActive ? "1fr" : "0fr", opacity: isActive ? 1 : 0, transition: "grid-template-rows 0.28s ease, opacity 0.22s ease" }}>
                     <div style={{ overflow: "hidden" }}>
-                      <p style={{ margin: "12px 0 14px 50px", fontSize: 14, lineHeight: 1.65, color: "#71717a" }}>
+                      <p style={{ margin: "16px 0 0 0", fontSize: 15, lineHeight: 1.6, color: "#52525b" }}>
                         {f.description}
                       </p>
-                      <a
-                        href={f.href}
-                        style={{ display: "inline-block", marginLeft: 50, fontSize: 14, fontWeight: 500, color: "#4f46e5", textDecoration: "underline", textUnderlineOffset: 3 }}
-                      >
-                        Learn more
-                      </a>
                     </div>
                   </div>
                 </div>
