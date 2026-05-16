@@ -1,0 +1,12 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /splash
+Disallow: /waitlist
+
+# Host
+Host: https://arcenpay.com
+
+# Sitemaps
+Sitemap: https://arcenpay.com/sitemap.xml
