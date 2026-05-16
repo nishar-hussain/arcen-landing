@@ -15,6 +15,7 @@ let THREELib: any = null;
 
 async function loadThree() {
   if (threeLoaded) return;
+  threeLoaded = true; // Set to true immediately to prevent multiple concurrent loads
   const [fiber, drei, three] = await Promise.all([
     import("@react-three/fiber"),
     import("@react-three/drei"),
@@ -28,7 +29,11 @@ async function loadThree() {
   FloatComp = drei.Float;
   EnvironmentComp = drei.Environment;
   THREELib = three;
-  threeLoaded = true;
+}
+
+if (typeof window !== "undefined") {
+  // Preload Three.js immediately on the client side to reduce delay
+  loadThree();
 }
 
 // --- Inner scene components (only rendered after Three.js is loaded) ---
@@ -137,29 +142,24 @@ function Scene() {
 }
 
 export function AnimatedSphere() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [Canvas, setCanvas] = useState<any>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          observer.disconnect();
-          loadThree().then(() => {
-            setCanvas(() => CanvasComponent);
-            setReady(true);
-          });
-        }
-      },
-      { rootMargin: "200px" } // start loading 200px before visible
-    );
-    if (containerRef.current) observer.observe(containerRef.current);
-    return () => observer.disconnect();
+    let mounted = true;
+    loadThree().then(() => {
+      if (mounted) {
+        setCanvas(() => CanvasComponent);
+        setReady(true);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (
-    <div ref={containerRef} style={{ width: "100%", height: "100%" }}>
+    <div style={{ width: "100%", height: "100%" }}>
       {ready && Canvas ? (
         <Canvas
           camera={{ position: [0, 0, 5], fov: 42 }}
