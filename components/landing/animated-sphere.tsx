@@ -3,7 +3,7 @@
 import { useRef, useMemo, useEffect, useState } from "react";
 
 // Lazy-load Three.js only after the component is visible to avoid blocking LCP
-let threeLoaded = false;
+let loadThreePromise: Promise<void> | null = null;
 let CanvasComponent: any = null;
 let useFrameHook: any = null;
 let OrbitControlsComp: any = null;
@@ -13,22 +13,24 @@ let FloatComp: any = null;
 let EnvironmentComp: any = null;
 let THREELib: any = null;
 
-async function loadThree() {
-  if (threeLoaded) return;
-  threeLoaded = true; // Set to true immediately to prevent multiple concurrent loads
-  const [fiber, drei, three] = await Promise.all([
-    import("@react-three/fiber"),
-    import("@react-three/drei"),
-    import("three"),
-  ]);
-  CanvasComponent = fiber.Canvas;
-  useFrameHook = fiber.useFrame;
-  OrbitControlsComp = drei.OrbitControls;
-  MeshDistortMaterialComp = drei.MeshDistortMaterial;
-  SparklesComp = drei.Sparkles;
-  FloatComp = drei.Float;
-  EnvironmentComp = drei.Environment;
-  THREELib = three;
+function loadThree() {
+  if (!loadThreePromise) {
+    loadThreePromise = Promise.all([
+      import("@react-three/fiber"),
+      import("@react-three/drei"),
+      import("three"),
+    ]).then(([fiber, drei, three]) => {
+      CanvasComponent = fiber.Canvas;
+      useFrameHook = fiber.useFrame;
+      OrbitControlsComp = drei.OrbitControls;
+      MeshDistortMaterialComp = drei.MeshDistortMaterial;
+      SparklesComp = drei.Sparkles;
+      FloatComp = drei.Float;
+      EnvironmentComp = drei.Environment;
+      THREELib = three;
+    });
+  }
+  return loadThreePromise;
 }
 
 if (typeof window !== "undefined") {
