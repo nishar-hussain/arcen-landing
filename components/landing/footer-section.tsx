@@ -50,7 +50,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { name: "X", href: "https://x.com/arcenpay", icon: XIcon },
+  { name: "X", href: "https://x.com/arcenpayhq", icon: XIcon },
 ];
 
 export function FooterSection() {
