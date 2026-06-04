@@ -16,7 +16,7 @@ type Model = {
 
 const AnimatedProgressBar = ({ width, colorClass = "bg-[rgb(0_0_255)]", delay = 150 }: { width: string; colorClass?: string; delay?: number }) => {
   const [currentWidth, setCurrentWidth] = useState("0%");
-  
+
   useEffect(() => {
     setCurrentWidth("0%");
     const timeout = setTimeout(() => {
@@ -109,7 +109,7 @@ const PaygPanel = () => (
         Set spend limit
       </button>
     </div>
-    
+
     <div className="mt-6 flex flex-col gap-6">
       <div>
         <h4 className="text-[14px] font-medium text-white">API requests</h4>
@@ -210,7 +210,7 @@ const CreditBurndownPanel = () => {
   // Starts high-left, plateau, gradual decline, then steeper drop with slight recovery
   const linePath = "M 0 45 L 30 42 L 80 40 C 100 40, 120 42, 160 55 C 190 65, 220 80, 270 100 C 300 110, 340 118, 380 125 C 400 128, 430 126, 460 120";
   const areaPath = `${linePath} L 460 180 L 0 180 Z`;
-  
+
   // Point where tooltip appears (roughly middle of chart)
   const tooltipX = 255;
   const tooltipY = 95;
@@ -260,7 +260,7 @@ const CreditBurndownPanel = () => {
                 <stop offset="100%" stopColor="rgb(70,70,90)" />
               </linearGradient>
             </defs>
-            
+
             {/* Area fill */}
             <path
               d={areaPath}
@@ -378,7 +378,7 @@ const FlatFeePanel = () => {
         <div className="relative rounded-[12px] bg-black px-6 py-7 text-left shadow-[0_16px_60px_-16px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.03)]">
           <h4 className="text-[20px] font-medium text-white/90 tracking-tight">Growth</h4>
           <p className="mt-1 text-[12px] text-[#707080] font-medium">For teams launching recurring billing in production</p>
-          
+
           <div className="mt-7 flex items-baseline">
             <span className="text-[16px] font-medium text-white/50 leading-none mr-[2px]">$</span>
             <span className="text-[48px] font-medium text-white/90 leading-none tracking-[-0.04em] tabular-nums">{proPrice}</span>
@@ -420,7 +420,7 @@ const FlatFeePanel = () => {
         <div className="relative rounded-[14px] bg-black px-7 py-8 text-left shadow-[0_24px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]">
           <h4 className="text-[22px] font-semibold text-white tracking-tight">Scale</h4>
           <p className="mt-1.5 text-[13px] text-[#808090] font-medium">For products combining subscriptions, usage pricing, and credits</p>
-          
+
           <div className="mt-7 flex items-baseline">
             <span className="text-[18px] font-medium text-white/60 leading-none mr-[2px]">$</span>
             <span className="text-[52px] font-medium text-white leading-none tracking-[-0.04em] drop-shadow-sm tabular-nums">{premiumPrice}</span>
@@ -564,7 +564,7 @@ export function ProductSection() {
         </div>
 
         <div className="flex flex-col lg:flex-row items-stretch gap-10 lg:gap-[88px]">
-          
+
           {/* Left Navigation */}
           <div
             className={cn(
@@ -604,9 +604,9 @@ export function ProductSection() {
                         <p className="max-w-[25ch] text-[14px] leading-[1.7] text-[#8f90a0]">
                           {item.description}
                           {item.hasLearnMore && (
-                              <span className="text-[rgb(0_0_255)] ml-1 cursor-pointer hover:underline transition-colors">
-                                Learn more.
-                              </span>
+                            <span className="text-[rgb(0_0_255)] ml-1 cursor-pointer hover:underline transition-colors">
+                              Learn more.
+                            </span>
                           )}
                         </p>
                       </div>
@@ -632,7 +632,7 @@ export function ProductSection() {
             )}
           >
             <div className="flex h-full min-h-[500px]">
-              
+
               {/* Left Strip (Toolbar) — gradient fading lines */}
               <div className="w-[86px] shrink-0 border-r border-white/[0.02] bg-black flex flex-col items-center py-8">
                 <LayerLogo />
@@ -640,7 +640,7 @@ export function ProductSection() {
                   {[0, 1, 2, 3, 4].map((i) => {
                     const fadeOpacity = [1, 0.6, 0.3, 0.15, 0.05][i];
                     return (
-                      <div 
+                      <div
                         key={i}
                         className={cn(
                           "rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]",

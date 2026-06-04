@@ -173,8 +173,8 @@ export function PricingSection() {
               <a
                 href={planLinks[plan.name]}
                 className={`w-full py-4 flex items-center justify-center gap-2 text-sm font-medium transition-all group ${plan.popular
-                    ? "bg-foreground text-primary-foreground hover:bg-foreground/90"
-                    : "border border-foreground/20 text-foreground hover:border-foreground hover:bg-foreground/5"
+                  ? "bg-foreground text-primary-foreground hover:bg-foreground/90"
+                  : "border border-foreground/20 text-foreground hover:border-foreground hover:bg-foreground/5"
                   }`}
               >
                 {plan.cta}

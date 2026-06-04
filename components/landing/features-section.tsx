@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { CreditCard, History, Bot, Lock } from "lucide-react";
+import { CreditCard, History, Bot, Lock, Link2 } from "lucide-react";
 
 /* ─────────────────────────────────────────────────────────────────
    Feature data
@@ -40,6 +40,14 @@ const features = [
     href: "/#product",
     icon: <Lock size={20} strokeWidth={1.8} />,
   },
+  {
+    id: "payment-links",
+    title: "Hosted payment links & checkout",
+    description:
+      "Generate a shareable checkout URL in seconds. Send it for a custom amount, an outstanding invoice, or a catalog add-on — customers connect their wallet and pay in USDC directly on-chain. Every session is tracked, verified, and logged automatically.",
+    href: "/#product",
+    icon: <Link2 size={20} strokeWidth={1.8} />,
+  },
 ];
 
 /* ─────────────────────────────────────────────────────────────────
@@ -50,12 +58,16 @@ function PhoneScreen({ active }: { active: number }) {
   const [subTab, setSubTab] = React.useState<"active" | "all" | "history">("active");
   const [agentState, setAgentState] = React.useState<"pending" | "approved">("pending");
   const [toggles, setToggles] = React.useState({ pro: true, api: true, sso: false });
+  const [payEmail, setPayEmail] = React.useState("");
+  const [payState, setPayState] = React.useState<"idle" | "connecting" | "connected" | "paying" | "paid">("idle");
 
   React.useEffect(() => {
     setAuthState("pending");
     setSubTab("active");
     setAgentState("pending");
     setToggles({ pro: true, api: true, sso: false });
+    setPayEmail("");
+    setPayState("idle");
   }, [active]);
 
   const handleSignAndPay = () => {
@@ -487,6 +499,111 @@ function PhoneScreen({ active }: { active: number }) {
                 <div style={{ width: 20, height: 20, borderRadius: "50%", background: "#fff", position: "absolute", top: 2, left: toggles.sso ? 20 : 2, transition: "all 0.2s" }} />
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Screen 4: Payment Link Hosted Checkout */}
+        <div style={{
+          position: "absolute", inset: 0,
+          transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          opacity: active === 4 ? 1 : 0, transform: active === 4 ? "translateX(0)" : "translateX(20px)",
+          pointerEvents: active === 4 ? "auto" : "none",
+          background: "linear-gradient(160deg, #f8f8fa 0%, #efeff2 100%)",
+          display: "flex", flexDirection: "column", overflowY: "auto",
+        }}>
+          {/* Top label */}
+          <div style={{ padding: "52px 20px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+            <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a1a1aa" }}>ArcenPay Hosted Checkout</span>
+            <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "#111", letterSpacing: "-0.5px" }}>Priority Onboarding Fee</h3>
+          </div>
+
+          {/* Amount card */}
+          <div style={{ margin: "16px 16px 0", background: "#fff", borderRadius: 16, padding: "16px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 600, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: "0.1em" }}>Amount due</div>
+              <div style={{ fontSize: 36, fontWeight: 800, color: "#000", letterSpacing: "-1px", lineHeight: 1.1 }}>$249<span style={{ fontSize: 20, color: "#71717a", fontWeight: 600 }}>.00</span></div>
+              <div style={{ fontSize: 12, color: "#71717a", marginTop: 2 }}>USDC</div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 5, background: "#eff6ff", borderRadius: 20, padding: "6px 10px" }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              <span style={{ fontSize: 11, fontWeight: 600, color: "#3b82f6" }}>Base</span>
+            </div>
+          </div>
+
+          {/* Email input */}
+          <div style={{ margin: "12px 16px 0", background: "#fff", borderRadius: 16, padding: "14px 16px", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "#52525b", marginBottom: 8 }}>Your details</div>
+            <input
+              value={payEmail}
+              onChange={(e) => setPayEmail(e.target.value)}
+              placeholder="you@company.com"
+              style={{
+                width: "100%", boxSizing: "border-box",
+                border: "1px solid #e4e4e7", borderRadius: 10, padding: "9px 12px",
+                fontSize: 13, color: "#111", background: "#f9f9fa", outline: "none",
+              }}
+            />
+            {payEmail.length > 0 && (
+              <div style={{ marginTop: 6, fontSize: 11, color: "#10b981" }}>✓ Receipt will be sent here</div>
+            )}
+          </div>
+
+          {/* Wallet & Pay */}
+          <div style={{ margin: "12px 16px 0", background: "#fff", borderRadius: 16, padding: "14px 16px", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "#52525b", marginBottom: 10 }}>Payment</div>
+
+            {payState === "idle" && (
+              <div
+                onClick={() => { setPayState("connecting"); setTimeout(() => setPayState("connected"), 900); }}
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "#111", borderRadius: 12, padding: "13px", cursor: "pointer", color: "#fff", fontSize: 14, fontWeight: 600 }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                Connect wallet
+              </div>
+            )}
+
+            {payState === "connecting" && (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "#111", borderRadius: 12, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 600 }}>
+                <div className="animate-spin" style={{ width: 16, height: 16, border: "2px solid #fff", borderTopColor: "transparent", borderRadius: "50%" }} />
+                Connecting…
+              </div>
+            )}
+
+            {payState === "connected" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <div style={{ background: "#f4f4f5", borderRadius: 10, padding: "10px 12px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "#111" }}>Wallet connected</span>
+                  </div>
+                  <span style={{ fontSize: 11, fontFamily: "monospace", color: "#71717a" }}>0x4a…9f2e</span>
+                </div>
+                <div
+                  onClick={() => { setPayState("paying"); setTimeout(() => setPayState("paid"), 1400); }}
+                  style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "#111", borderRadius: 12, padding: "13px", cursor: "pointer", color: "#fff", fontSize: 14, fontWeight: 600 }}
+                >
+                  Pay $249.00
+                </div>
+              </div>
+            )}
+
+            {payState === "paying" && (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "#111", borderRadius: 12, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 600 }}>
+                <div className="animate-spin" style={{ width: 16, height: 16, border: "2px solid #fff", borderTopColor: "transparent", borderRadius: "50%" }} />
+                Confirm in wallet…
+              </div>
+            )}
+
+            {payState === "paid" && (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "12px 0", gap: 8 }}>
+                <div style={{ width: 52, height: 52, borderRadius: "50%", background: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: "#111" }}>Payment confirmed</div>
+                <div style={{ fontSize: 12, color: "#71717a", textAlign: "center" }}>249.00 USDC verified on-chain</div>
+                <span onClick={() => setPayState("idle")} style={{ fontSize: 11, color: "#a1a1aa", cursor: "pointer", textDecoration: "underline", marginTop: 4 }}>Reset demo</span>
+              </div>
+            )}
           </div>
         </div>
 
