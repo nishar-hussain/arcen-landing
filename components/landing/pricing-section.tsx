@@ -57,7 +57,6 @@ const plans = [
     price: { monthly: null, annual: null },
     features: [
       "Unlimited everything's from Growth",
-      "Platform fee: 0.5%",
       "Dedicated support & SLAs",
       "White-glove onboarding",
       "Compliance workflow support",
