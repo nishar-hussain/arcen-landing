@@ -617,10 +617,10 @@ export function ProductSection() {
             </div>
 
             <div className="mt-14 pl-[32px] z-10">
-              <button className="flex items-center gap-2 rounded-[10px] border border-[#2a2a31] bg-[#16171b] px-5 py-3 text-[14px] text-[#f3f3f5] transition-colors hover:bg-[#1d1e23]">
+              <a href="/pricing" className="inline-flex items-center gap-2 rounded-[10px] border border-[#2a2a31] bg-[#16171b] px-5 py-3 text-[14px] text-[#f3f3f5] transition-colors hover:bg-[#1d1e23]">
                 View Pricing & Metering
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
-              </button>
+              </a>
             </div>
           </div>
 
