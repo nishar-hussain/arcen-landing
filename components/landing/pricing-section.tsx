@@ -33,7 +33,7 @@ const plans = [
   {
     name: "Growth",
     description: "For teams preparing production billing",
-    price: { monthly: 99, annual: 99 },
+    price: { monthly: 99, annual: 999 },
     features: [
       "3 workspaces",
       "15 active plans",
@@ -116,7 +116,7 @@ export function PricingSection() {
           </span>
           {isAnnual && (
             <span className="ml-2 px-2 py-1 bg-foreground text-primary-foreground text-xs font-mono">
-              Save 60%
+              Save 16%
             </span>
           )}
         </div>
@@ -147,11 +147,20 @@ export function PricingSection() {
               {/* Price */}
               <div className="mb-8 pb-8 border-b border-foreground/10">
                 {plan.price.monthly !== null ? (
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-display text-5xl lg:text-6xl text-foreground">
-                      ${isAnnual ? plan.price.annual : plan.price.monthly}
-                    </span>
-                    <span className="text-muted-foreground">/month</span>
+                  <div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display text-5xl lg:text-6xl text-foreground">
+                        ${isAnnual ? plan.price.annual : plan.price.monthly}
+                      </span>
+                      <span className="text-muted-foreground">{isAnnual ? "/year" : "/month"}</span>
+                    </div>
+                    {isAnnual && plan.price.annual !== null && plan.price.monthly !== null && plan.price.monthly > 0 && (
+                      <p className="mt-2 text-xs text-muted-foreground font-mono">
+                        ~${Math.round(plan.price.annual / 12)}/mo ·{" "}
+                        <span className="text-foreground line-through opacity-40">${plan.price.monthly * 12}/yr</span>{" "}
+                        saved ${plan.price.monthly * 12 - plan.price.annual}
+                      </p>
+                    )}
                   </div>
                 ) : (
                   <span className="font-display text-4xl text-foreground">Custom</span>
