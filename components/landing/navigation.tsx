@@ -1,22 +1,36 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import logo from "@/app/bglogo.png";
 
 const navLinks = [
   { name: "Features", href: "/#features" },
   { name: "How it works", href: "/#how-it-works" },
-  { name: "Developers", href: "/#developers" },
   { name: "Pricing", href: "/pricing" },
   { name: "Components", href: "/#security" },
+];
+
+const resourcesLinks = [
+  {
+    name: "Documentation",
+    description: "Learn how to integrate and build with ArcenPay",
+    href: "/docs",
+  },
+  {
+    name: "SDK Reference",
+    description: "Docs coming soon",
+    href: "#",
+  },
 ];
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const resourcesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +39,7 @@ export function Navigation() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
 
   return (
     <>
@@ -82,6 +97,46 @@ export function Navigation() {
                   <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
                 </a>
               ))}
+
+              {/* Resources Dropdown */}
+              <div
+                ref={resourcesRef}
+                className="relative"
+                onMouseEnter={() => setResourcesOpen(true)}
+                onMouseLeave={() => setResourcesOpen(false)}
+              >
+                <button
+                  className="flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 pointer-events-none"
+                >
+                  Developer
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+
+                {/* Dropdown Panel */}
+                {resourcesOpen && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-72 z-50">
+                    <div className="bg-background border border-foreground/10 rounded-2xl shadow-xl p-2">
+                    {resourcesLinks.map((item) => (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setResourcesOpen(false)}
+                        className="block px-4 py-3 rounded-xl hover:bg-foreground/5 transition-colors duration-200 group"
+                      >
+                        <div className="text-sm font-medium text-foreground group-hover:text-foreground">
+                          {item.name}
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-0.5">
+                          {item.description}
+                        </div>
+                      </a>
+                    ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Desktop CTA */}
@@ -139,6 +194,29 @@ export function Navigation() {
                   {link.name}
                 </a>
               ))}
+
+              {/* Resources in mobile — expand inline */}
+              <div
+                className={`transition-all duration-500 ${isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+                style={{ transitionDelay: isMobileMenuOpen ? `${navLinks.length * 75}ms` : "0ms" }}
+              >
+                <div className="text-5xl font-display text-foreground/40 mb-4">Developer</div>
+                <div className="flex flex-col gap-4 pl-2 border-l border-foreground/10">
+                  {resourcesLinks.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="group"
+                    >
+                      <div className="text-xl font-medium text-foreground group-hover:text-muted-foreground transition-colors">
+                        {item.name}
+                      </div>
+                      <div className="text-sm text-muted-foreground mt-0.5">{item.description}</div>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Bottom CTAs */}
@@ -168,3 +246,4 @@ export function Navigation() {
     </>
   );
 }
+
