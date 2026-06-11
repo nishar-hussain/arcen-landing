@@ -66,7 +66,7 @@ export function FooterSection() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-black text-white overflow-hidden pt-20 border-t border-white/10">
+    <footer className="relative bg-black text-white overflow-hidden pt-20">
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Main Footer Grid */}
         <div className="pb-16 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
@@ -138,8 +138,8 @@ export function FooterSection() {
           
           {/* Huge background text */}
           <div className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden h-full flex items-end justify-center z-0">
-            <span className="font-bold text-[15vw] leading-[0.8] text-white/10 tracking-tighter font-sans select-none">
-              Arcenpay.
+            <span className="font-bold text-[18vw] leading-[0.8] text-white/10 tracking-normal font-sans select-none">
+              ArcenPay
             </span>
           </div>
 
