@@ -20,7 +20,7 @@ export function CtaSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full py-12 lg:py-24">
+    <section ref={sectionRef} className="w-full py-12 lg:py-24 bg-black">
       <div
         className={`relative w-full min-h-[500px] lg:min-h-[700px] overflow-hidden transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}

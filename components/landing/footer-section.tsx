@@ -27,6 +27,16 @@ export function TelegramIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function ArcenPayIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="512" height="512" fill="#0B59E5" rx="100"/>
+      <polygon points="214,142 284,142 414,414 344,414" fill="#ffffff" />
+      <circle cx="230" cy="265" r="45" fill="#1CA1FC" />
+      <circle cx="170" cy="350" r="50" fill="#ffffff" />
+    </svg>
+  );
+}
 
 const footerLinks = {
   Product: [
@@ -35,17 +45,14 @@ const footerLinks = {
     { name: "Pricing", href: "/pricing" },
     { name: "SDK", href: "/#security" },
   ],
-  Developers: [
+  Resources: [
     { name: "Documentation", href: "/#developers" },
     { name: "SDK Reference", href: "/#developers" },
+    { name: "Blog", href: "#" },
   ],
   Company: [
     { name: "About us", href: "/about" },
     { name: "Contact", href: "/contact" },
-  ],
-  Legal: [
-    { name: "Privacy", href: "/privacy" },
-    { name: "Terms", href: "/terms" },
   ],
 };
 
@@ -59,25 +66,52 @@ export function FooterSection() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-foreground/10">
-
-
+    <footer className="relative bg-black text-white overflow-hidden pt-20 border-t border-white/10">
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Main Footer */}
-        <div className="py-16 lg:py-24">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
-            {/* Brand Column */}
-            <div className="col-span-2">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <Image src={logo} alt="ArcenPay Logo" className="h-8 w-auto" />
-              </a>
-
-              <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                Billing infrastructure for wallet-native subscriptions, usage-based pricing, x402 payments, and agent commerce.
+        {/* Main Footer Grid */}
+        <div className="pb-16 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
+          
+          {/* Left Column (Brand Info) */}
+          <div className="col-span-12 md:col-span-5 flex flex-col justify-between">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-white mb-4 max-w-sm">
+                Billing infrastructure for on-chain payments.
+              </h2>
+              <p className="text-zinc-400 text-sm leading-relaxed max-w-md">
+                One protocol. Every payment flow. Made by humans who care about the craft.
               </p>
+            </div>
+          </div>
 
-              {/* Social Links */}
-              <div className="flex gap-6">
+          {/* Right Columns (Links) */}
+          <div className="col-span-12 md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {Object.entries(footerLinks).map(([title, links]) => (
+              <div key={title}>
+                <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-6">{title}</h3>
+                <ul className="space-y-4">
+                  {links.map((link) => (
+                    <li key={link.name}>
+                      <a
+                        href={link.href}
+                        className="text-sm text-zinc-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                      >
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {title === "Company" && (
+                  <div className="mt-6 text-[10px] sm:text-xs text-zinc-500 font-mono tracking-widest uppercase whitespace-nowrap">
+                    &copy; {currentYear} &bull; ARCENPAY &bull; ALL RIGHTS RESERVED
+                  </div>
+                )}
+              </div>
+            ))}
+            
+            {/* Connect Column */}
+            <div>
+              <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-6">Connect</h3>
+              <div className="flex gap-5 mb-12">
                 {socialLinks.map((link) => {
                   const Icon = link.icon;
                   return (
@@ -86,7 +120,7 @@ export function FooterSection() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center group"
+                      className="text-zinc-400 hover:text-white transition-colors flex items-center justify-center group"
                       aria-label={link.name}
                     >
                       <Icon className="w-5 h-5 transition-transform group-hover:-translate-y-1" />
@@ -96,39 +130,21 @@ export function FooterSection() {
               </div>
             </div>
 
-            {/* Link Columns */}
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h3 className="text-sm font-medium mb-6">{title}</h3>
-                <ul className="space-y-4">
-                  {links.map((link) => (
-                    <li key={link.name}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
-                      >
-                        {link.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
-            &copy; {currentYear} <Image src={logo} alt="ArcenPay Logo" className="h-4 w-auto opacity-50" /> ArcenPay. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              All systems operational
+        {/* Bottom Section with huge text and copyright */}
+        <div className="relative w-full mt-10 pt-16 pb-6 flex flex-col justify-end min-h-[200px] sm:min-h-[250px]">
+          
+          {/* Huge background text */}
+          <div className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden h-full flex items-end justify-center z-0">
+            <span className="font-bold text-[15vw] leading-[0.8] text-white/10 tracking-tighter font-sans select-none">
+              Arcenpay.
             </span>
           </div>
+
+
+
         </div>
       </div>
     </footer>
