@@ -137,9 +137,9 @@ export function FooterSection() {
         <div className="relative w-full mt-10 pt-16 pb-6 flex flex-col justify-end min-h-[200px] sm:min-h-[250px]">
           
           {/* Huge background text */}
-          <div className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden h-full flex items-end justify-center z-0">
-            <span className="font-bold text-[18vw] leading-[0.8] text-white/10 tracking-normal font-sans select-none">
-              ArcenPay
+          <div className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden h-full flex items-end justify-center pb-[2vw] z-0">
+            <span className="font-bold text-[18vw] leading-none text-white/10 tracking-normal font-sans select-none">
+              Arcenpay
             </span>
           </div>
 
