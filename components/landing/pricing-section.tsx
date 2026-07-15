@@ -4,8 +4,8 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
 const planLinks: Record<string, string> = {
-  Developer: "/waitlist",
-  Growth: "/waitlist",
+  Developer: "https://cal.com/arcenpay/30min",
+  Growth: "https://cal.com/arcenpay/30min",
   Enterprise: "/contact",
 };
 

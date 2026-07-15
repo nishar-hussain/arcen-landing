@@ -48,10 +48,10 @@ export function Navigation() {
         <div className="max-w-[1400px] mx-auto h-full px-4 lg:px-12 flex items-center justify-center gap-3 text-xs sm:text-sm">
           <span className="font-mono uppercase tracking-widest text-background/50">Announcement</span>
           <span className="text-background/80">
-            Waitlist is now open for teams building payment products.
+            Now available for teams building payment products.
           </span>
-          <a href="/waitlist" className="text-[rgb(0_0_255/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
-            Join waitlist
+          <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer" className="text-[rgb(0_0_255/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
+            Book a call
           </a>
         </div>
       </div>
@@ -149,7 +149,7 @@ export function Navigation() {
                 size="sm"
                 className={`bg-foreground hover:bg-foreground/90 text-background rounded-full transition-all duration-500 ${isScrolled ? "px-4 h-8 text-xs" : "px-6"}`}
               >
-                <a href="/waitlist">Join waitlist</a>
+                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
               </Button>
             </div>
 
@@ -237,7 +237,7 @@ export function Navigation() {
                 asChild
                 className="flex-1 bg-foreground text-background rounded-full h-14 text-base"
               >
-                <a href="/waitlist" onClick={() => setIsMobileMenuOpen(false)}>Join waitlist</a>
+                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>Book a call</a>
               </Button>
             </div>
           </div>
