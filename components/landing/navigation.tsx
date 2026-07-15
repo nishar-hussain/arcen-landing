@@ -51,7 +51,7 @@ export function Navigation() {
             Now available for teams building payment products.
           </span>
           <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer" className="text-[rgb(0_0_255/var(--tw-text-opacity,1))] underline underline-offset-4 transition-opacity hover:opacity-80">
-            Book a call
+            Book a demo
           </a>
         </div>
       </div>
@@ -149,7 +149,7 @@ export function Navigation() {
                 size="sm"
                 className={`bg-foreground hover:bg-foreground/90 text-background rounded-full transition-all duration-500 ${isScrolled ? "px-4 h-8 text-xs" : "px-6"}`}
               >
-                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer">Book a call</a>
+                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer">Book a demo</a>
               </Button>
             </div>
 
@@ -237,7 +237,7 @@ export function Navigation() {
                 asChild
                 className="flex-1 bg-foreground text-background rounded-full h-14 text-base"
               >
-                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>Book a call</a>
+                <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>Book a demo</a>
               </Button>
             </div>
           </div>

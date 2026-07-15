@@ -53,7 +53,7 @@ export function TestimonialsSection() {
               first.
             </h2>
             <p className="text-lg text-muted-foreground mb-10 max-w-md leading-relaxed">
-              Book a call with our team for guided onboarding and early API access.
+              Book a demo with our team for guided onboarding and early API access.
             </p>
 
             <a
@@ -62,7 +62,7 @@ export function TestimonialsSection() {
               rel="noopener noreferrer"
               className="px-6 py-3 bg-foreground text-background text-sm font-medium inline-flex items-center gap-2 group hover:bg-foreground/90 transition-colors whitespace-nowrap"
             >
-              Book a call
+              Book a demo
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>

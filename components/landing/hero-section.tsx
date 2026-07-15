@@ -99,7 +99,7 @@ export function HeroSection() {
               className="bg-foreground text-background border border-transparent hover:bg-background hover:text-foreground hover:border-foreground px-8 h-14 text-base rounded-full group transition-all duration-300"
             >
               <a href="https://cal.com/arcenpay/30min" target="_blank" rel="noopener noreferrer">
-                Book a call
+                Book a demo
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
