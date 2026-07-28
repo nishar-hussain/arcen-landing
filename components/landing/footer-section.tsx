@@ -75,7 +75,7 @@ export function FooterSection() {
           <div className="col-span-12 md:col-span-5 flex flex-col justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-white mb-4 max-w-sm">
-                Billing infrastructure for on-chain payments.
+                Billing infrastructure for on-chain subscriptions.
               </h2>
               <p className="text-zinc-400 text-sm leading-relaxed max-w-md">
                 One protocol. Every payment flow. Made by humans who care about the craft.

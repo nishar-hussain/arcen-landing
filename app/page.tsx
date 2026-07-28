@@ -3,7 +3,7 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 
-import { ProductSection } from "@/components/landing/product-section";
+
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { ComparisonSection } from "@/components/landing/comparison-section";
 import { SecuritySection } from "@/components/landing/security-section";
@@ -13,7 +13,7 @@ import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
 export const metadata: Metadata = {
-  title: 'ArcenPay — The Protocol for On-Chain Payments',
+  title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
   description:
     'ArcenPay gives wallet-native products a premium, non-custodial billing stack for subscriptions, usage-based payments, and agent commerce. Built on Base.',
   alternates: { canonical: '/' },
@@ -27,7 +27,7 @@ export default function Home() {
       <FeaturesSection />
       <ComparisonSection />
 
-      <ProductSection />
+
       <HowItWorksSection />
       <SecuritySection />
       <WhatsHappeningSection />

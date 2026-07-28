@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'ArcenPay — The Protocol for On-Chain Payments',
+    default: 'ArcenPay — The Protocol for On-Chain Subscriptions',
     template: '%s | ArcenPay',
   },
   description:
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'ArcenPay',
-    title: 'ArcenPay — The Protocol for On-Chain Payments',
+    title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
     description:
       'Full-stack billing infrastructure for crypto products. Subscriptions, usage pricing, agent commerce, and X402 micro-payments — all non-custodial, on Base.',
     images: [
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'ArcenPay — The Protocol for On-Chain Payments',
+        alt: 'ArcenPay — The Protocol for On-Chain Subscriptions',
       },
     ],
   },
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@arcenpay',
     creator: '@arcenpay',
-    title: 'ArcenPay — The Protocol for On-Chain Payments',
+    title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
     description:
       'Full-stack billing infrastructure for crypto products. Subscriptions, usage pricing, agent commerce, and X402 micro-payments.',
     images: [`${BASE_URL}/og-image.png`],

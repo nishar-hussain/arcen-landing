@@ -120,7 +120,7 @@ export function AgentBattle() {
             transform: `translateY(${taglineY}px)`
           }}
         >
-          The Protocol for On-Chain Payments
+          The Protocol for On-Chain Subscriptions
         </div>
 
       </AbsoluteFill>
