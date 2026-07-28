@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Bot } from "lucide-react";
-import { NetworkArc, WalletMetamask, TokenUSDC, TokenUSDT, TokenUNI } from '@web3icons/react';
+import { NetworkArc, WalletMetamask, TokenUSDC, TokenUSDT, NetworkStellar } from '@web3icons/react';
 import { cn } from "@/lib/utils";
 
 interface IntegrationNode {
@@ -223,7 +223,7 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
       <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={64} /></div>,
       <div key="bot" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><Bot className="w-16 h-16 text-emerald-400" /></div>,
       <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={64} /></div>,
-      <div key="uni" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUNI variant="branded" size={64} /></div>,
+      <div key="stellar" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkStellar variant="branded" size={64} /></div>,
     ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
