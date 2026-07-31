@@ -33,7 +33,7 @@ const plans = [
   {
     name: "Growth",
     description: "For teams preparing production billing",
-    price: { monthly: 99, annual: 999 },
+    price: { monthly: 29, annual: 299 },
     features: [
       "3 workspaces",
       "15 active plans",
