@@ -163,7 +163,7 @@ function PhoneScreen({ active }: { active: number }) {
                         </div>
                         <span style={{ fontSize: 12, color: "#71717a" }}>Network</span>
                       </div>
-                      <span style={{ fontSize: 12, fontWeight: 600, color: "#111" }}>Arc</span>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: "#111" }}>Stellar</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -526,7 +526,7 @@ function PhoneScreen({ active }: { active: number }) {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 5, background: "#eff6ff", borderRadius: 20, padding: "6px 10px" }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "#3b82f6" }}>Base</span>
+              <span style={{ fontSize: 11, fontWeight: 600, color: "#3b82f6" }}>Stellar</span>
             </div>
           </div>
 

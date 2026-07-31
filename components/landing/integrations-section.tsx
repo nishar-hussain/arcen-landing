@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import {
   NetworkEthereum,
-  NetworkBase,
+  NetworkStellar,
   NetworkOptimism,
   NetworkArbitrumOne,
   NetworkPolygon,
@@ -31,7 +31,7 @@ type ChainEntry = {
 
 const rowOne: ChainEntry[] = [
   { name: "Ethereum", Icon: NetworkEthereum },
-  { name: "Arc", Icon: NetworkBase },
+  { name: "Stellar", Icon: NetworkStellar },
   { name: "Optimism", Icon: NetworkOptimism },
   { name: "Arbitrum", Icon: NetworkArbitrumOne },
   { name: "Polygon", Icon: NetworkPolygon },
@@ -57,7 +57,7 @@ const rowTwo: ChainEntry[] = [
   { name: "Polygon", Icon: NetworkPolygon },
   { name: "Arbitrum", Icon: NetworkArbitrumOne },
   { name: "Optimism", Icon: NetworkOptimism },
-  { name: "Arc", Icon: NetworkBase },
+  { name: "Stellar", Icon: NetworkStellar },
   { name: "Ethereum", Icon: NetworkEthereum },
 ];
 

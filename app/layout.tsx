@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'ArcenPay gives you the full stack to build, deploy, and scale crypto payment experiences — from subscriptions and usage billing to agent commerce and X402 micro-payments.',
   keywords: [
     'crypto payments', 'on-chain payments', 'web3 billing', 'subscription billing',
-    'USDC payments', 'Base chain', 'agent payments', 'X402', 'ArcenPay',
+    'USDC payments', 'Stellar network', 'agent payments', 'X402', 'ArcenPay',
     'payment infrastructure', 'DeFi billing', 'non-custodial payments',
   ],
   authors: [{ name: 'ArcenPay', url: BASE_URL }],

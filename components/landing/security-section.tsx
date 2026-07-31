@@ -24,7 +24,7 @@ const sdkFeatures = [
 const sdkTags = ["React", "Next.js", "wagmi v2", "Tailwind", "TypeScript"];
 
 const pricingCards = [
-  { name: "Developer", price: "Free", copy: "Arc sandbox access" },
+  { name: "Developer", price: "Free", copy: "Stellar sandbox access" },
   { name: "Growth", price: "Waitlist", copy: "Full SDK + webhooks" },
   { name: "Enterprise", price: "Custom", copy: "SLA + compliance" },
 ];

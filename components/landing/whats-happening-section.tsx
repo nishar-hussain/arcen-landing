@@ -13,25 +13,25 @@ const FLEX_GROW_HOVER = [5, 2.1, 1.1,  0.52, 0.30, 0.18];
 const items = [
   {
     id: 1,
-    title: "Live on Arc testnet",
+    title: "Live on Stellar testnet",
     description:
-      "ArcenPay is bringing wallet-native recurring billing to Arc so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
-    linkText: "Arc deployment",
+      "ArcenPay is bringing wallet-native recurring billing to Stellar so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
+    linkText: "Stellar deployment",
     href: "/#how-it-works",
     component: (
-      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-white p-12 sm:p-16">
         <Image
-          src="/arc-logo.jpeg"
-          alt="Crypto Partnerships on Arc"
-          className="object-cover object-center w-full h-full"
-          width={800}
-          height={500}
+          src="/stellar-xlm-logo-full.svg"
+          alt="Crypto Partnerships on Stellar"
+          className="object-contain w-full h-auto max-w-[280px] sm:max-w-[360px] md:max-w-[420px]"
+          width={600}
+          height={150}
           priority
         />
-        <div className="absolute bottom-6 left-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-md">
-          <div className="w-2.5 h-2.5 rounded-full bg-[rgb(0_0_255)] shadow-[0_0_10px_rgba(0,0,255,0.8)] animate-pulse" />
-          <span className="text-sm font-medium text-[rgb(0_0_255)] tracking-wide">
-            Live on Arc
+        <div className="absolute bottom-6 left-8 bg-black/5 backdrop-blur-md border border-black/10 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-sm">
+          <div className="w-2.5 h-2.5 rounded-full bg-black shadow-[0_0_10px_rgba(0,0,0,0.2)] animate-pulse" />
+          <span className="text-sm font-medium text-slate-900 tracking-wide">
+            Live on Stellar
           </span>
         </div>
       </div>
