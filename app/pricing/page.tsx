@@ -17,7 +17,7 @@ export default function PricingPage() {
     <main className="relative min-h-screen overflow-x-hidden noise-overlay flex flex-col bg-background">
       <Navigation />
       
-      <div className="flex-1 pt-20">
+      <div className="flex-1 pt-28 lg:pt-36">
         <PricingSection />
       </div>
 
