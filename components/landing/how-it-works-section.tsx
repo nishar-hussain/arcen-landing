@@ -199,22 +199,21 @@ export function HowItWorksSection() {
   );
 }
 
-function FreighterIcon({ className = "w-14 h-14" }: { className?: string }) {
+function FreighterIcon({ className = "w-16 h-16" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="14" fill="#6344F5" />
       <g filter="drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.2))">
         {/* Top Key: Loop left, shaft right, teeth pointing down */}
-        <circle cx="25" cy="24" r="5" stroke="white" strokeWidth="3.5" />
-        <path d="M30 24H45" stroke="white" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M39 24V29.5" stroke="white" strokeWidth="3" strokeLinecap="round" />
-        <path d="M44 24V29.5" stroke="white" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="25" cy="24" r="5" stroke="#a78bfa" strokeWidth="3.5" />
+        <path d="M30 24H45" stroke="#a78bfa" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M39 24V29.5" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+        <path d="M44 24V29.5" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
 
         {/* Bottom Key: Loop right, shaft left, teeth pointing up */}
-        <circle cx="39" cy="40" r="5" stroke="white" strokeWidth="3.5" />
-        <path d="M34 40H19" stroke="white" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M25 40V34.5" stroke="white" strokeWidth="3" strokeLinecap="round" />
-        <path d="M20 40V34.5" stroke="white" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="39" cy="40" r="5" stroke="#a78bfa" strokeWidth="3.5" />
+        <path d="M34 40H19" stroke="#a78bfa" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M25 40V34.5" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+        <path d="M20 40V34.5" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -244,7 +243,7 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
       <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={64} /></div>,
       <div key="bot" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><Bot className="w-16 h-16 text-emerald-400" /></div>,
       <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={64} /></div>,
-      <div key="freighter" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><FreighterIcon className="w-14 h-14" /></div>,
+      <div key="freighter" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><FreighterIcon className="w-16 h-16" /></div>,
     ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
