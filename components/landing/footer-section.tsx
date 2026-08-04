@@ -48,11 +48,14 @@ const footerLinks = {
   Resources: [
     { name: "Documentation", href: "/#developers" },
     { name: "SDK Reference", href: "/#developers" },
-    { name: "Blog", href: "#" },
   ],
   Company: [
     { name: "About us", href: "/about" },
     { name: "Contact", href: "/contact" },
+  ],
+  Legal: [
+    { name: "Privacy Policy", href: "/privacy" },
+    { name: "Terms of Service", href: "/terms" },
   ],
 };
 
@@ -84,7 +87,7 @@ export function FooterSection() {
           </div>
 
           {/* Right Columns (Links) */}
-          <div className="col-span-12 md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="col-span-12 md:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-8">
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
                 <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-6">{title}</h3>

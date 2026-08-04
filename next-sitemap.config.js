@@ -7,7 +7,7 @@ module.exports = {
   priority: 0.7,
   sitemapSize: 5000,
   // Exclude client-only / form pages and API routes from sitemap
-  exclude: ['/splash', '/api/*', '/waitlist'],
+  exclude: ['/splash', '/api/*', '/waitlist', '/icon.svg', '/login'],
   robotsTxtOptions: {
     policies: [
       {

@@ -17,7 +17,7 @@ const resourcesLinks = [
   {
     name: "Documentation",
     description: "Learn how to integrate and build with ArcenPay",
-    href: "/docs",
+    href: "/#developers",
   },
   {
     name: "SDK Reference",
@@ -73,7 +73,7 @@ export function Navigation() {
               }`}
           >
             {/* Logo */}
-            <a href="#" className="flex items-center gap-2 group">
+            <a href="/" className="flex items-center gap-2 group">
               <Image
                 src={logo}
                 alt="ArcenPay Logo"
@@ -229,9 +229,11 @@ export function Navigation() {
               <Button
                 variant="outline"
                 className="flex-1 rounded-full h-14 text-base"
-                onClick={() => setIsMobileMenuOpen(false)}
+                asChild
               >
-                Sign in
+                <a href="/login" onClick={() => setIsMobileMenuOpen(false)}>
+                  Sign in
+                </a>
               </Button>
               <Button
                 asChild

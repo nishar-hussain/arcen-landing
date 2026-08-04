@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import Image from "next/image";
 import logo from "@/app/bglogo.png";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'ArcenPay',
+  description: 'ArcenPay — The Protocol for On-Chain Subscriptions',
+  alternates: { canonical: '/' },
+  robots: { index: false, follow: false },
+};
 
 export default function SplashPage() {
   return (
