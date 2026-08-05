@@ -27,7 +27,7 @@ const BASE_URL = process.env.SITE_URL || 'https://arcenpay.com';
 
 export const viewport: Viewport = {
   themeColor: '#000000',
-  colorScheme: 'dark',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
