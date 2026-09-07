@@ -125,7 +125,7 @@ export function HeroSection() {
                 { value: "99.99%", label: "settlement uptime", company: "STELLAR & BOT CHAIN" },
                 { value: "2", label: "live networks", company: "STELLAR + BOT CHAIN" },
                 { value: "<50ms", label: "x402 verification", company: "FACILITATOR" },
-                { value: "7+", label: "contracts deployed", company: "MULTI-CHAIN" },
+                { value: "7", label: "contracts deployed", company: "MULTI-CHAIN" },
                 { value: "0", label: "unresolved audit findings", company: "SECURITY" },
               ].map((stat) => (
                 <div key={`${stat.company}-${i}`} className="flex items-end gap-3 h-14">
