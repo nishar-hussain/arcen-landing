@@ -143,8 +143,8 @@ export function Navigation() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-4">
-              <a href="/login" className={`text-foreground/70 hover:text-foreground transition-all duration-500 ${isScrolled ? "text-xs" : "text-sm"}`}>
-                Sign in
+              <a href="https://app.arcenpay.com" target="_blank" rel="noopener noreferrer" className={`text-foreground/70 hover:text-foreground transition-all duration-500 ${isScrolled ? "text-xs" : "text-sm"}`}>
+                Get Started
               </a>
               <Button
                 asChild
@@ -235,8 +235,8 @@ export function Navigation() {
                 className="flex-1 rounded-full h-14 text-base"
                 asChild
               >
-                <a href="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                  Sign in
+                <a href="https://app.arcenpay.com" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>
+                  Get Started
                 </a>
               </Button>
               <Button
