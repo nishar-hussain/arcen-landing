@@ -205,7 +205,7 @@ export function DevelopersSection() {
             
             {/* Links */}
             <div className="mt-6 flex items-center gap-6 text-sm">
-              <a href="/#how-it-works" className="text-foreground hover:underline underline-offset-4">
+              <a href="https://docs.arcenpay.com/introduction" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline underline-offset-4">
                 Read the docs
               </a>
               <span className="text-foreground/20">|</span>

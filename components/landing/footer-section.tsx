@@ -46,8 +46,8 @@ const footerLinks = {
     { name: "SDK", href: "/#security" },
   ],
   Resources: [
-    { name: "Documentation", href: "/#developers" },
-    { name: "SDK Reference", href: "/#developers" },
+    { name: "Documentation", href: "https://docs.arcenpay.com/introduction" },
+    { name: "SDK Reference", href: "https://docs.arcenpay.com/sdk/react/overview" },
   ],
   Company: [
     { name: "About us", href: "/about" },
@@ -96,6 +96,8 @@ export function FooterSection() {
                     <li key={link.name}>
                       <a
                         href={link.href}
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="text-sm text-zinc-400 hover:text-white transition-colors inline-flex items-center gap-2"
                       >
                         {link.name}

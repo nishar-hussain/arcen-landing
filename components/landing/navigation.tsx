@@ -17,12 +17,12 @@ const resourcesLinks = [
   {
     name: "Documentation",
     description: "Learn how to integrate and build with ArcenPay",
-    href: "/#developers",
+    href: "https://docs.arcenpay.com/introduction",
   },
   {
     name: "SDK Reference",
-    description: "Docs coming soon",
-    href: "#",
+    description: "Explore the React SDK and components",
+    href: "https://docs.arcenpay.com/sdk/react/overview",
   },
 ];
 
@@ -122,6 +122,8 @@ export function Navigation() {
                       <a
                         key={item.name}
                         href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         onClick={() => setResourcesOpen(false)}
                         className="block px-4 py-3 rounded-xl hover:bg-foreground/5 transition-colors duration-200 group"
                       >
@@ -206,6 +208,8 @@ export function Navigation() {
                     <a
                       key={item.name}
                       href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="group"
                     >

@@ -109,7 +109,7 @@ export function HeroSection() {
               variant="outline"
               className="h-14 px-8 text-base rounded-full bg-background border border-foreground/20 text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-300"
             >
-              <a href="/#developers">View SDK docs</a>
+              <a href="https://docs.arcenpay.com/sdk/react/overview" target="_blank" rel="noopener noreferrer">View SDK docs</a>
             </Button>
           </div>
         </div>
