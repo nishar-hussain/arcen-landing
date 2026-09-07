@@ -242,10 +242,6 @@ export function PricingSection() {
           ))}
         </div>
 
-        {/* Bottom Note */}
-        <p className="mt-12 text-center text-sm text-muted-foreground">
-          All plans include x402 verification, audit logs, and Arc access.
-        </p>
       </div>
     </section>
   );
