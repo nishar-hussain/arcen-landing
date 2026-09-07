@@ -17,7 +17,7 @@ const getFlexGrow = (rank: number, isHovered: boolean) => {
 
 const items = [
   {
-    id: 1,
+    id: "stellar",
     title: "Live on Stellar testnet",
     description:
       "ArcenPay is bringing wallet-native recurring billing to Stellar so teams can launch subscription flows that settle on-chain and feel natural inside crypto products. We are also live on BOT Chain.",
@@ -43,7 +43,7 @@ const items = [
     ),
   },
   {
-    id: 2,
+    id: "bot-chain",
     title: "Live on BOT Chain",
     description:
       "ArcenPay is live on BOT Chain, bringing wallet-native recurring billing, autonomous agent payments, and seamless on-chain subscription infrastructure to the BOT Chain ecosystem.",
@@ -69,7 +69,7 @@ const items = [
     ),
   },
   {
-    id: 3,
+    id: "agent-payments",
     title: "Agent payments with controls",
     description:
       "Let agents pay for requests programmatically with defined limits, traceable settlement, and payment logic designed for machine-driven commerce.",
@@ -89,7 +89,7 @@ const items = [
     ),
   },
   {
-    id: 3,
+    id: "billing-access",
     title: "Billing tied to product access",
     description:
       "Map plans, usage rules, and entitlements to the features customers can actually use so access changes automatically when payment state changes.",
@@ -109,7 +109,7 @@ const items = [
     ),
   },
   {
-    id: 4,
+    id: "usage-monetization",
     title: "Usage-based monetization",
     description:
       "Charge for API calls, compute, or metered product activity with programmable payment authorization and on-chain settlement patterns.",
@@ -132,7 +132,7 @@ const items = [
     ),
   },
   {
-    id: 5,
+    id: "embedded-billing",
     title: "Embedded billing for your product",
     description:
       "Use ArcenPay to bring pricing, checkout, and subscription flows directly into your app, so billing feels like part of the product instead of a separate system.",
@@ -152,7 +152,7 @@ const items = [
     ),
   },
   {
-    id: 6,
+    id: "subscription-state",
     title: "Subscription state your team can trust",
     description:
       "Keep renewals, plan changes, and account status visible in one flow so support, finance, and product teams can work from the same billing state.",
