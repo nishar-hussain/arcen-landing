@@ -32,6 +32,7 @@ type ChainEntry = {
 const rowOne: ChainEntry[] = [
   { name: "Ethereum", Icon: NetworkEthereum },
   { name: "Stellar", Icon: NetworkStellar },
+  { name: "BOT Chain", logoSrc: "/bot-chain-logo-hd.png" },
   { name: "Optimism", Icon: NetworkOptimism },
   { name: "Arbitrum", Icon: NetworkArbitrumOne },
   { name: "Polygon", Icon: NetworkPolygon },
@@ -57,6 +58,7 @@ const rowTwo: ChainEntry[] = [
   { name: "Polygon", Icon: NetworkPolygon },
   { name: "Arbitrum", Icon: NetworkArbitrumOne },
   { name: "Optimism", Icon: NetworkOptimism },
+  { name: "BOT Chain", logoSrc: "/bot-chain-logo-hd.png" },
   { name: "Stellar", Icon: NetworkStellar },
   { name: "Ethereum", Icon: NetworkEthereum },
 ];

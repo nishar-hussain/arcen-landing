@@ -6,16 +6,21 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { motion } from "motion/react";
 
-// Flex-grow values per rank slot (rank 0 = active/big … rank 5 = thinnest sliver)
-const FLEX_GROW =       [5, 1.7, 0.85, 0.32, 0.18, 0.10];
-const FLEX_GROW_HOVER = [5, 2.1, 1.1,  0.52, 0.30, 0.18];
+// Flex-grow values per rank slot (rank 0 = active/big … rank 6 = thinnest sliver)
+const FLEX_GROW =       [5, 1.7, 0.85, 0.38, 0.22, 0.14, 0.08];
+const FLEX_GROW_HOVER = [5, 2.1, 1.1,  0.52, 0.30, 0.20, 0.12];
+
+const getFlexGrow = (rank: number, isHovered: boolean) => {
+  const arr = isHovered ? FLEX_GROW_HOVER : FLEX_GROW;
+  return arr[rank] ?? arr[arr.length - 1];
+};
 
 const items = [
   {
     id: 1,
     title: "Live on Stellar testnet",
     description:
-      "ArcenPay is bringing wallet-native recurring billing to Stellar so teams can launch subscription flows that settle on-chain and feel natural inside crypto products.",
+      "ArcenPay is bringing wallet-native recurring billing to Stellar so teams can launch subscription flows that settle on-chain and feel natural inside crypto products. We are also live on BOT Chain.",
     linkText: "Stellar deployment",
     href: "/#how-it-works",
     component: (
@@ -39,6 +44,32 @@ const items = [
   },
   {
     id: 2,
+    title: "Live on BOT Chain",
+    description:
+      "ArcenPay is live on BOT Chain, bringing wallet-native recurring billing, autonomous agent payments, and seamless on-chain subscription infrastructure to the BOT Chain ecosystem.",
+    linkText: "BOT Chain deployment",
+    href: "/#how-it-works",
+    component: (
+      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-black p-12 sm:p-16 select-none">
+        <Image
+          src="/bot-chain-logo-transparent-hd.png"
+          alt="ArcenPay live on BOT Chain"
+          className="object-contain w-full h-auto max-w-[280px] sm:max-w-[360px] md:max-w-[420px]"
+          width={1185}
+          height={297}
+          priority
+        />
+        <div className="absolute bottom-6 left-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-sm z-20">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#10a37f] shadow-[0_0_10px_#10a37f] animate-pulse" />
+          <span className="text-sm font-medium text-white tracking-wide">
+            Live on BOT Chain
+          </span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 3,
     title: "Agent payments with controls",
     description:
       "Let agents pay for requests programmatically with defined limits, traceable settlement, and payment logic designed for machine-driven commerce.",
@@ -142,11 +173,11 @@ const items = [
   },
 ];
 
-const N = items.length; // 6
+const N = items.length;
 
 export function WhatsHappeningSection() {
   // `order` = display order left→right. order[0] is always active (big card).
-  const [order, setOrder] = useState<number[]>([0, 1, 2, 3, 4, 5]);
+  const [order, setOrder] = useState<number[]>(() => items.map((_, i) => i));
   const [hovered, setHovered] = useState<number | null>(null);
 
   // Rotate left by 1: old first wraps to last → infinite next loop
@@ -177,7 +208,7 @@ export function WhatsHappeningSection() {
               What teams can build
             </h2>
             <p className="text-[20px] lg:text-[24px] text-slate-500">
-              Explore the wallet-native billing and access flows ArcenPay is designed to power.
+              Explore the wallet-native billing and access flows ArcenPay is designed to power across Stellar, BOT Chain, and beyond.
             </p>
           </div>
           <div className="flex items-center gap-2 pb-2 scale-90 md:scale-100 origin-right">
@@ -200,7 +231,7 @@ export function WhatsHappeningSection() {
 
         {/*
           Stripe-style infinite accordion gallery.
-          - All 6 cards always in DOM, rendered in `order` sequence.
+          - All cards always in DOM, rendered in `order` sequence.
           - DOM position = rank → only flexGrow changes, never DOM moves.
           - Inline style flexGrow gives browser exact numeric value to transition.
           - Clicking rank p rotates order left by p → old first always → last.
@@ -210,7 +241,7 @@ export function WhatsHappeningSection() {
           onMouseLeave={() => setHovered(null)}
         >
           {/*
-            Items stay in FIXED DOM order (0-5) so React never moves nodes.
+            Items stay in FIXED DOM order so React never moves nodes.
             Visual order comes from CSS `order` property.
             Motion `layout` FLIP-animates both position + size → silky smooth.
           */}
@@ -218,7 +249,7 @@ export function WhatsHappeningSection() {
             const rank = order.indexOf(idx); // visual rank: 0=active/big
             const isActive = rank === 0;
             const isHovered = hovered === idx && !isActive;
-            const fg = isHovered ? FLEX_GROW_HOVER[rank] : FLEX_GROW[rank];
+            const fg = getFlexGrow(rank, isHovered);
 
             return (
               <motion.div
