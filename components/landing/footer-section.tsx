@@ -75,7 +75,112 @@ export function FooterSection() {
         <div className="pb-16 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Left Column (Brand Info) */}
-          <div className="col-span-12 md:col-span-5 flex flex-col justify-between">
+          <div className="col-span-12 md:col-span-5 flex flex-col gap-8">
+
+            {/* Proof on Bot Mainnet Card */}
+            <div
+              style={{
+                background: "rgba(255,255,255,0.04)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "12px",
+                padding: "20px 24px",
+                fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
+                maxWidth: "380px",
+              }}
+            >
+              <p
+                style={{
+                  fontSize: "10px",
+                  letterSpacing: "0.18em",
+                  color: "#6b7280",
+                  textTransform: "uppercase",
+                  marginBottom: "16px",
+                  fontWeight: 600,
+                }}
+              >
+                Proof on Bot Mainnet
+              </p>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                {[
+                  { label: "Chain ID", value: "677" },
+                  {
+                    label: "Registry Address",
+                    value: "0x2cd561589678ca42b09c44b78",
+                    isAddress: true,
+                  },
+                  {
+                    label: "Latest Receipt",
+                    value: "0x7a04e11a2931…783bef5215f7",
+                    isAddress: true,
+                  },
+                ].map(({ label, value, isAddress }) => (
+                  <div
+                    key={label}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "130px 1fr",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: "9px",
+                        letterSpacing: "0.15em",
+                        color: "#6b7280",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {label}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: "11px",
+                        color: isAddress ? "#34d399" : "#e5e7eb",
+                        wordBreak: "break-all",
+                      }}
+                    >
+                      {value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <a
+                href="https://botscan.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  marginTop: "16px",
+                  fontSize: "10px",
+                  color: "#34d399",
+                  textDecoration: "none",
+                  letterSpacing: "0.05em",
+                  transition: "opacity 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.7")}
+                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+              >
+                View transaction on BOTScan
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </a>
+            </div>
+
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-white mb-4 max-w-sm">
                 Billing infrastructure for on-chain subscriptions.
