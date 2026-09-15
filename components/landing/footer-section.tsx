@@ -80,92 +80,162 @@ export function FooterSection() {
             {/* Proof on Bot Mainnet Card */}
             <div
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(255, 255, 255, 0.03)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
                 borderRadius: "12px",
                 padding: "20px 24px",
                 fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
-                maxWidth: "380px",
+                width: "100%",
+                maxWidth: "640px",
               }}
             >
               <p
                 style={{
-                  fontSize: "10px",
-                  letterSpacing: "0.18em",
-                  color: "#6b7280",
+                  fontSize: "11px",
+                  letterSpacing: "0.15em",
+                  color: "#ffffff",
                   textTransform: "uppercase",
-                  marginBottom: "16px",
-                  fontWeight: 600,
+                  marginBottom: "18px",
+                  fontWeight: 700,
                 }}
               >
-                Proof on Bot Mainnet
+                PROOF ON BOT MAINNET
               </p>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {[
-                  { label: "Chain ID", value: "677" },
-                  { label: "PlanFactory", value: "0x09fD8422638F4d6eA05F6Dcb2FB15Bea6eC59f41", isAddress: true },
-                  { label: "FeeCollector", value: "0x17375ec258cDABEB491AB9ae3F78428BC26Aa382", isAddress: true },
-                  { label: "SubscriptionRegistry", value: "0xea549C49A1A97faC398F977BCC0D65256c5419d9", isAddress: true },
-                  { label: "SessionVault", value: "0x118C32C629F47109CF21a306A72c447127084CF4", isAddress: true },
-                  { label: "ZKUsageVerifier", value: "0x0694CB91b9399869ecB5942EF40AbD6C835Ba83a", isAddress: true },
-                  { label: "ERC7579AutopayModule", value: "0xB240841d1c886455aC0620bB0A0AE1C194f3e275", isAddress: true },
-                  { label: "MirrorRegistry", value: "0xE8E068FC93E9687c7D85d303312Ac13806e73e2F", isAddress: true },
-                ].map(({ label, value, isAddress }) => (
-                  <div
-                    key={label}
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "16px",
+                  }}
+                >
+                  <span
                     style={{
-                      display: "grid",
-                      gridTemplateColumns: "130px 1fr",
-                      alignItems: "center",
-                      gap: "8px",
+                      fontSize: "11px",
+                      letterSpacing: "0.15em",
+                      color: "#6b7280",
+                      textTransform: "uppercase",
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    <span
-                      style={{
-                        fontSize: "9px",
-                        letterSpacing: "0.15em",
-                        color: "#6b7280",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {label}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        color: isAddress ? "#34d399" : "#e5e7eb",
-                        wordBreak: "break-all",
-                      }}
-                    >
-                      {value}
-                    </span>
-                  </div>
-                ))}
+                    CHAIN ID
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      color: "#34d399",
+                    }}
+                  >
+                    677
+                  </span>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "16px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      letterSpacing: "0.15em",
+                      color: "#6b7280",
+                      textTransform: "uppercase",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    REGISTRY ADDRESS
+                  </span>
+                  <a
+                    href="https://scan.botchain.ai/address/0xea549C49A1A97faC398F977BCC0D65256c5419d9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontSize: "11px",
+                      color: "#34d399",
+                      textDecoration: "none",
+                      wordBreak: "break-all",
+                      textAlign: "right",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
+                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                  >
+                    0xea549C49A1A97faC398F977BCC0D65256c5419d9
+                  </a>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "16px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      letterSpacing: "0.15em",
+                      color: "#6b7280",
+                      textTransform: "uppercase",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    LATEST RECEIPT
+                  </span>
+                  <a
+                    href="https://scan.botchain.ai/tx/0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontSize: "11px",
+                      color: "#34d399",
+                      textDecoration: "none",
+                      wordBreak: "break-all",
+                      textAlign: "right",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
+                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                  >
+                    0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2
+                  </a>
+                </div>
               </div>
 
+              <div
+                style={{
+                  borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                  marginTop: "16px",
+                  marginBottom: "14px",
+                }}
+              />
+
               <a
-                href="https://scan.botchain.ai/"
+                href="https://scan.botchain.ai/tx/0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "4px",
-                  marginTop: "16px",
-                  fontSize: "10px",
+                  gap: "6px",
+                  fontSize: "11px",
                   color: "#34d399",
                   textDecoration: "none",
                   letterSpacing: "0.05em",
                   transition: "opacity 0.2s",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.7")}
+                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
               >
                 View transaction on BOTScan
                 <svg
-                  width="10"
-                  height="10"
+                  width="11"
+                  height="11"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
