@@ -104,16 +104,13 @@ export function FooterSection() {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {[
                   { label: "Chain ID", value: "677" },
-                  {
-                    label: "Registry Address",
-                    value: "0x2cd561589678ca42b09c44b78",
-                    isAddress: true,
-                  },
-                  {
-                    label: "Latest Receipt",
-                    value: "0x7a04e11a2931…783bef5215f7",
-                    isAddress: true,
-                  },
+                  { label: "PlanFactory", value: "0x09fD8422638F4d6eA05F6Dcb2FB15Bea6eC59f41", isAddress: true },
+                  { label: "FeeCollector", value: "0x17375ec258cDABEB491AB9ae3F78428BC26Aa382", isAddress: true },
+                  { label: "SubscriptionRegistry", value: "0xea549C49A1A97faC398F977BCC0D65256c5419d9", isAddress: true },
+                  { label: "SessionVault", value: "0x118C32C629F47109CF21a306A72c447127084CF4", isAddress: true },
+                  { label: "ZKUsageVerifier", value: "0x0694CB91b9399869ecB5942EF40AbD6C835Ba83a", isAddress: true },
+                  { label: "ERC7579AutopayModule", value: "0xB240841d1c886455aC0620bB0A0AE1C194f3e275", isAddress: true },
+                  { label: "MirrorRegistry", value: "0xE8E068FC93E9687c7D85d303312Ac13806e73e2F", isAddress: true },
                 ].map(({ label, value, isAddress }) => (
                   <div
                     key={label}
@@ -148,7 +145,7 @@ export function FooterSection() {
               </div>
 
               <a
-                href="https://botscan.io"
+                href="https://scan.botchain.ai/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
