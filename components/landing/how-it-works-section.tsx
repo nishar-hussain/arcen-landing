@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Bot } from "lucide-react";
-import { WalletMetamask, TokenUSDC, TokenUSDT, NetworkStellar } from '@web3icons/react';
+import { WalletMetamask, TokenUSDC, TokenUSDT, NetworkStellar, NetworkSolana, WalletPhantom } from '@web3icons/react';
 import { cn } from "@/lib/utils";
 
 interface IntegrationNode {
@@ -260,12 +260,14 @@ function IntegrationNodeComponent({ node, delay, isVisible }: { node: Integratio
   if (node.type === "app-grid") {
     const gridItems = [
       <div key="stellar-main" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkStellar variant="background" size={60} /></div>,
-      <div key="botchain" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08] p-2"><BotChainIcon className="w-14 h-14 drop-shadow-[0_0_10px_rgba(16,163,127,0.3)]" /></div>,
-      <div key="bo-wallet" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08] p-2"><BoWalletIcon className="w-14 h-14 drop-shadow-[0_0_10px_rgba(255,102,0,0.25)]" /></div>,
+      <div key="solana" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><NetworkSolana variant="branded" size={60} /></div>,
+      <div key="phantom" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletPhantom variant="branded" size={60} /></div>,
       <div key="usdc" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDC variant="branded" size={64} /></div>,
       <div key="mm" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><WalletMetamask variant="branded" size={64} /></div>,
-      <div key="freighter" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><FreighterIcon className="w-16 h-16" /></div>,
       <div key="usdt" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><TokenUSDT variant="branded" size={64} /></div>,
+      <div key="freighter" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08]"><FreighterIcon className="w-16 h-16" /></div>,
+      <div key="botchain" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08] p-2"><BotChainIcon className="w-14 h-14 drop-shadow-[0_0_10px_rgba(16,163,127,0.3)]" /></div>,
+      <div key="bo-wallet" className="bg-[#0f1117] w-full h-full rounded-lg flex items-center justify-center border border-white/[0.08] p-2"><BoWalletIcon className="w-14 h-14 drop-shadow-[0_0_10px_rgba(255,102,0,0.25)]" /></div>,
     ];
     return (
       <foreignObject x={node.x} y={node.y} width={node.width} height={node.height} className="pointer-events-auto">
