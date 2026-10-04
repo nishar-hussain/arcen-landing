@@ -24,6 +24,11 @@ const resourcesLinks = [
     description: "Explore the React SDK and components",
     href: "https://docs.arcenpay.com/sdk/react/overview",
   },
+  {
+    name: "Litepaper",
+    description: "The thesis, architecture, and economics of ArcenPay",
+    href: "/litepaper",
+  },
 ];
 
 export function Navigation() {

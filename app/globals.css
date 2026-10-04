@@ -261,4 +261,5 @@
   .animate-hero-stats {
     animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
   }
-}
+
+  }

@@ -48,6 +48,7 @@ const footerLinks = {
   Resources: [
     { name: "Documentation", href: "https://docs.arcenpay.com/introduction" },
     { name: "SDK Reference", href: "https://docs.arcenpay.com/sdk/react/overview" },
+    { name: "Litepaper", href: "/litepaper" },
   ],
   Company: [
     { name: "About us", href: "/about" },

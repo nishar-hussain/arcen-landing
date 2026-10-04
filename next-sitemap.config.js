@@ -25,6 +25,7 @@ module.exports = {
     // Core marketing pages
     { loc: '/pricing',  changefreq: 'weekly',  priority: 0.9, lastmod: new Date().toISOString() },
     { loc: '/about',    changefreq: 'monthly', priority: 0.8, lastmod: new Date().toISOString() },
+    { loc: '/litepaper', changefreq: 'monthly', priority: 0.7, lastmod: new Date().toISOString() },
     { loc: '/contact',  changefreq: 'monthly', priority: 0.7, lastmod: new Date().toISOString() },
     // Legal
     { loc: '/privacy',  changefreq: 'yearly',  priority: 0.3, lastmod: new Date().toISOString() },
