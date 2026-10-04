@@ -7,6 +7,7 @@ import { BlockQuote } from "@/components/litepaper/block-quote";
 import { CodeBlock } from "@/components/litepaper/code-block";
 import { Equation } from "@/components/litepaper/equation";
 import { Notation } from "@/components/litepaper/notation";
+import { LitepaperFigure } from "@/components/litepaper/litepaper-figure";
 
 export const metadata: Metadata = {
   title: 'Litepaper',
@@ -288,36 +289,22 @@ export default function LitepaperPage() {
             </p>
             <p className="text-gray-600 leading-[1.8]">
               The payment flow is dual-mode by design — the same checkout serves a
-              human in a browser and an agent fetching a machine-readable spec:
+              human in a browser and an agent fetching a machine-readable spec. The
+              human subscription lifecycle and the autonomous agent lifecycle run
+              through the same platform pipeline:
             </p>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 font-mono text-sm text-gray-500 overflow-x-auto">
-              <div className="flex flex-col gap-5">
-                <div>
-                  <p className="text-gray-900 font-medium mb-1.5">
-                    CUSTOMER · BROWSER / WALLET
-                  </p>
-                  <p>└─ ArcenEmbed / Hosted Checkout (/pay/[slug])</p>
-                  <p className="pl-4">└─ Approves stablecoins</p>
-                  <p className="pl-4">└─ ERC7579AutopayModule executes transfer</p>
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium mb-1.5">
-                    AI AGENT · AUTONOMOUS SYSTEM
-                  </p>
-                  <p>└─ Fetches machine-readable spec: /pay/[slug]/spec</p>
-                  <p className="pl-4">└─ ArcenAuth validates mandate &amp; policy</p>
-                  <p className="pl-4">└─ ArcenAgent signs transfer or escrow reserve</p>
-                </div>
-                <div>
-                  <p className="text-gray-900 font-medium mb-1.5">
-                    ARCENPAY PLATFORM
-                  </p>
-                  <p>├─ Ingests billing event with strict idempotency</p>
-                  <p>├─ Issues paid charge invoice &amp; updates subscription</p>
-                  <p>└─ Dispatches HMAC-signed webhooks to provider server</p>
-                </div>
-              </div>
-            </div>
+            <LitepaperFigure
+              num="Fig. 1"
+              src="/litepaper/subscription-lifecycle.svg"
+              alt="ArcenPay subscription lifecycle sequence diagram"
+              caption="Subscription lifecycle: activation, USDC payment, renewal, upgrade, downgrade, cancellation, and webhooks."
+            />
+            <LitepaperFigure
+              num="Fig. 2"
+              src="/litepaper/agent-lifecycle.svg"
+              alt="ArcenPay autonomous agent payment lifecycle sequence diagram"
+              caption="Agent lifecycle: configuration and budget guardrails, ArcenAuth mandate, x402 payment, verification, and settlement."
+            />
             <p className="text-gray-600 leading-[1.8]">
               Five contracts enforce the system on-chain. Addresses are
               centralized in the platform core and resolved automatically by all

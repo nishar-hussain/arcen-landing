@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 2015" aria-labelledby="title desc">
+  <title>ArcenPay customer billing lifecycle</title>
+  <desc id="desc">A sequence diagram showing Arc Testnet subscription setup, Circle USDC activation, upgrade, downgrade, renewal, cancellation, webhooks, invoices, x402-aware facilitator jobs, and entitlement updates.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .panel { fill: #f8fafc; stroke: #d9dee7; }
+    .bar { fill: #303236; stroke: #303236; }
+    .box { fill: #ffffff; stroke: #71717a; }
+    .lane { stroke: #c8ccd3; stroke-width: 2; }
+    .arrow { stroke: #8b929d; stroke-width: 2.2; fill: none; }
+    .dash { stroke-dasharray: 7 7; }
+    .actor { stroke: #4b5563; stroke-width: 2.5; fill: none; }
+    .num { fill: #ffffff; stroke: #8b929d; stroke-width: 1.5; }
+    .text { fill: #111827; font-family: Inter, Arial, sans-serif; font-size: 20px; }
+    .small { fill: #374151; font-family: Inter, Arial, sans-serif; font-size: 17px; }
+    .barText { fill: #f4f4f5; font-family: Inter, Arial, sans-serif; font-size: 19px; font-weight: 650; }
+    .numText { fill: #111827; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f1012; }
+      .panel { fill: #181a1d; stroke: #3f4147; }
+      .bar { fill: #3a3d40; stroke: #3a3d40; }
+      .box { fill: #1a1c1f; stroke: #a1a1aa; }
+      .lane { stroke: #b8bcc4; }
+      .arrow { stroke: #c9ccd2; }
+      .actor { stroke: #d4d4d8; }
+      .num { fill: #e4e4e7; stroke: #d4d4d8; }
+      .text, .small, .barText { fill: #f4f4f5; }
+      .numText { fill: #111113; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8b929d"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1380" height="2015" rx="18"/>
+
+  
+  <rect class="panel" x="70" y="156" width="470" height="145"/>
+  <rect class="panel" x="70" y="322" width="1230" height="286"/>
+  <rect class="panel" x="70" y="626" width="1230" height="318"/>
+  <rect class="panel" x="70" y="962" width="1230" height="340"/>
+  <rect class="panel" x="70" y="1320" width="1230" height="250"/>
+  <rect class="panel" x="70" y="1588" width="1230" height="190"/>
+
+  
+  <line class="lane" x1="150" y1="130" x2="150" y2="1865"/>
+  <line class="lane" x1="430" y1="96" x2="430" y2="1865"/>
+  <line class="lane" x1="710" y1="96" x2="710" y2="1865"/>
+  <line class="lane" x1="980" y1="96" x2="980" y2="1865"/>
+  <line class="lane" x1="1240" y1="130" x2="1240" y2="1865"/>
+
+  
+  <circle class="actor" cx="150" cy="58" r="18"/>
+  <path class="actor" d="M150 76 V116 M120 94 H180 M150 116 L125 144 M150 116 L175 144"/>
+  <text class="text" x="150" y="154" text-anchor="middle">Customer</text>
+
+  <rect class="box" x="320" y="42" width="220" height="72" rx="4"/>
+  <text class="text" x="430" y="72" text-anchor="middle">Checkout</text>
+  <text class="small" x="430" y="96" text-anchor="middle">ArcenEmbed / API</text>
+
+  <rect class="box" x="600" y="42" width="220" height="72" rx="4"/>
+  <text class="text" x="710" y="72" text-anchor="middle">Arc contracts</text>
+  <text class="small" x="710" y="96" text-anchor="middle">Circle USDC</text>
+
+  <rect class="box" x="880" y="42" width="220" height="72" rx="4"/>
+  <text class="text" x="990" y="72" text-anchor="middle">Facilitator</text>
+  <text class="small" x="990" y="96" text-anchor="middle">renewals + x402</text>
+
+  <circle class="actor" cx="1240" cy="58" r="18"/>
+  <path class="actor" d="M1240 76 V116 M1210 94 H1270 M1240 116 L1215 144 M1240 116 L1265 144"/>
+  <text class="text" x="1240" y="154" text-anchor="middle">Merchant app</text>
+
+  
+  <rect class="bar" x="100" y="178" width="410" height="52"/>
+  <text class="barText" x="305" y="211" text-anchor="middle">Setup (one-time)</text>
+  <line class="arrow" x1="150" y1="272" x2="705" y2="272" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="150" cy="272" r="15"/>
+  <text class="numText" x="150" y="272">1</text>
+  <text class="small" x="425" y="254" text-anchor="middle">Approve Circle USDC / connect billing wallet</text>
+
+  
+  <rect class="bar" x="100" y="346" width="410" height="52"/>
+  <text class="barText" x="305" y="379" text-anchor="middle">Subscribe</text>
+  <line class="arrow" x1="150" y1="456" x2="425" y2="456" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="150" cy="456" r="15"/>
+  <text class="numText" x="150" y="456">2</text>
+  <text class="small" x="290" y="438" text-anchor="middle">Select plan</text>
+
+  <line class="arrow" x1="430" y1="520" x2="705" y2="520" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="430" cy="520" r="15"/>
+  <text class="numText" x="430" y="520">3</text>
+  <text class="small" x="565" y="502" text-anchor="middle">Create subscription on Arc</text>
+
+  <line class="arrow" x1="710" y1="575" x2="1235" y2="575" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="575" r="15"/>
+  <text class="numText" x="710" y="575">4</text>
+  <text class="small" x="980" y="557" text-anchor="middle">First payment (Circle USDC)</text>
+
+  <line class="arrow dash" x1="710" y1="620" x2="975" y2="620" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="620" r="15"/>
+  <text class="numText" x="710" y="620">5</text>
+  <text class="small" x="845" y="602" text-anchor="middle">subscription.minted event</text>
+
+  <line class="arrow dash" x1="980" y1="645" x2="1235" y2="645" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="645" r="15"/>
+  <text class="numText" x="980" y="645">6</text>
+  <text class="small" x="1110" y="627" text-anchor="middle">Webhook + invoice + access</text>
+
+  
+  <rect class="bar" x="100" y="660" width="410" height="52"/>
+  <text class="barText" x="305" y="693" text-anchor="middle">Upgrade (immediate)</text>
+  <line class="arrow" x1="150" y1="760" x2="425" y2="760" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="150" cy="760" r="15"/>
+  <text class="numText" x="150" y="760">7</text>
+  <text class="small" x="290" y="742" text-anchor="middle">Choose higher plan</text>
+
+  <line class="arrow" x1="430" y1="820" x2="705" y2="820" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="430" cy="820" r="15"/>
+  <text class="numText" x="430" y="820">8</text>
+  <text class="small" x="565" y="802" text-anchor="middle">Prorated upgrade charge</text>
+
+  <line class="arrow" x1="710" y1="875" x2="1235" y2="875" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="875" r="15"/>
+  <text class="numText" x="710" y="875">9</text>
+  <text class="small" x="980" y="857" text-anchor="middle">Prorated payment (Circle USDC)</text>
+
+  <line class="arrow dash" x1="710" y1="930" x2="975" y2="930" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="930" r="15"/>
+  <text class="numText" x="710" y="930">10</text>
+  <text class="small" x="845" y="912" text-anchor="middle">company.plan.changed event</text>
+
+  <line class="arrow dash" x1="980" y1="955" x2="1235" y2="955" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="955" r="15"/>
+  <text class="numText" x="980" y="955">11</text>
+  <text class="small" x="1110" y="937" text-anchor="middle">Webhook + new access</text>
+
+  
+  <rect class="bar" x="100" y="996" width="410" height="52"/>
+  <text class="barText" x="305" y="1029" text-anchor="middle">Downgrade (period end)</text>
+  <line class="arrow" x1="150" y1="1090" x2="425" y2="1090" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="150" cy="1090" r="15"/>
+  <text class="numText" x="150" y="1090">12</text>
+  <text class="small" x="290" y="1072" text-anchor="middle">Choose lower plan</text>
+
+  <line class="arrow" x1="430" y1="1150" x2="705" y2="1150" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="430" cy="1150" r="15"/>
+  <text class="numText" x="430" y="1150">13</text>
+  <text class="small" x="565" y="1132" text-anchor="middle">Schedule for currentPeriodEnd</text>
+
+  <line class="arrow dash" x1="430" y1="1210" x2="1235" y2="1210" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="430" cy="1210" r="15"/>
+  <text class="numText" x="430" y="1210">14</text>
+  <text class="small" x="820" y="1192" text-anchor="middle">Current access stays active until period end</text>
+
+  <line class="arrow" x1="980" y1="1270" x2="705" y2="1270" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="1270" r="15"/>
+  <text class="numText" x="980" y="1270">15</text>
+  <text class="small" x="840" y="1252" text-anchor="middle">Apply downgrade at period end</text>
+
+  <line class="arrow dash" x1="980" y1="1310" x2="1235" y2="1310" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="1310" r="15"/>
+  <text class="numText" x="980" y="1310">16</text>
+  <text class="small" x="1110" y="1292" text-anchor="middle">Webhook + lower-plan access</text>
+
+  
+  <rect class="bar" x="100" y="1350" width="1210" height="54"/>
+  <text class="barText" x="705" y="1384" text-anchor="middle">Next billing date</text>
+  <line class="arrow" x1="980" y1="1452" x2="715" y2="1452" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="1452" r="15"/>
+  <text class="numText" x="980" y="1452">17</text>
+  <text class="small" x="840" y="1434" text-anchor="middle">Renew active subscription</text>
+
+  <line class="arrow" x1="710" y1="1508" x2="1235" y2="1508" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="1508" r="15"/>
+  <text class="numText" x="710" y="1508">18</text>
+  <text class="small" x="980" y="1490" text-anchor="middle">Recurring payment (Circle USDC)</text>
+
+  <line class="arrow dash" x1="710" y1="1550" x2="975" y2="1550" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="1550" r="15"/>
+  <text class="numText" x="710" y="1550">19</text>
+  <text class="small" x="845" y="1532" text-anchor="middle">subscription.renewed event</text>
+
+  <line class="arrow dash" x1="980" y1="1580" x2="1235" y2="1580" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="1580" r="15"/>
+  <text class="numText" x="980" y="1580">20</text>
+  <text class="small" x="1110" y="1562" text-anchor="middle">Webhook + renewal invoice</text>
+
+  
+  <rect class="bar" x="100" y="1622" width="410" height="52"/>
+  <text class="barText" x="305" y="1655" text-anchor="middle">Cancel</text>
+  <line class="arrow" x1="150" y1="1702" x2="425" y2="1702" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="150" cy="1702" r="15"/>
+  <text class="numText" x="150" y="1702">21</text>
+  <text class="small" x="290" y="1684" text-anchor="middle">Cancel subscription</text>
+
+  <line class="arrow" x1="430" y1="1740" x2="705" y2="1740" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="430" cy="1740" r="15"/>
+  <text class="numText" x="430" y="1740">22</text>
+  <text class="small" x="565" y="1722" text-anchor="middle">Stop future billing</text>
+
+  <line class="arrow dash" x1="710" y1="1795" x2="975" y2="1795" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="710" cy="1795" r="15"/>
+  <text class="numText" x="710" y="1795">23</text>
+  <text class="small" x="845" y="1777" text-anchor="middle">company.plan.cancelled event</text>
+
+  <line class="arrow dash" x1="980" y1="1840" x2="1235" y2="1840" marker-end="url(#arrowhead)"/>
+  <circle class="num" cx="980" cy="1840" r="15"/>
+  <text class="numText" x="980" y="1840">24</text>
+  <text class="small" x="1110" y="1822" text-anchor="middle">Webhook + final access update</text>
+
+  
+  <circle class="actor" cx="150" cy="1875" r="18"/>
+  <path class="actor" d="M150 1893 V1933 M120 1911 H180 M150 1933 L125 1961 M150 1933 L175 1961"/>
+  <text class="text" x="150" y="1971" text-anchor="middle">Customer</text>
+
+  <rect class="box" x="320" y="1859" width="220" height="72" rx="4"/>
+  <text class="text" x="430" y="1889" text-anchor="middle">Checkout</text>
+  <text class="small" x="430" y="1913" text-anchor="middle">ArcenEmbed / API</text>
+
+  <rect class="box" x="600" y="1859" width="220" height="72" rx="4"/>
+  <text class="text" x="710" y="1889" text-anchor="middle">Arc contracts</text>
+  <text class="small" x="710" y="1913" text-anchor="middle">Circle USDC</text>
+
+  <rect class="box" x="880" y="1859" width="220" height="72" rx="4"/>
+  <text class="text" x="990" y="1889" text-anchor="middle">Facilitator</text>
+  <text class="small" x="990" y="1913" text-anchor="middle">renewals + x402</text>
+
+  <circle class="actor" cx="1240" cy="1875" r="18"/>
+  <path class="actor" d="M1240 1893 V1933 M1210 1911 H1270 M1240 1933 L1215 1961 M1240 1933 L1265 1961"/>
+  <text class="text" x="1240" y="1971" text-anchor="middle">Merchant app</text>
+</svg>
