@@ -7,7 +7,7 @@ const stackLayers = [
     name: "EVM Mainnets",
     role: "Settlement Layer",
     status: "Active",
-    detail: "Live finality on Stellar, Ethereum, and supported chains",
+    detail: "Live settlement on BOT Chain, Stellar, Solana, and Arc",
   },
   {
     name: "EVM Testnets",

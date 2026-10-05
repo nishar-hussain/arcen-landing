@@ -20,7 +20,7 @@ pnpm add @arcenpay/sdk @arcenpay/react @arcenpay/agent`,
 
 function App() {
   return (
-    <ArcenPayProvider chainId={84532} apiKey="ap_live_...">
+    <ArcenPayProvider chainId={677} apiKey="ap_live_...">
       <CheckoutModal
         planId="pro-monthly"
         onSuccess={(r) => redirect('/dashboard')}

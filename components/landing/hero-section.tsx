@@ -122,8 +122,8 @@ export function HeroSection() {
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex gap-16">
               {[
-                { value: "99.99%", label: "settlement uptime", company: "STELLAR & BOT CHAIN" },
-                { value: "2", label: "live networks", company: "STELLAR + BOT CHAIN" },
+                { value: "99.99%", label: "settlement uptime", company: "MULTI-CHAIN" },
+                { value: "4", label: "networks live", company: "BOT · STELLAR · SOLANA · ARC" },
                 { value: "<50ms", label: "x402 verification", company: "FACILITATOR" },
                 { value: "7", label: "contracts deployed", company: "MULTI-CHAIN" },
                 { value: "0", label: "unresolved audit findings", company: "SECURITY" },

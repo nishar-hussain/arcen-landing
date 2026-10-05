@@ -94,12 +94,12 @@ export function PricingSection() {
             Pricing
           </span>
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight text-foreground mb-6">
-            Start on Stellar & BOT Chain.
+            One billing layer. Four mainnets.
             <br />
             <span className="text-stroke">Scale when billing becomes real.</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            Use the free tier to build on Stellar and BOT Chain. Upgrade when you need production workflows, webhooks, invoices, team access, or guided support.
+            Use the free tier to build across BOT Chain, Stellar, Solana, and Arc. Upgrade when you need production workflows, webhooks, invoices, team access, or guided support.
           </p>
         </div>
 

@@ -17,26 +17,26 @@ const getFlexGrow = (rank: number, isHovered: boolean) => {
 
 const items = [
   {
-    id: "stellar",
-    title: "Live on Stellar testnet",
+    id: "solana",
+    title: "Live on Solana mainnet",
     description:
-      "ArcenPay is bringing wallet-native recurring billing to Stellar so teams can launch subscription flows that settle on-chain and feel natural inside crypto products. We are also live on BOT Chain.",
-    linkText: "Stellar deployment",
+      "ArcenPay is live on Solana mainnet, settling wallet-native recurring billing and autonomous agent payments on-chain — alongside BOT Chain, Stellar, and Arc.",
+    linkText: "Solana deployment",
     href: "/#how-it-works",
     component: (
-      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-white p-12 sm:p-16">
+      <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center bg-black p-12 sm:p-16 select-none">
         <Image
-          src="/stellar-xlm-logo-full.svg"
-          alt="Crypto Partnerships on Stellar"
+          src="/solana-logo-full.png"
+          alt="ArcenPay live on Solana"
           className="object-contain w-full h-auto max-w-[280px] sm:max-w-[360px] md:max-w-[420px]"
-          width={600}
-          height={150}
+          width={1024}
+          height={152}
           priority
         />
-        <div className="absolute bottom-6 left-8 bg-black/5 backdrop-blur-md border border-black/10 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-sm">
-          <div className="w-2.5 h-2.5 rounded-full bg-black shadow-[0_0_10px_rgba(0,0,0,0.2)] animate-pulse" />
-          <span className="text-sm font-medium text-slate-900 tracking-wide">
-            Live on Stellar
+        <div className="absolute bottom-6 left-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 flex items-center gap-2 drop-shadow-sm z-20">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#14F195] shadow-[0_0_10px_#14F195] animate-pulse" />
+          <span className="text-sm font-medium text-white tracking-wide">
+            Live on Solana
           </span>
         </div>
       </div>
@@ -208,7 +208,7 @@ export function WhatsHappeningSection() {
               What teams can build
             </h2>
             <p className="text-[20px] lg:text-[24px] text-slate-500">
-              Explore the wallet-native billing and access flows ArcenPay is designed to power across Stellar, BOT Chain, and beyond.
+              Explore the wallet-native billing and access flows ArcenPay is designed to power across BOT Chain, Stellar, Solana, and Arc.
             </p>
           </div>
           <div className="flex items-center gap-2 pb-2 scale-90 md:scale-100 origin-right">

@@ -15,7 +15,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 export const metadata: Metadata = {
   title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
   description:
-    'ArcenPay gives wallet-native products a premium, non-custodial billing stack for subscriptions, usage-based payments, and agent commerce. Built on Stellar.',
+    'ArcenPay gives wallet-native products a premium, non-custodial billing stack for subscriptions, usage-based payments, and agent commerce. Live on BOT Chain, Stellar, Solana, and Arc.',
   alternates: { canonical: '/' },
 };
 

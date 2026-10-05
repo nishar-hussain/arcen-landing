@@ -4,6 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import {
   NetworkEthereum,
   NetworkStellar,
+  NetworkSolana,
+  NetworkArc,
   NetworkOptimism,
   NetworkArbitrumOne,
   NetworkPolygon,
@@ -33,6 +35,8 @@ const rowOne: ChainEntry[] = [
   { name: "Ethereum", Icon: NetworkEthereum },
   { name: "Stellar", Icon: NetworkStellar },
   { name: "BOT Chain", logoSrc: "/bot-chain-logo-hd.png" },
+  { name: "Solana", Icon: NetworkSolana },
+  { name: "Arc", Icon: NetworkArc },
   { name: "Optimism", Icon: NetworkOptimism },
   { name: "Arbitrum", Icon: NetworkArbitrumOne },
   { name: "Polygon", Icon: NetworkPolygon },
@@ -60,6 +64,8 @@ const rowTwo: ChainEntry[] = [
   { name: "Optimism", Icon: NetworkOptimism },
   { name: "BOT Chain", logoSrc: "/bot-chain-logo-hd.png" },
   { name: "Stellar", Icon: NetworkStellar },
+  { name: "Solana", Icon: NetworkSolana },
+  { name: "Arc", Icon: NetworkArc },
   { name: "Ethereum", Icon: NetworkEthereum },
 ];
 

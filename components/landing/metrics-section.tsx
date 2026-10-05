@@ -21,7 +21,7 @@ const commitments = [
   {
     value: "7",
     label: "Deployed contracts",
-    note: "Live on Stellar — PlanFactory, SessionVault, SubscriptionRegistry & more",
+    note: "Live on BOT Chain, Stellar, Solana & Arc — verified contracts",
   },
 ];
 
