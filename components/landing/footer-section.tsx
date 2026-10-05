@@ -79,167 +79,73 @@ export function FooterSection() {
           <div className="col-span-12 md:col-span-5 flex flex-col gap-8">
 
             {/* Proof on Bot Mainnet Card */}
-            <div
-              style={{
-                background: "rgba(255, 255, 255, 0.03)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
-                borderRadius: "12px",
-                padding: "20px 24px",
-                fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
-                width: "100%",
-                maxWidth: "640px",
-              }}
-            >
-              <p
-                style={{
-                  fontSize: "11px",
-                  letterSpacing: "0.15em",
-                  color: "#ffffff",
-                  textTransform: "uppercase",
-                  marginBottom: "18px",
-                  fontWeight: 700,
-                }}
-              >
-                PROOF ON BOT MAINNET
-              </p>
+            <div className="w-full max-w-[640px] rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 sm:p-6 font-mono text-[11px] backdrop-blur-sm shadow-xl">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span className="text-[11px] tracking-[0.15em] text-white font-bold uppercase">
+                    PROOF ON BOT MAINNET
+                  </span>
+                </div>
+                <span className="text-[10px] tracking-wider text-emerald-400/90 font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                  LIVE
+                </span>
+              </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      letterSpacing: "0.15em",
-                      color: "#6b7280",
-                      textTransform: "uppercase",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-4 py-0.5">
+                  <span className="text-[11px] tracking-[0.15em] text-zinc-500 uppercase shrink-0">
                     CHAIN ID
                   </span>
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      color: "#34d399",
-                    }}
-                  >
+                  <span className="text-[11px] text-emerald-400 font-semibold">
                     677
                   </span>
                 </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      letterSpacing: "0.15em",
-                      color: "#6b7280",
-                      textTransform: "uppercase",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+                <div className="flex items-center justify-between gap-3 py-0.5">
+                  <span className="text-[11px] tracking-[0.15em] text-zinc-500 uppercase shrink-0">
                     REGISTRY ADDRESS
                   </span>
                   <a
                     href="https://scan.botchain.ai/address/0xea549C49A1A97faC398F977BCC0D65256c5419d9"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      fontSize: "11px",
-                      color: "#34d399",
-                      textDecoration: "none",
-                      wordBreak: "break-all",
-                      textAlign: "right",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
-                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                    title="0xea549C49A1A97faC398F977BCC0D65256c5419d9"
+                    className="text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors text-right truncate min-w-0 font-mono hover:underline"
                   >
-                    0xea549C49A1A97faC398F977BCC0D65256c5419d9
+                    <span className="hidden sm:inline">0xea549C49A1A97faC398F977BCC0D65256c5419d9</span>
+                    <span className="sm:hidden">0xea54...19d9</span>
                   </a>
                 </div>
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      letterSpacing: "0.15em",
-                      color: "#6b7280",
-                      textTransform: "uppercase",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+                <div className="flex items-center justify-between gap-3 py-0.5">
+                  <span className="text-[11px] tracking-[0.15em] text-zinc-500 uppercase shrink-0">
                     LATEST RECEIPT
                   </span>
                   <a
                     href="https://scan.botchain.ai/tx/0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      fontSize: "11px",
-                      color: "#34d399",
-                      textDecoration: "none",
-                      wordBreak: "break-all",
-                      textAlign: "right",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
-                    onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                    title="0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2"
+                    className="text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors text-right truncate min-w-0 font-mono hover:underline"
                   >
-                    0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2
+                    <span className="hidden xl:inline">0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2</span>
+                    <span className="xl:hidden">0xe3da...73b2</span>
                   </a>
                 </div>
               </div>
 
-              <div
-                style={{
-                  borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                  marginTop: "16px",
-                  marginBottom: "14px",
-                }}
-              />
+              <div className="border-t border-white/[0.08] mt-4 mb-3.5" />
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "24px",
-                  flexWrap: "wrap",
-                }}
-              >
+              <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6 flex-wrap">
                 <a
                   href="https://botchain.ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    fontSize: "11px",
-                    color: "#34d399",
-                    textDecoration: "none",
-                    letterSpacing: "0.05em",
-                    transition: "opacity 0.2s",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
-                  onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                  className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 hover:text-emerald-300 tracking-[0.05em] transition-opacity hover:opacity-80"
                 >
                   Built on BOT Chain
                   <svg
@@ -260,18 +166,7 @@ export function FooterSection() {
                   href="https://scan.botchain.ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    fontSize: "11px",
-                    color: "#34d399",
-                    textDecoration: "none",
-                    letterSpacing: "0.05em",
-                    transition: "opacity 0.2s",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
-                  onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                  className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 hover:text-emerald-300 tracking-[0.05em] transition-opacity hover:opacity-80"
                 >
                   BOTScan explorer
                   <svg

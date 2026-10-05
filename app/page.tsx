@@ -5,6 +5,7 @@ import { FeaturesSection } from "@/components/landing/features-section";
 
 
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
+import { DemoSection } from "@/components/landing/demo-section";
 import { ComparisonSection } from "@/components/landing/comparison-section";
 import { SecuritySection } from "@/components/landing/security-section";
 import { WhatsHappeningSection } from "@/components/landing/whats-happening-section";
@@ -29,6 +30,7 @@ export default function Home() {
 
 
       <HowItWorksSection />
+      <DemoSection />
       <SecuritySection />
       <WhatsHappeningSection />
       <TestimonialsSection />
