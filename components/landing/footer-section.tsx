@@ -52,7 +52,7 @@ const footerLinks = {
   ],
   Company: [
     { name: "About us", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Support", href: "/contact" },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy" },
@@ -214,11 +214,6 @@ export function FooterSection() {
                     </li>
                   ))}
                 </ul>
-                {title === "Company" && (
-                  <div className="mt-6 text-[10px] sm:text-xs text-zinc-500 font-mono tracking-widest uppercase whitespace-nowrap">
-                    &copy; {currentYear} &bull; ARCENPAY &bull; ALL RIGHTS RESERVED
-                  </div>
-                )}
               </div>
             ))}
             
@@ -247,18 +242,24 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Bottom Section with huge text and copyright */}
-        <div className="relative w-full mt-10 pt-16 pb-6 flex flex-col justify-end min-h-[200px] sm:min-h-[250px]">
-          
-          {/* Huge background text */}
+        {/* Huge background text */}
+        <div className="relative w-full mt-10 pt-16 pb-6 flex flex-col justify-end min-h-[160px] sm:min-h-[220px]">
           <div className="absolute bottom-0 left-0 right-0 pointer-events-none select-none overflow-hidden h-full flex items-end justify-center pb-[2vw] z-0">
             <span className="font-bold text-[18vw] leading-none text-white/10 tracking-normal font-sans select-none">
               Arcenpay
             </span>
           </div>
+        </div>
 
-
-
+        {/* Bottom Bar */}
+        <div className="relative z-10 py-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs font-mono text-zinc-500 tracking-wider">
+          <p className="text-center sm:text-left">
+            &copy; {currentYear} &bull; ARCENPAY &bull; ALL RIGHTS RESERVED
+          </p>
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="text-zinc-400">All systems operational</span>
+          </div>
         </div>
       </div>
     </footer>
