@@ -18,6 +18,13 @@ const nextConfig = {
   },
   // Compress text assets
   compress: true,
+  // The contact page was replaced by /support. Keep old URLs working.
+  async redirects() {
+    return [
+      { source: '/contact', destination: '/support', permanent: true },
+      { source: '/api/contact', destination: '/api/support', permanent: true },
+    ];
+  },
   transpilePackages: ["@web3icons/react", "@web3icons/common"],
   turbopack: {
     root: __dirname

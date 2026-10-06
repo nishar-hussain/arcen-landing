@@ -178,7 +178,7 @@ export default function AboutPage() {
             </div>
 
             <a
-              href="/contact"
+              href="/support"
               className="group inline-flex items-center gap-2 text-sm font-medium border border-foreground px-5 py-3 hover:bg-foreground hover:text-background transition-colors"
             >
               Get in touch

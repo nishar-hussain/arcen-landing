@@ -18,7 +18,7 @@ import {
   useReducedMotion,
   useSpring,
   useTransform,
-  ValueAnimationOptions,
+  Transition,
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -226,13 +226,13 @@ interface BoxCarouselProps extends React.HTMLProps<HTMLDivElement> {
    * Transition configuration for rotation animation
    * @default { duration: 1.25, ease: [0.953, 0.001, 0.019, 0.995] }
    */
-  transition?: ValueAnimationOptions
+  transition?: Transition
 
   /**
    * Transition configuration for snapping after drag
    * @default { type: "spring", damping: 30, stiffness: 200 }
    */
-  snapTransition?: ValueAnimationOptions
+  snapTransition?: Transition
 
   /**
    * Spring physics config for drag interaction

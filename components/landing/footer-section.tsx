@@ -60,7 +60,7 @@ const footerLinks = {
   ],
   Company: [
     { name: "About us", href: "/about" },
-    { name: "Support", href: "/contact" },
+    { name: "Support", href: "/support" },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy" },

@@ -42,22 +42,6 @@ export function LegalList({ items }: { items: ReactNode[] }) {
   );
 }
 
-export function LegalFlag({ children }: { children: ReactNode }) {
-  return (
-    <p className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] px-3 py-2 text-sm text-foreground/80 leading-relaxed">
-      <span aria-hidden className="shrink-0">
-        ⚠️
-      </span>
-      <span>
-        <strong className="font-semibold text-foreground">
-          Legal review required.
-        </strong>{" "}
-        {children}
-      </span>
-    </p>
-  );
-}
-
 export function LegalNote({ children }: { children: ReactNode }) {
   return (
     <p className="border-l-2 border-foreground/20 pl-4 text-sm text-muted-foreground/80 leading-relaxed">

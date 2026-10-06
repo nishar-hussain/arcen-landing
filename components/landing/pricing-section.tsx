@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 const planLinks: Record<string, string> = {
   Developer: "https://cal.com/arcenpay/30min",
   Growth: "https://cal.com/arcenpay/30min",
-  Enterprise: "/contact",
+  Enterprise: "/support",
 };
 
 const plans = [

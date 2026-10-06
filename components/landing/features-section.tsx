@@ -117,7 +117,7 @@ function PhoneScreen({ active }: { active: number }) {
             padding: "20px 20px 32px", display: "flex", flexDirection: "column",
             boxShadow: "0 -8px 32px rgba(0,0,0,0.08)", minHeight: 460
           }}>
-            {authState === "pending" ? (
+            {authState === "pending" || authState === "signing" || authState === "cancelling" ? (
               <div style={{ display: "flex", flexDirection: "column", animation: "fadeIn 0.3s ease" }}>
                 <div style={{ alignSelf: "center", width: 44, height: 4, borderRadius: 2, background: "#e4e4e7", marginBottom: 24 }} />
 
