@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Join the Waitlist",
   description:
     "Request early access to ArcenPay. We are rolling out in stages — join the waitlist for direct onboarding support and priority access to the billing infrastructure for crypto products.",
-  alternates: { canonical: "/waitlist" },
-  openGraph: { url: "/waitlist" },
-  robots: { index: false, follow: false },
-};
+  path: "/waitlist",
+  noindex: true,
+});
 
 export default function WaitlistLayout({
   children,

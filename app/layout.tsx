@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { OG_IMAGE, TWITTER_HANDLE } from '@/lib/seo'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({ 
@@ -61,23 +62,16 @@ export const metadata: Metadata = {
     title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
     description:
       'Full-stack billing infrastructure for crypto products. Subscriptions, usage pricing, agent commerce, and X402 micro-payments — all non-custodial, on BOT Chain, Stellar, Solana, and Arc.',
-    images: [
-      {
-        url: `${BASE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'ArcenPay — The Protocol for On-Chain Subscriptions',
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@arcenpay',
-    creator: '@arcenpay',
+    site: TWITTER_HANDLE,
+    creator: TWITTER_HANDLE,
     title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
     description:
       'Full-stack billing infrastructure for crypto products. Subscriptions, usage pricing, agent commerce, and X402 micro-payments.',
-    images: [`${BASE_URL}/og-image.png`],
+    images: [OG_IMAGE.url],
   },
   alternates: {
     canonical: `${BASE_URL}/`,

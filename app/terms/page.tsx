@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { LegalList, LegalSection } from "@/components/legal/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
   description: "Terms governing use of the ArcenPay billing and entitlement platform.",
-  alternates: { canonical: "/terms" },
-  openGraph: { url: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

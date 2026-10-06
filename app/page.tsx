@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { FeaturesSection } from "@/components/landing/features-section";
@@ -13,12 +13,12 @@ import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'ArcenPay — The Protocol for On-Chain Subscriptions',
   description:
     'ArcenPay gives wallet-native products a premium, non-custodial billing stack for subscriptions, usage-based payments, and agent commerce. Live on BOT Chain, Stellar, Solana, and Arc.',
-  alternates: { canonical: '/' },
-};
+  path: '/',
+});
 
 export default function Home() {
   return (

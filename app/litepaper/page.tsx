@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { LitepaperNav } from "@/components/litepaper/litepaper-nav";
 import { LitepaperFooter } from "@/components/litepaper/litepaper-footer";
 import { LitepaperSection } from "@/components/litepaper/litepaper-section";
@@ -8,20 +7,14 @@ import { CodeBlock } from "@/components/litepaper/code-block";
 import { Equation } from "@/components/litepaper/equation";
 import { Notation } from "@/components/litepaper/notation";
 import { LitepaperFigure } from "@/components/litepaper/litepaper-figure";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Litepaper',
   description:
     'A technical overview of ArcenPay — a Web3 billing and entitlement layer with a formal model for subscriptions, entitlements, and autonomous AI agent payments across BOT Chain, Stellar, Solana, and Arc.',
-  alternates: { canonical: '/litepaper' },
-  openGraph: {
-    url: '/litepaper',
-    type: 'website',
-    title: 'ArcenPay Litepaper',
-    description:
-      'Billing & entitlement infrastructure for products and AI agents — with a formal model. Live on BOT Chain, Stellar, and Solana.',
-  },
-};
+  path: '/litepaper',
+});
 
 const tocItems: TocItem[] = [
   { id: 'the-problem', index: '01', label: 'The Problem' },

@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Image from "next/image";
 import logo from "@/app/bglogo.png";
 import Link from "next/link";
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'ArcenPay',
+export const metadata = pageMetadata({
+  title: { absolute: 'ArcenPay' },
   description: 'ArcenPay — The Protocol for On-Chain Subscriptions',
-  alternates: { canonical: '/' },
-  robots: { index: false, follow: false },
-};
+  path: '/splash',
+  noindex: true,
+});
 
 export default function SplashPage() {
   return (

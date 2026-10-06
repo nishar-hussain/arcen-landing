@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { LegalContact, LegalList, LegalSection } from "@/components/legal/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description: "How ArcenPay collects, uses, shares, retains, and protects personal data.",
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
