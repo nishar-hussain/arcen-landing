@@ -72,7 +72,7 @@ const socialLinks = [
   { name: "X", href: "https://x.com/arcenpayhq", icon: XIcon },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/arcenpay/?viewAsMember=true", icon: LinkedInIcon },
   { name: "GitHub", href: "https://github.com/Arcenpay", icon: GitHubIcon },
-  { name: "Telegram", href: "https://t.me/+u3MCqvRFeh43NWU1", icon: TelegramIcon },
+  { name: "Telegram", href: "https://t.me/arcenpay", icon: TelegramIcon },
 ];
 
 export function FooterSection() {

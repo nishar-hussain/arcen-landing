@@ -25,12 +25,10 @@ export default function Home() {
     <main className="relative min-h-screen overflow-x-hidden noise-overlay">
       <Navigation />
       <HeroSection />
+      <DemoSection />
       <FeaturesSection />
       <ComparisonSection />
-
-
       <HowItWorksSection />
-      <DemoSection />
       <SecuritySection />
       <WhatsHappeningSection />
       <TestimonialsSection />
