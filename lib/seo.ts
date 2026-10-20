@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const TWITTER_HANDLE = "@arcenpayhq";
 
 export const OG_IMAGE = {
-  url: "/og-image.png",
+  url: "/arcenpay-og.png",
   width: 1200,
   height: 630,
   alt: "ArcenPay — The Protocol for On-Chain Subscriptions",
