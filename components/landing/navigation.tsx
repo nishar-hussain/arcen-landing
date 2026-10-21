@@ -11,6 +11,7 @@ const navLinks = [
   { name: "How it works", href: "/#how-it-works" },
   { name: "Pricing", href: "/pricing" },
   { name: "Components", href: "/#security" },
+  { name: "$ARCENPAY", href: "/#token" },
 ];
 
 const resourcesLinks = [
@@ -257,4 +258,3 @@ export function Navigation() {
     </>
   );
 }
-

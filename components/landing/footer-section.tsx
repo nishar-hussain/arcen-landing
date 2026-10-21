@@ -60,6 +60,7 @@ const footerLinks = {
   ],
   Company: [
     { name: "About us", href: "/about" },
+    { name: "Ambassadors", href: "/ambassadors" },
     { name: "Support", href: "/support" },
   ],
   Legal: [
@@ -93,6 +94,20 @@ export function FooterSection() {
               <p className="text-zinc-400 text-sm leading-relaxed max-w-md">
                 One protocol. Every payment flow. Made by humans who care about the craft.
               </p>
+            </div>
+
+            <div id="token" className="max-w-md border-t border-white/[0.08] pt-6">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4">$ARCENPAY</p>
+              <div className="space-y-4 text-xs font-mono leading-relaxed">
+                <div>
+                  <p className="text-zinc-500 mb-1">CA</p>
+                  <p className="text-zinc-300 break-all select-all">AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump</p>
+                </div>
+                <div>
+                  <p className="text-zinc-500 mb-1">Pair address</p>
+                  <p className="text-zinc-300 break-all select-all">FHV752wyqxpAV8745361yR1hgeq2KUv3oxMn8VDBHBH1</p>
+                </div>
+              </div>
             </div>
           </div>
 
