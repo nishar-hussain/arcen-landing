@@ -3,7 +3,6 @@ import {
   BadgeCheck,
   BookOpen,
   Code2,
-  Globe2,
   MessageCircle,
   Sparkles,
   Users,
@@ -77,7 +76,7 @@ export default function AmbassadorsPage() {
 
       <div className="flex-1 pt-28 lg:pt-40 pb-24">
         <section className="max-w-[1320px] mx-auto px-6 lg:px-12">
-          <div className="grid gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-24 items-end">
+          <div className="max-w-5xl">
             <div>
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8 uppercase tracking-[0.28em]">
                 <span className="w-8 h-px bg-foreground/30" />
@@ -102,24 +101,6 @@ export default function AmbassadorsPage() {
                 <a href="#tracks" className="text-sm text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4">
                   Explore the tracks
                 </a>
-              </div>
-            </div>
-
-            <div className="relative min-h-[320px] border border-foreground/10 bg-foreground/[0.02] overflow-hidden p-6 md:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(0,0,255,0.18),transparent_36%),linear-gradient(135deg,transparent_48%,rgba(0,0,0,0.06)_49%,transparent_50%)]" />
-              <div className="absolute right-8 top-8 w-28 h-28 rounded-full border border-brand/30" />
-              <div className="absolute right-20 top-20 w-16 h-16 rounded-full bg-brand/10 border border-brand/40" />
-              <div className="relative flex h-full min-h-[260px] flex-col justify-between">
-                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground">
-                  <span>Network / 001</span>
-                  <Globe2 className="w-5 h-5 text-brand" />
-                </div>
-                <div>
-                  <p className="text-7xl md:text-8xl font-display leading-none text-brand">∞</p>
-                  <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/70">
-                    The best programs give contributors a voice, a toolkit, and room to create.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
