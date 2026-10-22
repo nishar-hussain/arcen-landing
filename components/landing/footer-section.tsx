@@ -105,7 +105,7 @@ export function FooterSection() {
                 </div>
                 <div>
                   <p className="text-zinc-500 mb-1">Pair address</p>
-                  <p className="text-zinc-300 break-all select-all">FHV752wyqxpAV8745361yR1hgeq2KUv3oxMn8VDBHBH1</p>
+                  <p className="text-zinc-300 break-all select-all">7yca7jQoFnw4BQLFgjiMDfDzc1Wd61CF9GyDPeVacNDP</p>
                 </div>
               </div>
             </div>
