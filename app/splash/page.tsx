@@ -32,8 +32,8 @@ export default function SplashPage() {
           <Image
             src={logo}
             alt="ArcenPay Logo"
-            width={80}
-            height={80}
+            width={160}
+            height={42}
             className="drop-shadow-lg transition-transform duration-500 group-hover:scale-110"
           />
           <h1 className="text-white text-5xl md:text-7xl font-display tracking-tight drop-shadow-xl text-center">

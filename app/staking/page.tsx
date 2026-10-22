@@ -1,0 +1,659 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { SolanaClient } from "@metamask/connect-solana";
+import { walletIcons } from "@web3icons/react";
+import { ArrowRight, Check, ExternalLink, LockKeyhole, Wallet } from "lucide-react";
+import { Navigation } from "@/components/landing/navigation";
+import { FooterSection } from "@/components/landing/footer-section";
+
+const PAIR_ADDRESS = "7yca7jQoFnw4BQLFgjiMDfDzc1Wd61CF9GyDPeVacNDP";
+const DEXSCREENER_URL = `https://dexscreener.com/solana/${PAIR_ADDRESS}`;
+
+const SOLANA_RPC_URL = "/api/solana-rpc";
+const ARCENPAY_MINT = process.env.NEXT_PUBLIC_ARCENPAY_MINT || "AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump";
+const DEPOSIT_ADDRESS = process.env.NEXT_PUBLIC_ARCENPAY_STAKING_TREASURY || "9teyvD4ta5JUZBjXwgje5BM87EFGCiKVevxnwvqJy2QJ";
+const TOKEN_USD_PRICE = 0.000002619565;
+const TOKEN_PROGRAM_ADDRESS = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const TOKEN_2022_PROGRAM_ADDRESS = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
+const ASSOCIATED_TOKEN_PROGRAM_ADDRESS = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+
+type PhantomProvider = {
+  isPhantom?: boolean;
+  connect: () => Promise<{ publicKey?: { toString: () => string } }>;
+  disconnect: () => Promise<void>;
+  signTransaction?: (transaction: SolanaTransaction) => Promise<SolanaTransaction>;
+  signAndSendTransaction?: (transaction: SolanaTransaction) => Promise<{ signature: string } | string>;
+  on?: (event: "disconnect" | "accountChanged", callback: (publicKey?: { toString: () => string } | null) => void) => void;
+};
+
+type SolanaTransaction = {
+  serialize: (options?: { requireAllSignatures?: boolean; verifySignatures?: boolean }) => Uint8Array;
+};
+
+type WalletBalances = { sol: number | null; arcenpay: number | null };
+const PhantomIcon = walletIcons.WalletPhantom;
+const MetaMaskIcon = walletIcons.WalletMetamask;
+
+declare global {
+  interface Window {
+    phantom?: { solana?: PhantomProvider };
+  }
+}
+
+const terms = [
+  { days: 7, apy: 3.5 },
+  { days: 30, apy: 15 },
+  { days: 90, apy: 45 },
+  { days: 180, apy: 90 },
+  { days: 360, apy: 180 },
+];
+
+const formatAmount = (value: number) =>
+  new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
+
+const formatTokenAmount = (value: number) =>
+  Math.abs(value) >= 1_000_000 ? `${(value / 1_000_000).toFixed(2)}M` : formatAmount(value);
+
+const formatUsd = (value: number) => `$${value.toFixed(2)}`;
+
+const toRawTokenAmount = (value: string, decimals: number) => {
+  const normalized = value.trim();
+  if (!/^\d+(\.\d+)?$/.test(normalized)) {
+    throw new Error("Enter a valid token amount.");
+  }
+
+  const [wholePart, fractionalPart = ""] = normalized.split(".");
+  if (fractionalPart.length > decimals) {
+    throw new Error(`This token supports up to ${decimals} decimal places.`);
+  }
+
+  const scale = 10 ** decimals;
+  const whole = Number(wholePart);
+  const fractional = Number((fractionalPart + "0".repeat(decimals)).slice(0, decimals) || "0");
+  const rawAmount = whole * scale + fractional;
+  if (!Number.isSafeInteger(rawAmount) || rawAmount <= 0) {
+    throw new Error("The amount is outside the supported safe transfer range.");
+  }
+  return rawAmount;
+};
+
+export default function StakingPage() {
+  const [selectedDays, setSelectedDays] = useState(30);
+  const [amount, setAmount] = useState("100000000");
+  const [walletAddress, setWalletAddress] = useState<string | null>(null);
+  const [connectedWallet, setConnectedWallet] = useState<"Phantom" | "MetaMask" | null>(null);
+  const [showWalletPicker, setShowWalletPicker] = useState(false);
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [walletError, setWalletError] = useState<string | null>(null);
+  const [isDepositing, setIsDepositing] = useState(false);
+  const [depositStage, setDepositStage] = useState<string | null>(null);
+  const [depositSignature, setDepositSignature] = useState<string | null>(null);
+  const [balances, setBalances] = useState<WalletBalances>({ sol: null, arcenpay: null });
+  const phantomProviderRef = useRef<PhantomProvider | null>(null);
+  const metamaskClientRef = useRef<SolanaClient | null>(null);
+  const metamaskWalletRef = useRef<unknown>(null);
+  const metamaskAccountRef = useRef<unknown>(null);
+
+  const selectedTerm = terms.find((term) => term.days === selectedDays) ?? terms[1];
+  const numericAmount = Math.max(0, Number(amount) || 0);
+  const reward = useMemo(
+    () => numericAmount * (selectedTerm.apy / 100),
+    [numericAmount, selectedTerm],
+  );
+  const total = numericAmount + reward;
+
+  const clearWalletState = () => {
+    setWalletAddress(null);
+    setConnectedWallet(null);
+    setBalances({ sol: null, arcenpay: null });
+    setShowWalletPicker(false);
+  };
+
+  useEffect(() => {
+    if (!walletAddress) return;
+
+    let cancelled = false;
+    const loadBalances = async () => {
+      try {
+        const response = await fetch(SOLANA_RPC_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "getMultipleAccounts",
+            params: [[walletAddress], { encoding: "base64" }],
+          }),
+        });
+        const accountData = await response.json();
+        const lamports = accountData.result?.value?.[0]?.lamports;
+
+        const tokenResponse = await fetch(SOLANA_RPC_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 2,
+            method: "getTokenAccountsByOwner",
+            params: [walletAddress, { mint: ARCENPAY_MINT }, { encoding: "jsonParsed" }],
+          }),
+        });
+        const tokenData = await tokenResponse.json();
+        const arcenpay = (tokenData.result?.value ?? []).reduce(
+          (sum: number, account: { account?: { data?: { parsed?: { info?: { tokenAmount?: { uiAmount?: number } } } } } }) =>
+            sum + (account.account?.data?.parsed?.info?.tokenAmount?.uiAmount ?? 0),
+          0,
+        );
+
+        if (!cancelled) {
+          setBalances({ sol: typeof lamports === "number" ? lamports / 1_000_000_000 : 0, arcenpay });
+        }
+      } catch {
+        if (!cancelled) setBalances({ sol: null, arcenpay: null });
+      }
+    };
+
+    void loadBalances();
+    return () => {
+      cancelled = true;
+    };
+  }, [walletAddress]);
+
+  const connectPhantom = async () => {
+    const provider = window.phantom?.solana;
+    if (!provider) {
+      throw new Error("Phantom is not installed. Install the Phantom wallet extension and try again.");
+    }
+
+    const response = await provider.connect();
+    const address = response.publicKey?.toString();
+    if (!address) throw new Error("Phantom connected, but no Solana account was returned.");
+
+    // Phantom providers persist for the life of the page. Register listeners
+    // only once so repeated connect/change actions do not leak listeners.
+    if (phantomProviderRef.current !== provider) {
+      provider.on?.("disconnect", clearWalletState);
+      provider.on?.("accountChanged", (publicKey) => {
+        if (!publicKey) clearWalletState();
+        else setWalletAddress(publicKey.toString());
+      });
+    }
+    phantomProviderRef.current = provider;
+    setWalletAddress(address);
+    setConnectedWallet("Phantom");
+  };
+
+  const connectMetaMask = async () => {
+    const { createSolanaClient } = await import("@metamask/connect-solana");
+    const client = await createSolanaClient({
+      dapp: {
+        name: "ArcenPay Staking",
+        url: window.location.href,
+      },
+      api: {
+        supportedNetworks: {
+          mainnet: "https://api.mainnet-beta.solana.com",
+        },
+      },
+    });
+
+    metamaskClientRef.current = client;
+    const wallet = client.getWallet();
+    const connectFeature = wallet.features["standard:connect"] as {
+      connect: () => Promise<{ accounts?: Array<{ address: string }> }>;
+    };
+    const result = await connectFeature.connect();
+    const account = result.accounts?.[0];
+    const address = account?.address;
+    if (!account || !address) throw new Error("MetaMask connected, but no Solana account was returned.");
+
+    metamaskWalletRef.current = wallet;
+    metamaskAccountRef.current = account;
+    const standardEvents = wallet.features["standard:events"] as {
+      on?: (event: "change", listener: (change: { accounts?: Array<{ address: string }> }) => void) => void;
+    } | undefined;
+    standardEvents?.on?.("change", ({ accounts }) => {
+      if (!accounts?.length) clearWalletState();
+      else setWalletAddress(accounts[0].address);
+    });
+    setWalletAddress(address);
+    setConnectedWallet("MetaMask");
+  };
+
+  const connectWallet = async (walletName: "Phantom" | "MetaMask") => {
+    setIsConnecting(true);
+    setWalletError(null);
+
+    try {
+      if (walletName === "Phantom") await connectPhantom();
+      else await connectMetaMask();
+      setShowWalletPicker(false);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "The wallet connection failed. Please try again.";
+      setWalletError(message);
+    } finally {
+      setIsConnecting(false);
+    }
+  };
+
+  const depositTokens = async () => {
+    if (!walletAddress || !connectedWallet) {
+      setWalletError("Connect a wallet before depositing.");
+      return;
+    }
+
+    setIsDepositing(true);
+    setWalletError(null);
+    setDepositSignature(null);
+    let stage = "loading Solana transaction tools";
+    const atStage = (nextStage: string) => {
+      stage = nextStage;
+      setDepositStage(nextStage);
+      console.info("[staking-transfer]", { stage: nextStage, wallet: connectedWallet });
+    };
+
+    try {
+      const [{ Connection, PublicKey, SystemProgram, TransactionInstruction, TransactionMessage, VersionedTransaction }, bs58Module] = await Promise.all([
+        import("@solana/web3.js"),
+        import("bs58"),
+      ]);
+      const bs58 = bs58Module.default;
+      atStage("validating the token and wallet");
+      const connection = new Connection(new URL(SOLANA_RPC_URL, window.location.origin).toString(), "confirmed");
+      const mint = new PublicKey(ARCENPAY_MINT);
+      const owner = new PublicKey(walletAddress);
+      const recipient = new PublicKey(DEPOSIT_ADDRESS);
+      const associatedTokenProgram = new PublicKey(ASSOCIATED_TOKEN_PROGRAM_ADDRESS);
+
+      if (!PublicKey.isOnCurve(recipient.toBytes())) {
+        throw new Error("The deposit address is not a standard wallet address. Deposits are disabled until it is verified.");
+      }
+
+      atStage("reading token details");
+      const mintAccount = await connection.getAccountInfo(mint, "confirmed");
+      if (!mintAccount) {
+        throw new Error("The ARCENPAY mint account could not be found on Solana.");
+      }
+      const tokenProgram = mintAccount.owner;
+      const isSupportedTokenProgram =
+        tokenProgram.equals(new PublicKey(TOKEN_PROGRAM_ADDRESS)) ||
+        tokenProgram.equals(new PublicKey(TOKEN_2022_PROGRAM_ADDRESS));
+      if (!isSupportedTokenProgram) {
+        throw new Error("The ARCENPAY mint is not owned by a supported SPL Token program.");
+      }
+      const decimals = Number(mintAccount.data[44]);
+      if (!Number.isInteger(decimals) || decimals < 0 || decimals > 255) {
+        throw new Error("The ARCENPAY mint returned invalid decimal information.");
+      }
+      const rawAmount = toRawTokenAmount(amount, decimals);
+      const [sourceTokenAccount] = PublicKey.findProgramAddressSync(
+        [owner.toBuffer(), tokenProgram.toBuffer(), mint.toBuffer()],
+        associatedTokenProgram,
+      );
+      const [destinationTokenAccount] = PublicKey.findProgramAddressSync(
+        [recipient.toBuffer(), tokenProgram.toBuffer(), mint.toBuffer()],
+        associatedTokenProgram,
+      );
+      atStage("checking available balance");
+      const sourceAccount = await connection.getAccountInfo(sourceTokenAccount, "confirmed");
+      if (!sourceAccount) throw new Error("This wallet has no $ARCENPAY token account to deposit from.");
+      const sourceBalance = await connection.getTokenAccountBalance(sourceTokenAccount, "confirmed");
+      const availableRawAmount = Number(sourceBalance.value.amount);
+      if (!Number.isSafeInteger(availableRawAmount)) {
+        throw new Error("This token balance is too large for the browser transfer path. Contact support for an assisted transfer.");
+      }
+      if (rawAmount > availableRawAmount) {
+        throw new Error("The deposit amount exceeds this wallet's available $ARCENPAY balance.");
+      }
+
+      atStage("building the transaction");
+      const latestBlockhash = await connection.getLatestBlockhash("confirmed");
+      const createTreasuryAta = new TransactionInstruction({
+        keys: [
+          { pubkey: owner, isSigner: true, isWritable: true },
+          { pubkey: destinationTokenAccount, isSigner: false, isWritable: true },
+          { pubkey: recipient, isSigner: false, isWritable: false },
+          { pubkey: mint, isSigner: false, isWritable: false },
+          { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+          { pubkey: tokenProgram, isSigner: false, isWritable: false },
+        ],
+        programId: associatedTokenProgram,
+        data: Buffer.from([1]),
+      });
+      const transferData = new Uint8Array(10);
+      transferData[0] = 12;
+      let remainingAmount = rawAmount;
+      for (let index = 0; index < 8; index += 1) {
+        transferData[index + 1] = remainingAmount % 256;
+        remainingAmount = Math.floor(remainingAmount / 256);
+      }
+      transferData[9] = decimals;
+      const transferInstruction = new TransactionInstruction({
+        keys: [
+          { pubkey: sourceTokenAccount, isSigner: false, isWritable: true },
+          { pubkey: mint, isSigner: false, isWritable: false },
+          { pubkey: destinationTokenAccount, isSigner: false, isWritable: true },
+          { pubkey: owner, isSigner: true, isWritable: false },
+        ],
+        programId: tokenProgram,
+        data: Buffer.from(transferData),
+      });
+      const instructions = [
+        createTreasuryAta,
+        transferInstruction,
+      ];
+      const transaction = new VersionedTransaction(
+        new TransactionMessage({ payerKey: owner, recentBlockhash: latestBlockhash.blockhash, instructions }).compileToV0Message(),
+      );
+
+      let signature: string;
+      if (connectedWallet === "Phantom") {
+        atStage("requesting Phantom approval");
+        const provider = phantomProviderRef.current;
+        if (!provider) throw new Error("Phantom is no longer connected.");
+
+        if (provider.signTransaction) {
+          const signedTransaction = await provider.signTransaction(transaction);
+          const rawTransaction = signedTransaction.serialize();
+          signature = await connection.sendRawTransaction(rawTransaction, { preflightCommitment: "confirmed" });
+        } else if (provider.signAndSendTransaction) {
+          const result = await provider.signAndSendTransaction(transaction);
+          signature = typeof result === "string" ? result : result.signature;
+        } else {
+          throw new Error("This Phantom wallet does not support Solana transaction signing.");
+        }
+      } else {
+        atStage("requesting MetaMask approval");
+        const wallet = metamaskWalletRef.current as { features: Record<string, unknown> } | null;
+        const account = metamaskAccountRef.current;
+        const feature = wallet?.features["solana:signAndSendTransaction"] as {
+          signAndSendTransaction: (input: { account: unknown; transaction: Uint8Array }) => Promise<Array<{ signature: Uint8Array }> | readonly { signature: Uint8Array }[]>;
+        } | undefined;
+        if (!feature || !account) throw new Error("MetaMask is no longer connected.");
+
+        const result = await feature.signAndSendTransaction({
+          account,
+          transaction: transaction.serialize(),
+        });
+        const rawSignature = result[0]?.signature;
+        if (!rawSignature) throw new Error("MetaMask did not return a transaction signature.");
+        signature = bs58.encode(rawSignature);
+      }
+
+      atStage("confirming the Solana transaction");
+      const confirmation = await connection.confirmTransaction({ signature, ...latestBlockhash }, "confirmed");
+      if (confirmation.value.err) {
+        throw new Error(`The deposit was rejected by Solana: ${JSON.stringify(confirmation.value.err)}`);
+      }
+      setDepositSignature(signature);
+      setDepositStage("confirmed");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "The deposit was not completed.";
+      console.error("[staking-transfer] failed", { stage, wallet: connectedWallet, error });
+      setWalletError(`Deposit failed while ${stage}: ${message}`);
+    } finally {
+      setIsDepositing(false);
+    }
+  };
+
+  const disconnectWallet = async () => {
+    setWalletError(null);
+    try {
+      if (connectedWallet === "Phantom") await phantomProviderRef.current?.disconnect();
+      if (connectedWallet === "MetaMask") await metamaskClientRef.current?.disconnect();
+    } catch (error) {
+      setWalletError(error instanceof Error ? error.message : "The wallet could not be disconnected.");
+    } finally {
+      clearWalletState();
+      metamaskClientRef.current = null;
+      metamaskWalletRef.current = null;
+      metamaskAccountRef.current = null;
+    }
+  };
+
+  const shortAddress = walletAddress
+    ? `${walletAddress.slice(0, 5)}…${walletAddress.slice(-5)}`
+    : null;
+
+  return (
+    <main className="relative min-h-screen overflow-x-hidden noise-overlay flex flex-col bg-[#08090b] text-white">
+      <Navigation />
+
+      <div className="flex-1 pt-24 lg:pt-32 pb-16">
+        <section className="max-w-[1180px] mx-auto px-4 lg:px-8">
+          <div className="max-w-4xl">
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-zinc-500 mb-8 uppercase tracking-[0.28em]">
+              <span className="w-8 h-px bg-zinc-600" />
+              $ARCENPAY staking
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display tracking-tight leading-[0.9] mb-6">
+              Lock $ARCENPAY. Pick a term.
+            </h1>
+            <p className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-3xl">
+              Send $ARCENPAY to the staking treasury and keep an eye on the market. Lock terms and rewards require a separately deployed staking program.
+            </p>
+          </div>
+
+          <div className="mt-10 border border-white/[0.09] rounded-2xl p-5 md:p-6 bg-white/[0.015]">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+              <div>
+                <p className="text-sm text-zinc-500 mb-3">Treasury deposits</p>
+                <p className="text-4xl md:text-5xl font-mono tracking-tight">0</p>
+                <p className="text-sm text-zinc-500 mt-3">An on-chain staking program is required to calculate aggregate locked balances.</p>
+              </div>
+              <a
+                href={DEXSCREENER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
+              >
+                View pair on DexScreener
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-5 mt-6">
+            {terms.map((term) => {
+              const isSelected = selectedDays === term.days;
+              const termTotal = numericAmount + numericAmount * (term.apy / 100);
+              return (
+                <button
+                  key={term.days}
+                  type="button"
+                  onClick={() => setSelectedDays(term.days)}
+                  className={`text-left rounded-xl border p-4 transition-all ${isSelected ? "bg-zinc-100 text-zinc-950 border-zinc-100" : "border-white/[0.1] bg-white/[0.015] text-white hover:border-white/30"}`}
+                >
+                  <p className={isSelected ? "text-zinc-600" : "text-zinc-500"}>{term.days} days</p>
+                  <p className="text-xl font-mono mt-3">
+                    {term.apy}%<span className="text-sm font-sans ml-1">APY</span>
+                  </p>
+                  <p className={`text-xs font-mono mt-4 ${isSelected ? "text-zinc-600" : "text-zinc-500"}`}>
+                    {formatTokenAmount(termTotal)} at unlock
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-[1.6fr_0.8fr] mt-6">
+            <div className="border border-white/[0.09] rounded-2xl p-5 md:p-6">
+              <label htmlFor="stake-amount" className="block text-sm text-zinc-500 mb-3">Amount</label>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  id="stake-amount"
+                  type="number"
+                  min="0"
+                  value={amount}
+                  onChange={(event) => setAmount(event.target.value)}
+                  className="w-full rounded-lg border border-white/[0.13] bg-white/[0.04] px-3 py-3 font-mono text-base text-white outline-none focus:border-white/40"
+                />
+                <div className="flex gap-2">
+                  {[25, 50].map((percentage) => (
+                    <button
+                      key={percentage}
+                      type="button"
+                      disabled={balances.arcenpay === null}
+                      onClick={() => setAmount(String((balances.arcenpay ?? 0) * (percentage / 100)))}
+                      className="rounded-lg bg-white/[0.05] px-3 text-xs text-zinc-400 hover:text-white transition-colors"
+                    >
+                      {percentage}%
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    disabled={balances.arcenpay === null}
+                    onClick={() => setAmount(String(balances.arcenpay ?? 0))}
+                    className="rounded-lg bg-white/[0.05] px-3 text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    Max
+                  </button>
+                </div>
+              </div>
+
+              <p className="font-mono text-xs text-zinc-500 mt-5">Wallet {balances.arcenpay === null ? "—" : formatTokenAmount(balances.arcenpay)} $ARCENPAY</p>
+              <p className="text-xs text-amber-200/80 mt-3">A treasury transfer is not, by itself, an on-chain staking position. Do not deposit based on the previewed APY until a staking program and position ledger are deployed.</p>
+
+              <div className="mt-5 overflow-x-auto">
+                <div className="min-w-[620px]">
+                  <div className="grid grid-cols-[1.1fr_0.65fr_0.9fr_1.2fr] gap-3 border-b border-white/[0.08] pb-3 text-xs text-zinc-500">
+                    <span>Term</span><span>APY</span><span>Reward</span><span>You receive</span>
+                  </div>
+                  {terms.map((term) => {
+                    const termReward = numericAmount * (term.apy / 100);
+                    const termTotal = numericAmount + termReward;
+                    return (
+                      <button
+                        key={term.days}
+                        type="button"
+                        onClick={() => setSelectedDays(term.days)}
+                        className={`grid w-full grid-cols-[1.1fr_0.65fr_0.9fr_1.2fr] gap-3 border-b border-white/[0.06] py-4 text-left text-xs transition-colors hover:text-white ${selectedDays === term.days ? "text-white" : "text-zinc-300"}`}
+                      >
+                        <span>{term.days} days</span>
+                        <span>{term.apy}%</span>
+                        <span className="font-mono text-emerald-400">+{formatTokenAmount(termReward)}</span>
+                        <span className="font-mono">{formatTokenAmount(termTotal)} <small className="font-sans text-zinc-500">{formatUsd(termTotal * TOKEN_USD_PRICE)}</small></span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4 border-t border-white/[0.08] mt-6 pt-5 text-xs">
+                <div><p className="text-zinc-500 mb-2">Term</p><p>{selectedDays} days</p></div>
+                <div><p className="text-zinc-500 mb-2">APY</p><p>{selectedTerm.apy}%</p></div>
+                <div><p className="text-zinc-500 mb-2">Reward</p><p className="text-emerald-400">+{formatAmount(reward)}</p></div>
+              </div>
+            </div>
+
+            <aside className="border border-white/[0.09] rounded-2xl p-5 md:p-6 bg-white/[0.015]">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.06] flex items-center justify-center font-mono text-sm">A</div>
+                <div><p className="text-zinc-500 text-sm">Ticket</p><p>{selectedDays} days · {selectedTerm.apy}% APY</p></div>
+              </div>
+              <p className="text-sm text-zinc-500 mt-8">You receive</p>
+              <p className="text-4xl font-mono mt-2">{formatTokenAmount(total)}</p>
+              <p className="text-emerald-400 mt-2">+{formatTokenAmount(reward)} reward</p>
+              <p className="text-sm text-zinc-500 mt-2">{formatUsd(total * TOKEN_USD_PRICE)}</p>
+              <div className="rounded-xl bg-white/[0.04] p-4 mt-6">
+                <p className="text-sm text-zinc-500">Unlocks</p>
+                <p className="font-mono mt-2">After {selectedDays} days</p>
+                <p className="text-sm text-zinc-500 mt-1">A treasury transfer alone does not create an on-chain lock or automatic reward.</p>
+              </div>
+              <div className="relative mt-5">
+                {walletAddress ? (
+                  <div className="w-full rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
+                    <div className="flex items-center justify-between gap-3">
+                      <span>{connectedWallet} · {shortAddress}</span>
+                      <div className="flex items-center gap-3">
+                        <button type="button" onClick={() => setShowWalletPicker(true)} className="text-xs underline underline-offset-4 hover:text-white">Change</button>
+                        <button type="button" onClick={() => void disconnectWallet()} className="text-xs underline underline-offset-4 hover:text-white">Disconnect</button>
+                      </div>
+                    </div>
+                    <p className="text-xs text-emerald-300/70 mt-2">Wallet connected. Deposits require your approval and are sent to the displayed recipient.</p>
+                    <button
+                      type="button"
+                      disabled={isDepositing}
+                      onClick={() => void depositTokens()}
+                      className="w-full rounded-lg bg-emerald-300 px-3 py-2.5 mt-4 text-xs font-medium text-zinc-950 hover:bg-emerald-200 disabled:opacity-60 transition-colors"
+                    >
+                      {isDepositing ? "Waiting for wallet approval..." : `Send ${formatTokenAmount(numericAmount)} $ARCENPAY to treasury`}
+                    </button>
+                    {isDepositing && depositStage && <p className="text-[11px] text-emerald-300/70 mt-2">Transfer status: {depositStage}</p>}
+                    <p className="text-[11px] text-emerald-300/60 mt-3 break-all">Recipient: {DEPOSIT_ADDRESS}</p>
+                    {depositSignature && (
+                      <a href={`https://solscan.io/tx/${depositSignature}`} target="_blank" rel="noopener noreferrer" className="inline-flex text-xs text-emerald-200 underline underline-offset-4 mt-2">
+                        View deposit transaction
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isConnecting}
+                    onClick={() => setShowWalletPicker((open) => !open)}
+                    className="w-full rounded-xl bg-zinc-100 text-zinc-950 py-4 font-medium hover:bg-white disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2"
+                  >
+                    <Wallet className="w-4 h-4" /> {isConnecting ? "Connecting..." : "Connect to lock"}
+                  </button>
+                )}
+
+                {showWalletPicker && (
+                  <div className="absolute z-20 bottom-full left-0 right-0 mb-3 rounded-2xl border border-white/[0.12] bg-[#15171b] p-2 shadow-2xl">
+                    <p className="px-3 py-2 text-xs uppercase tracking-[0.2em] text-zinc-500">Choose a wallet</p>
+                    <button type="button" onClick={() => connectWallet("Phantom")} disabled={isConnecting} className="w-full rounded-xl px-3 py-3 text-left hover:bg-white/[0.07] disabled:opacity-50 transition-colors">
+                      <span className="flex items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ab9ff2]/15"><PhantomIcon variant="branded" size={28} /></span><span><span className="block text-sm">Phantom</span><span className="block text-xs text-zinc-500 mt-1">Connect on Solana</span></span></span>
+                    </button>
+                    <button type="button" onClick={() => connectWallet("MetaMask")} disabled={isConnecting} className="w-full rounded-xl px-3 py-3 text-left hover:bg-white/[0.07] disabled:opacity-50 transition-colors">
+                      <span className="flex items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6851b]/15"><MetaMaskIcon variant="branded" size={28} /></span><span><span className="block text-sm">MetaMask</span><span className="block text-xs text-zinc-500 mt-1">Connect on Solana</span></span></span>
+                    </button>
+                  </div>
+                )}
+              </div>
+              {walletError && <p className="text-xs text-red-300 text-center mt-3 leading-relaxed">{walletError}</p>}
+            </aside>
+          </div>
+
+          <div className="border border-white/[0.09] rounded-2xl p-6 md:p-8 mt-6">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+              <div>
+                <div className="flex items-center gap-3"><LockKeyhole className="w-5 h-5 text-zinc-500" /><p>Locked $ARCENPAY</p></div>
+                <p className="text-4xl font-mono mt-6">$0.00</p>
+                <p className="text-sm text-zinc-500 mt-2">
+                  {walletAddress ? `Treasury transfers require a staking program or backend ledger to become positions · ${shortAddress}` : "Connect a wallet to see your balance."}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-3 min-w-full md:min-w-[360px]">
+                <div className="rounded-xl bg-white/[0.04] p-4">
+                  <p className="text-xs uppercase tracking-[0.16em] text-zinc-500">SOL</p>
+                  <p className="font-mono text-lg mt-3">{balances.sol === null ? "—" : balances.sol.toFixed(4)}</p>
+                  <p className="text-xs text-zinc-600 mt-1">Wallet balance</p>
+                </div>
+                <div className="rounded-xl bg-white/[0.04] p-4">
+                  <p className="text-xs uppercase tracking-[0.16em] text-zinc-500">$ARCENPAY</p>
+                  <p className="font-mono text-lg mt-3">{balances.arcenpay === null ? "—" : formatTokenAmount(balances.arcenpay)}</p>
+                  <p className="text-xs text-zinc-600 mt-1">Wallet balance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section className="border border-white/[0.09] rounded-2xl p-4 md:p-8 mt-6">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6 px-2">
+              <div><p className="text-sm text-zinc-500">$ARCENPAY chart</p><p className="text-zinc-400 mt-2">Live market data for the $ARCENPAY / SOL pair.</p></div>
+              <a href={DEXSCREENER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors">Open DexScreener <ArrowRight className="w-4 h-4" /></a>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#111318] px-6 py-12 text-center">
+              <p className="text-sm text-zinc-400">Market charts open in DexScreener to avoid third-party iframe errors and keep wallet interactions isolated.</p>
+            </div>
+          </section>
+
+          <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 mt-8"><Check className="w-3.5 h-3.5" /> Market data provided by DexScreener</div>
+        </section>
+      </div>
+
+      <FooterSection />
+    </main>
+  );
+}
