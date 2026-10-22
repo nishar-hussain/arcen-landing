@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(npm:*)",
+      "Shell(grep -rln \"Math.pow(_2n\" .next/dev/static/chunks | head; echo \"--- remaining lowered:\"; grep -rc \"Math.pow(_2n\" .next/dev/static/chunks/node_modules_@noble_curves_esm_0uq4w0g._.js 2>/dev/null; echo \"--- exponent form:\"; grep -o \"_2n \\*\\* BigInt([0-9]*)\" .next/dev/static/chunks/node_modules_@noble_curves_esm_0uq4w0g._.js 2>/dev/null | head)",
+      "Shell(grep -rln \"Math.pow(_2n\" .next/dev/static/chunks/*.js 2>/dev/null; stat -f \"%Sm %N\" .next/dev/static/chunks/node_modules_0zv787j._.js .next/dev/static/chunks/node_modules_07xa9t5._.js 2>/dev/null)",
+      "Shell(kill:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
