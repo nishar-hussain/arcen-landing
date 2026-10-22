@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 
 const ALLOWED_METHODS = new Set([
   "getAccountInfo",
+  "getBalance",
   "getBlockHeight",
   "getLatestBlockhash",
+  "getMinimumBalanceForRentExemption",
   "getMultipleAccounts",
   "getSignatureStatuses",
   "getTokenAccountBalance",
