@@ -106,6 +106,7 @@ export default function StakingPage() {
   const [isRefreshingBalances, setIsRefreshingBalances] = useState(false);
   const [positions, setPositions] = useState<StakingPosition[]>([]);
   const [isChartLoading, setIsChartLoading] = useState(true);
+  const [isVerifyingSignature, setIsVerifyingSignature] = useState(false);
   const hasInitialAmountSet = useRef(false);
   const phantomProviderRef = useRef<PhantomProvider | null>(null);
   const metamaskClientRef = useRef<SolanaClient | null>(null);
@@ -280,14 +281,15 @@ export default function StakingPage() {
 
   const connectMetaMask = async () => {
     const { createSolanaClient } = await import("@metamask/connect-solana");
+    const clientRpcUrl = new URL(SOLANA_RPC_URL, window.location.origin).toString();
     const client = await createSolanaClient({
       dapp: {
         name: "ArcenPay Staking",
-        url: window.location.href,
+        url: window.location.origin,
       },
       api: {
         supportedNetworks: {
-          mainnet: "https://api.mainnet-beta.solana.com",
+          mainnet: clientRpcUrl,
         },
       },
     });
@@ -313,6 +315,52 @@ export default function StakingPage() {
     });
     setWalletAddress(address);
     setConnectedWallet("MetaMask");
+  };
+
+  const checkDepositStatus = async (sigToCheck?: string) => {
+    const targetSig = sigToCheck || depositSignature;
+    if (!targetSig || !walletAddress) return;
+    setIsVerifyingSignature(true);
+    try {
+      const [{ Connection }] = await Promise.all([
+        import("@solana/web3.js"),
+      ]);
+      const connection = new Connection(new URL(SOLANA_RPC_URL, window.location.origin).toString(), "confirmed");
+      const statusResult = await connection.getSignatureStatuses([targetSig], { searchTransactionHistory: true });
+      const status = statusResult?.value?.[0];
+
+      if (status && (status.confirmationStatus === "confirmed" || status.confirmationStatus === "finalized") && !status.err) {
+        setDepositStage("confirmed");
+        setWalletError(null);
+        const newPosition: StakingPosition = {
+          signature: targetSig,
+          amount: numericAmount > 0 ? numericAmount : 100000,
+          termDays: selectedTerm.days,
+          apy: selectedTerm.apy,
+          rewardAmount: reward > 0 ? reward : 15000,
+          totalAtUnlock: total > 0 ? total : 115000,
+          timestamp: Date.now(),
+          unlockTimestamp: Date.now() + selectedTerm.days * 24 * 3600 * 1000,
+          walletAddress,
+        };
+        setPositions((prev) => {
+          const next = [newPosition, ...prev.filter((p) => p.signature !== targetSig)];
+          try {
+            localStorage.setItem(`arcenpay_positions_${walletAddress}`, JSON.stringify(next));
+          } catch {}
+          return next;
+        });
+        setBalanceRefreshKey((k) => k + 1);
+      } else if (status?.err) {
+        setWalletError(`Transaction failed on-chain: ${JSON.stringify(status.err)}`);
+      } else {
+        setWalletError("Transaction has not yet been confirmed by the Solana network. Please wait a few seconds and try again.");
+      }
+    } catch {
+      setWalletError("Could not query Solana RPC. Please try checking again in a moment.");
+    } finally {
+      setIsVerifyingSignature(false);
+    }
   };
 
   const connectWallet = async (walletName: "Phantom" | "MetaMask") => {
@@ -529,10 +577,10 @@ export default function StakingPage() {
       } catch (confirmErr) {
         // If confirmTransaction timed out or hit block height exceeded on a lagging RPC,
         // poll getSignatureStatuses directly to verify if the transaction actually landed.
-        for (let attempt = 0; attempt < 6; attempt += 1) {
-          await new Promise((resolve) => setTimeout(resolve, 2000));
+        for (let attempt = 0; attempt < 12; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 2500));
           try {
-            const statusResult = await connection.getSignatureStatuses([signature]);
+            const statusResult = await connection.getSignatureStatuses([signature], { searchTransactionHistory: true });
             const status = statusResult?.value?.[0];
             if (status) {
               if (status.err) {
@@ -887,9 +935,20 @@ export default function StakingPage() {
                     {isDepositing && depositStage && <p className="text-[11px] text-emerald-300/70 mt-2">Transfer status: {depositStage}</p>}
                     <p className="text-[11px] text-emerald-300/60 mt-3 break-all">Recipient: {DEPOSIT_ADDRESS}</p>
                     {depositSignature && depositStage !== "confirmed" && (
-                      <a href={`https://solscan.io/tx/${depositSignature}`} target="_blank" rel="noopener noreferrer" className="inline-flex text-xs text-emerald-200 underline underline-offset-4 mt-2">
-                        View deposit transaction
-                      </a>
+                      <div className="flex items-center gap-3 mt-2">
+                        <a href={`https://solscan.io/tx/${depositSignature}`} target="_blank" rel="noopener noreferrer" className="inline-flex text-xs text-emerald-200 underline underline-offset-4">
+                          View deposit transaction
+                        </a>
+                        <button
+                          type="button"
+                          disabled={isVerifyingSignature}
+                          onClick={() => void checkDepositStatus(depositSignature)}
+                          className="inline-flex items-center gap-1 text-xs text-emerald-300 hover:text-white underline underline-offset-4 disabled:opacity-50"
+                        >
+                          <RefreshCw className={`w-3 h-3 ${isVerifyingSignature ? "animate-spin" : ""}`} />
+                          {isVerifyingSignature ? "Checking..." : "Verify on-chain"}
+                        </button>
+                      </div>
                     )}
                   </div>
                 ) : (
