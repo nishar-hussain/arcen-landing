@@ -9,9 +9,9 @@ import { FooterSection } from "@/components/landing/footer-section";
 
 const PAIR_ADDRESS = "7yca7jQoFnw4BQLFgjiMDfDzc1Wd61CF9GyDPeVacNDP";
 const DEXSCREENER_URL = `https://dexscreener.com/solana/${PAIR_ADDRESS}`;
-
 const SOLANA_RPC_URL = "/api/solana-rpc";
 const ARCENPAY_MINT = process.env.NEXT_PUBLIC_ARCENPAY_MINT || "AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump";
+const GMGN_URL = `https://www.gmgn.cc/kline/sol/${ARCENPAY_MINT}`;
 const DEPOSIT_ADDRESS = process.env.NEXT_PUBLIC_ARCENPAY_STAKING_TREASURY || "9teyvD4ta5JUZBjXwgje5BM87EFGCiKVevxnwvqJy2QJ";
 const TOKEN_USD_PRICE = 0.000002619565;
 const TOKEN_PROGRAM_ADDRESS = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
@@ -92,6 +92,7 @@ const toRawTokenAmount = (value: string, decimals: number) => {
 
 export default function StakingPage() {
   const [selectedDays, setSelectedDays] = useState(30);
+  const [chartProvider, setChartProvider] = useState<"DexScreener" | "GMGN">("DexScreener");
   const [amount, setAmount] = useState("100000");
   const [walletAddress, setWalletAddress] = useState<string | null>(null);
   const [connectedWallet, setConnectedWallet] = useState<"Phantom" | "MetaMask" | null>(null);
@@ -1117,36 +1118,48 @@ export default function StakingPage() {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6 px-2">
               <div>
                 <p className="text-sm text-zinc-500">$ARCENPAY chart</p>
-                <p className="text-zinc-400 mt-2">Live market data for the $ARCENPAY / SOL pair.</p>
+                <p className="text-zinc-400 mt-2">PumpSwap $ARCENPAY/SOL. DexScreener or GMGN.</p>
               </div>
-              <a
-                href={DEXSCREENER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
-              >
-                Open DexScreener <ArrowRight className="w-4 h-4" />
-              </a>
+              <div className="flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.02] p-1">
+                {(["DexScreener", "GMGN"] as const).map((provider) => (
+                  <button
+                    key={provider}
+                    type="button"
+                    onClick={() => {
+                      setChartProvider(provider);
+                      setIsChartLoading(true);
+                    }}
+                    className={`rounded-full px-4 py-2 text-sm transition-colors ${chartProvider === provider ? "bg-zinc-100 text-zinc-950" : "text-zinc-500 hover:text-white"}`}
+                  >
+                    {provider}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] relative w-full h-[520px] md:h-[650px]">
               {isChartLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#111318] z-10">
                   <div className="w-7 h-7 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin mb-3" />
-                  <p className="text-xs text-zinc-500 font-mono">Loading live DexScreener chart...</p>
+                  <p className="text-xs text-zinc-500 font-mono">Loading live {chartProvider} chart...</p>
                 </div>
               )}
               <iframe
-                title="$ARCENPAY DexScreener chart"
-                src={`https://dexscreener.com/solana/${PAIR_ADDRESS}?embed=1&theme=dark&trades=0&info=0`}
+                key={chartProvider}
+                title={`$ARCENPAY ${chartProvider} chart`}
+                src={chartProvider === "DexScreener" ? `https://dexscreener.com/solana/${PAIR_ADDRESS}?embed=1&theme=dark&trades=0&info=0` : `${GMGN_URL}?theme=dark&interval=15`}
                 className="w-full h-full border-0"
                 loading="lazy"
                 allow="clipboard-write"
                 onLoad={() => setIsChartLoading(false)}
               />
             </div>
+            <a href={chartProvider === "DexScreener" ? DEXSCREENER_URL : GMGN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-2 mt-4 text-sm text-zinc-400 hover:text-white transition-colors">
+              Open {chartProvider}
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </section>
 
-          <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 mt-8"><Check className="w-3.5 h-3.5" /> Market data provided by DexScreener</div>
+          <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 mt-8"><Check className="w-3.5 h-3.5" /> Market data provided by {chartProvider}</div>
         </section>
       </div>
 
