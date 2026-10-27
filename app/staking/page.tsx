@@ -9,10 +9,18 @@ import { FooterSection } from "@/components/landing/footer-section";
 
 const PAIR_ADDRESS = "7yca7jQoFnw4BQLFgjiMDfDzc1Wd61CF9GyDPeVacNDP";
 const DEXSCREENER_URL = `https://dexscreener.com/solana/${PAIR_ADDRESS}`;
+<<<<<<< HEAD
 
 const SOLANA_RPC_URL = "/api/solana-rpc";
 const ARCENPAY_MINT = process.env.NEXT_PUBLIC_ARCENPAY_MINT || "AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump";
 const DEPOSIT_ADDRESS = process.env.NEXT_PUBLIC_ARCENPAY_STAKING_TREASURY || "9teyvD4ta5JUZBjXwgje5BM87EFGCiKVevxnwvqJy2QJ";
+=======
+const SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com";
+const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+const ARCENPAY_MINT = "AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump";
+const GMGN_URL = `https://www.gmgn.cc/kline/sol/${ARCENPAY_MINT}`;
+const DEPOSIT_ADDRESS = "9teyvD4ta5JUZBjXwgje5BM87EFGCiKVevxnwvqJy2QJ";
+>>>>>>> 5440230 (feat: add GMGN chart provider toggle to staking page market data section)
 const TOKEN_USD_PRICE = 0.000002619565;
 const TOKEN_PROGRAM_ADDRESS = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 const TOKEN_2022_PROGRAM_ADDRESS = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
@@ -80,6 +88,7 @@ const toRawTokenAmount = (value: string, decimals: number) => {
 
 export default function StakingPage() {
   const [selectedDays, setSelectedDays] = useState(30);
+  const [chartProvider, setChartProvider] = useState<"DexScreener" | "GMGN">("DexScreener");
   const [amount, setAmount] = useState("100000000");
   const [walletAddress, setWalletAddress] = useState<string | null>(null);
   const [connectedWallet, setConnectedWallet] = useState<"Phantom" | "MetaMask" | null>(null);
@@ -641,15 +650,44 @@ export default function StakingPage() {
 
           <section className="border border-white/[0.09] rounded-2xl p-4 md:p-8 mt-6">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6 px-2">
-              <div><p className="text-sm text-zinc-500">$ARCENPAY chart</p><p className="text-zinc-400 mt-2">Live market data for the $ARCENPAY / SOL pair.</p></div>
-              <a href={DEXSCREENER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors">Open DexScreener <ArrowRight className="w-4 h-4" /></a>
+              <div>
+                <p className="text-sm text-zinc-500">$ARCENPAY chart</p>
+                <p className="text-zinc-400 mt-2">PumpSwap $ARCENPAY/SOL. DexScreener or GMGN.</p>
+              </div>
+              <div className="flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.02] p-1">
+                {(["DexScreener", "GMGN"] as const).map((provider) => (
+                  <button
+                    key={provider}
+                    type="button"
+                    onClick={() => setChartProvider(provider)}
+                    className={`rounded-full px-4 py-2 text-sm transition-colors ${chartProvider === provider ? "bg-zinc-100 text-zinc-950" : "text-zinc-500 hover:text-white"}`}
+                  >
+                    {provider}
+                  </button>
+                ))}
+              </div>
             </div>
+<<<<<<< HEAD
             <div className="rounded-xl border border-white/[0.08] bg-[#111318] px-6 py-12 text-center">
               <p className="text-sm text-zinc-400">Market charts open in DexScreener to avoid third-party iframe errors and keep wallet interactions isolated.</p>
+=======
+            <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318]">
+              <iframe
+                title={`$ARCENPAY ${chartProvider} chart`}
+                src={chartProvider === "DexScreener" ? `${DEXSCREENER_URL}?embed=1&theme=dark` : `${GMGN_URL}?theme=dark&interval=15`}
+                className="w-full h-[520px] md:h-[680px] border-0"
+                loading="eager"
+                allow="clipboard-write"
+              />
+>>>>>>> 5440230 (feat: add GMGN chart provider toggle to staking page market data section)
             </div>
+            <a href={chartProvider === "DexScreener" ? DEXSCREENER_URL : GMGN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-2 mt-4 text-sm text-zinc-400 hover:text-white transition-colors">
+              Open {chartProvider}
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </section>
 
-          <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 mt-8"><Check className="w-3.5 h-3.5" /> Market data provided by DexScreener</div>
+          <div className="flex items-center justify-center gap-2 text-xs text-zinc-600 mt-8"><Check className="w-3.5 h-3.5" /> Market data provided by {chartProvider}</div>
         </section>
       </div>
 
