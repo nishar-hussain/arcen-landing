@@ -1,7 +1,15 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import logo from "@/app/bglogo.png";
+
+const BOT_CHAIN_ID = "677";
+const BOT_REGISTRY = "0xea549C49A1A97faC398F977BCC0D65256c5419d9";
+const BOT_RECEIPT =
+  "0xe3da1fd11f2be099030710576ba98a6342048d6f61eea67d0494c2fc951f73b2";
+const BOT_CHAIN_URL = "https://botchain.ai";
+const BOTSCAN_URL = "https://scan.botchain.ai";
 
 export function XIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -96,20 +104,6 @@ export function FooterSection() {
                 One protocol. Every payment flow. Made by humans who care about the craft.
               </p>
             </div>
-
-            <div id="token" className="max-w-md border-t border-white/[0.08] pt-6">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4">$ARCENPAY</p>
-              <div className="space-y-4 text-xs font-mono leading-relaxed">
-                <div>
-                  <p className="text-zinc-500 mb-1">CA</p>
-                  <p className="text-zinc-300 break-all select-all">AGxb3YSQAQbd8iPx9SFucG6vWx2NYQ5Qfht493CVpump</p>
-                </div>
-                <div>
-                  <p className="text-zinc-500 mb-1">Pair address</p>
-                  <p className="text-zinc-300 break-all select-all">7yca7jQoFnw4BQLFgjiMDfDzc1Wd61CF9GyDPeVacNDP</p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Columns (Links) */}
@@ -156,6 +150,64 @@ export function FooterSection() {
               </div>
             </div>
 
+          </div>
+        </div>
+
+        <div className="max-w-lg border-t border-white/[0.08] pt-8 pb-2">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-white mb-6">
+            Proof on BOT mainnet
+          </p>
+          <dl className="space-y-4 font-mono text-[11px] leading-relaxed sm:text-xs">
+            <div className="flex items-baseline justify-between gap-6">
+              <dt className="shrink-0 uppercase tracking-[0.18em] text-zinc-500">Chain ID</dt>
+              <dd className="text-[#3DDC97]">{BOT_CHAIN_ID}</dd>
+            </div>
+            <div className="flex items-start justify-between gap-6">
+              <dt className="shrink-0 uppercase tracking-[0.18em] text-zinc-500">Registry address</dt>
+              <dd className="min-w-0 text-right break-all">
+                <a
+                  href={`${BOTSCAN_URL}/address/${BOT_REGISTRY}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3DDC97] hover:text-white transition-colors"
+                >
+                  {BOT_REGISTRY}
+                </a>
+              </dd>
+            </div>
+            <div className="flex items-start justify-between gap-6">
+              <dt className="shrink-0 uppercase tracking-[0.18em] text-zinc-500">Latest receipt</dt>
+              <dd className="min-w-0 text-right break-all">
+                <a
+                  href={`${BOTSCAN_URL}/tx/${BOT_RECEIPT}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#3DDC97] hover:text-white transition-colors"
+                >
+                  {BOT_RECEIPT}
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-6 border-t border-white/[0.08] pt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={BOT_CHAIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#3DDC97] hover:text-white transition-colors"
+            >
+              Built on BOT Chain
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+            <a
+              href={BOTSCAN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#3DDC97] hover:text-white transition-colors"
+            >
+              BOTScan explorer
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
           </div>
         </div>
 
